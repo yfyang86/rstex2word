@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\renewcommand{\\abstractname}{Summary}\\begin{document}\\title{T}\\author{A}\\date{}\\maketitle\\begin{abstract}Text.\\end{abstract}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_abstract_name_follows_abstractname_and_babel"
+]
+}

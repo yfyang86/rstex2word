@@ -1,0 +1,29 @@
+% probe: arxiv-2405.06394 unit 79 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\def\babistories{\textsc{BabiStories}}
+\begin{document}
+\begin{figure}[h]
+    \centering\bigskip
+    \includegraphics[width=.7\linewidth]{img.png}
+    \caption{Whpz whqa \babistories. Whqb whqc whqd whqe whqf whqg whqh whqi whqj, whqk whql whqm whqn whqo whqp whqq whqr whqs whqt whqu whqv whqw whqx whqy whqz whra (whrb whrc \citealp{tk1991}) whrd whre whrf whrg whrh whri whrj whrk.}
+    \label{fig:storygen}
+\end{figure}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

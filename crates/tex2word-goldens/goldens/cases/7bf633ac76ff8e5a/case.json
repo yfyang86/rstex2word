@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 49 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\def\\babistories{\\textsc{BabiStories}}\n\\begin{document}\n\\section{Stub A}\\label{sec:alt_tinystories}\nWeth weti wetj wetk wetl \\citeauthor{laibson1997} wetm wetn weto wetp wetq wetr wets, wett wetu wetv \\textsf{\\small Wetw-8wetx7Wety} wetz weua weub \\citep{knuth1984} weuc weud weue weuf weug weuh weui weuj weuk \\babistories. Weul weum weun weuo weup weuq weur weus Weut~\\ref{sec:alt_tinystories}.\\footnote{Weuu weuv weuw \\textsc{Weux} weuy weuz Weva Wevb wevc wevd weve \\url{https://example.org/}.}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "cc94e77340c2f9038ecd9364bcb117fc21054e1c7080ff2787d3d1f9ae3070cd",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-cc94e77340]"
+]
+}

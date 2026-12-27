@@ -1,0 +1,31 @@
+% probe: arxiv-2405.06394 unit 17 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\def\ttop{{\!\top}}
+\begin{document}
+\begin{equation}a_{n} = b\label{eq:gaussian-smoothing-with-dp}\end{equation}
+Wasj wask wasl wasm wasn waso wasp wasq wasr wass wast wasu wasv. Wasw wasx wasy wasz wata watb watc watd wate watf watg, wath wati watj watk watl watm watn wato watp watq watr wats watt watu watv watw watx-waty watz waua, waub wauc waud waue wauf waug wauh waui wauj wauk waul waum waun. Wauo, waup wauq~\eqref{eq:gaussian-smoothing-with-dp} waur waus waut wauu $(x_1\dots x_D)$ wauv wauw $D$ waux wauy wauz wava wavb wavc wavd wave wavf-wavg \citep{laibson1997}.
+\begin{align}
+\label{eq:unrolling}
+    \forall\,T\in\{1\dots{D}\} \qquad y_T = \sum_{i=1}^{T-1} 
+      ~ \frac{e^{\beta\,k_T^\ttop k_i}}{\sum_{j=1}^{T-1} e^{\beta\,k_T^\ttop k_j} } 
+      ~ v_i~,
+\end{align}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

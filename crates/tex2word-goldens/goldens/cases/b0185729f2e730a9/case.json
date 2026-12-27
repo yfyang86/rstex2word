@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath}\\usepackage{hyperref}\\usepackage{cleveref}\\begin{document}\\section{A}\\label{a}\\section{B}\\label{b}\\begin{equation}x\\label{e}\\end{equation}\\begin{table}\\caption{T}\\label{t}\\begin{tabular}{l}x\\\\\\end{tabular}\\end{table}\\cref{a} \\Cref{a} \\cref{a,b} \\cref{e} \\cref{t} \\crefrange{a}{b} \\autoref{a}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_cleveref_names_match_the_package"
+]
+}

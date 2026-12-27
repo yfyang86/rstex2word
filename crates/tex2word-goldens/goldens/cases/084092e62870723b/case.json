@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "a437aaa99cf15361be9405761866a368c86cb3bfbe69efc106044744cfe50954"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_reconcile.py::test_inline_reconcile_keeps_exact_math_on_a_prose_edit"
+]
+}

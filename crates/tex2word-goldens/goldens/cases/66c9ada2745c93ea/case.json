@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 17 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\def\\ttop{{\\!\\top}}\n\\begin{document}\n\\begin{equation}a_{n} = b\\label{eq:gaussian-smoothing-with-dp}\\end{equation}\nWasj wask wasl wasm wasn waso wasp wasq wasr wass wast wasu wasv. Wasw wasx wasy wasz wata watb watc watd wate watf watg, wath wati watj watk watl watm watn wato watp watq watr wats watt watu watv watw watx-waty watz waua, waub wauc waud waue wauf waug wauh waui wauj wauk waul waum waun. Wauo, waup wauq~\\eqref{eq:gaussian-smoothing-with-dp} waur waus waut wauu $(x_1\\dots x_D)$ wauv wauw $D$ waux wauy wauz wava wavb wavc wavd wave wavf-wavg \\citep{laibson1997}.\n\\begin{align}\n\\label{eq:unrolling}\n    \\forall\\,T\\in\\{1\\dots{D}\\} \\qquad y_T = \\sum_{i=1}^{T-1} \n      ~ \\frac{e^{\\beta\\,k_T^\\ttop k_i}}{\\sum_{j=1}^{T-1} e^{\\beta\\,k_T^\\ttop k_j} } \n      ~ v_i~,\n\\end{align}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "90d203a119e8510f8949df1c2667571713177e1f5d40dcb603701092a35f9f0f",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-90d203a119]"
+]
+}

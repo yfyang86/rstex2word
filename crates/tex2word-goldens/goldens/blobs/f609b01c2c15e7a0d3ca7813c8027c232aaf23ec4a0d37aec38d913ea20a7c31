@@ -1,0 +1,22 @@
+% probe: arxiv-2405.06394 unit 4 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\begin{document}
+Wfq wfr wfs wft wfu wfv wfw wfx (wfy) wfz wga wgb wgc wgd wge wgf wgg wgh wgi-wgj wgk wgl wgm wgn wgo wgp wgq, (wgr) wgs wgt wgu wgv wgw wgx wgy wgz wha whb whc whd whe whf whg whh whi whj, whk (whl) whm whn who whp whq whr whs wht \iid. whu whv whw whx why whz wia wib wic, wid wie wif wig \ood. wih wii wij wik-wil wim.
+\end{document}

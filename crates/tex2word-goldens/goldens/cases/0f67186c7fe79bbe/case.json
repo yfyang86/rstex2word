@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "de438f2b390257bf0037851aa9c91fab5185d35a7bf83b192c108e3fdf7487ea"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_declaremathoperator.py::test_operator_with_braced_body"
+]
+}

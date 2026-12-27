@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "cfe8b5df9c90c6d8114bff0dcd10590090d0e70a925317683c58cfc31a34733c"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_validate.py::test_validate_docx_flags_injected_bad_order"
+]
+}

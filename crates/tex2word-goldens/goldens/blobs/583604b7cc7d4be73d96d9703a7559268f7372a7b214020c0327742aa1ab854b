@@ -1,0 +1,180 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:gaussian-smoothing-with-dp",
+        "latex": "a_{n} = b",
+        "line_labels": [
+          "eq:gaussian-smoothing-with-dp"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wasj wask wasl wasm wasn waso wasp wasq wasr wass wast wasu wasv. Wasw wasx wasy wasz wata watb watc watd wate watf watg, wath wati watj watk watl watm watn wato watp watq watr wats watt watu watv watw watx-waty watz waua, waub wauc waud waue wauf waug wauh waui wauj wauk waul waum waun. Wauo, waup wauq "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "eq_gaussian_smoothing_with_dp",
+            "is_range": false,
+            "key": "eq:gaussian-smoothing-with-dp",
+            "more": [],
+            "ref_kind": "equation",
+            "style": "eqref"
+          },
+          {
+            "@type": "Text",
+            "value": " waur waus waut wauu "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_1\\dots x_D)"
+          },
+          {
+            "@type": "Text",
+            "value": " wauv wauw "
+          },
+          {
+            "@type": "Math",
+            "latex": "D"
+          },
+          {
+            "@type": "Text",
+            "value": " waux wauy wauz wava wavb wavc wavd wave wavf-wavg "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "laibson1997"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Laibson, 1997]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "align",
+        "label": "eq:unrolling",
+        "latex": "\\forall\\,T\\in\\{1\\dots{D}\\} \\qquad y_T = \\sum_{i=1}^{T-1} \n      ~ \\frac{e^{\\beta\\,k_T^{\\!\\top} k_i}}{\\sum_{j=1}^{T-1} e^{\\beta\\,k_T^{\\!\\top} k_j} } \n      ~ v_i~,",
+        "line_labels": [
+          "eq:unrolling"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:gaussian-smoothing-with-dp": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_gaussian_smoothing_with_dp",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "eq:unrolling": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_unrolling",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:gaussian-smoothing-with-dp": {
+      "bookmark": "eq_gaussian_smoothing_with_dp",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "eq:unrolling": {
+      "bookmark": "eq_unrolling",
+      "counter": "Equation",
+      "kind": "equation"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

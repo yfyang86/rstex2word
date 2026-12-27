@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "bc2e005150dfe7060ba612723e3a1f741caff3bc46cd90c87197150923ee8463"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_box_environments.py::test_valid"
+]
+}

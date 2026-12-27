@@ -1,0 +1,14 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "152fa1c022139fdc5467c3896f7527953a912cfce2c1b8fb58379dcdb7ea8bb8"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_corpus_harness.py::test_corpus_file_converts_cleanly[tables.tex]",
+"tests/test_reconcile.py::test_unedited_docs_reconcile_to_identity[corpus/tables.tex]"
+]
+}

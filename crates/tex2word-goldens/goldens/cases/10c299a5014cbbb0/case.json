@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "8306bc3323106b157ab6074c437f502b269b72a8c3082782edad69064e8c2512"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_color.py::test_styled_math_is_valid_and_ordered"
+]
+}

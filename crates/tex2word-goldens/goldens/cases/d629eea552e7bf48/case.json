@@ -1,0 +1,14 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "9d7bbdca244e31c7c7839f711ae9cc0d1c8797acd3b6bb7b6e8369cfef2c9eb6"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_reference_doc.py::test_output_with_headers_is_valid",
+"tests/test_reference_doc.py::test_output_with_reference_is_valid"
+]
+}

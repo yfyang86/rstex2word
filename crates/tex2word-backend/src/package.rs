@@ -159,19 +159,32 @@ impl DocxPackage {
     }
 }
 
-/// `numbering_xml(restarts)`: `word/numbering.xml`; `restarts` adds one
-/// `w:num` per ordered list as `(numId, ilvl, start)`, so each list restarts
-/// its numbering (lists sharing one instance continue across the document in
-/// Word). An empty slice is Python's `None`.
-pub fn numbering_xml(restarts: &[(i64, i64, i64)]) -> Vec<u8> {
+/// `numbering_xml(restarts)`: `word/numbering.xml`; `restarts` adds `w:num`
+/// instances as `(numId, ilvl, start, abstractNumId)`. An ordered list has its
+/// own instance, so it restarts its numbering (lists sharing one instance
+/// continue across the document in Word); several entries with one numId make
+/// one instance with an override per level (restarted headings). An empty
+/// slice is Python's `None`.
+pub fn numbering_xml(restarts: &[(i64, i64, i64, i64)]) -> Vec<u8> {
     let mut xml = NUMBERING_XML.to_string();
     if !restarts.is_empty() {
+        // numId -> (abstractNumId, level overrides), in first-use order
+        let mut nums: Vec<(i64, i64, String)> = Vec::new();
+        for &(num_id, ilvl, start, abstract_id) in restarts {
+            let level = format!(
+                "<w:lvlOverride w:ilvl=\"{ilvl}\"><w:startOverride w:val=\"{start}\"/>\
+                 </w:lvlOverride>"
+            );
+            match nums.iter_mut().find(|(id, ..)| *id == num_id) {
+                Some((.., levels)) => levels.push_str(&level),
+                None => nums.push((num_id, abstract_id, level)),
+            }
+        }
         let mut extra = String::new();
-        for (num_id, ilvl, start) in restarts {
+        for (num_id, abstract_id, levels) in nums {
             extra.push_str(&format!(
-                "  <w:num w:numId=\"{num_id}\"><w:abstractNumId w:val=\"{DECIMAL_ABSTRACT_ID}\"/>\
-                 <w:lvlOverride w:ilvl=\"{ilvl}\"><w:startOverride w:val=\"{start}\"/>\
-                 </w:lvlOverride></w:num>\n"
+                "  <w:num w:numId=\"{num_id}\"><w:abstractNumId w:val=\"{abstract_id}\"/>\
+                 {levels}</w:num>\n"
             ));
         }
         xml = xml.replace("</w:numbering>", &(extra + "</w:numbering>"));
@@ -187,5 +200,7 @@ pub const HEADING_APPENDIX_NUM_ID: i64 = 4;
 pub const PART_NUM_ID: i64 = 5;
 /// abstract list definition of ordered (enumerate) lists
 pub const DECIMAL_ABSTRACT_ID: i64 = 1;
+/// abstract definition of the multilevel heading numbering (numId 3)
+pub const HEADING_ABSTRACT_ID: i64 = 2;
 /// first numId handed out for restartable ordered-list instances
 pub const FIRST_LIST_NUM_ID: i64 = 100;

@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "e48589ec27e98c875012c9f7975efdd168f69c0e64121962615a0970928397c3"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_uat_arxiv.py::test_uat_output_is_valid_ooxml"
+]
+}

@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "31ac31862d421bd128186c6dd85eb865904c73800eb07a31bddeba051dc0d172"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_roundtrip.py::test_recover_ir_round_trips"
+]
+}

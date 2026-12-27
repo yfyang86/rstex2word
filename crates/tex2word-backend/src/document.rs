@@ -12,15 +12,17 @@ use tex2word_ir::pystr;
 use tex2word_ir::{
     Algorithm, Bibliography, Block, CSLItem, Cite, CodeBlock, Comment, ConversionReport, Dict,
     Document, DocumentMeta, Emphasis, Endnote, Figure, Footnote, Heading, Image, Inline, ItemList,
-    Link, ListItem, Math, MathBlock, Paragraph, Quote, Ref, Table, TableCell, TableOfContents,
-    Text, Theorem,
+    LabelInfo, Link, ListItem, Math, MathBlock, Paragraph, Quote, Table, TableCell,
+    TableOfContents, Text, Theorem, Value,
 };
 use tex2word_math::cascade::{ImageMathRenderer, MathCascade, MathResult};
 use tex2word_ooxml::xml::{el, preserve_space, qn, serialize, sub, text_el, Element, XmlError};
 
 use crate::package::{
-    BULLET_NUM_ID, FIRST_LIST_NUM_ID, HEADING_APPENDIX_NUM_ID, HEADING_NUM_ID, PART_NUM_ID,
+    BULLET_NUM_ID, DECIMAL_ABSTRACT_ID, FIRST_LIST_NUM_ID, HEADING_ABSTRACT_ID,
+    HEADING_APPENDIX_NUM_ID, HEADING_NUM_ID, PART_NUM_ID,
 };
+use crate::refs::Refs;
 use crate::{fields, images, raster, tikz, zotero};
 
 fn heading_style(level: i64) -> &'static str {
@@ -100,25 +102,6 @@ impl RunStyle {
     }
 }
 
-/// cleveref-style type prefixes, keyed by (target kind, ref style).
-fn ref_prefix(kind: &str, style: &str) -> Option<&'static str> {
-    let names = match kind {
-        "figure" => ("fig. ", "Figure "),
-        "table" => ("tab. ", "Table "),
-        "section" => ("sec. ", "Section "),
-        "theorem" => ("thm. ", "Theorem "),
-        "algorithm" => ("alg. ", "Algorithm "),
-        "listing" => ("lst. ", "Listing "),
-        "equation" => ("eq. ", "Equation "),
-        _ => return None,
-    };
-    match style {
-        "abbrev" => Some(names.0),
-        "full" => Some(names.1),
-        _ => None,
-    }
-}
-
 fn bookmark_for(label: &str) -> String {
     sanitize_bookmark(label)
 }
@@ -184,8 +167,14 @@ pub struct DocumentWriter<'r> {
     comments: Vec<Element>,
     comment_counter: usize,
     math: MathCascade,
-    /// (numId, ilvl, start) of every ordered list's own numbering instance
-    pub list_restarts: Vec<(i64, i64, i64)>,
+    /// (numId, ilvl, start, abstractNumId) of every ordered list's own
+    /// numbering instance, and of each restarted heading numbering
+    pub list_restarts: Vec<(i64, i64, i64, i64)>,
+    /// the heading numbering instance in use (a `\setcounter{section}` starts
+    /// a new one)
+    heading_num_id: i64,
+    labels: Dict<LabelInfo>,
+    cref: Value,
     /// number of Heading 1 paragraphs so far, and per SEQ counter the value
     /// it had at that counter's last section-relative number
     section_epoch: i64,
@@ -237,6 +226,9 @@ impl<'r> DocumentWriter<'r> {
             comment_counter: 0,
             math: MathCascade::new(opts.image_math_renderer),
             list_restarts: Vec::new(),
+            heading_num_id: HEADING_NUM_ID,
+            labels: Dict::new(),
+            cref: Value::Null,
             section_epoch: 0,
             seq_epoch: HashMap::new(),
         };
@@ -252,6 +244,8 @@ impl<'r> DocumentWriter<'r> {
     /// Build `word/document.xml`.
     pub fn build(&mut self, doc: &Document) -> Result<Vec<u8>, XmlError> {
         zotero::reset_ids();
+        self.labels = doc.labels.clone();
+        self.cref = doc.cref.clone();
         // CJK glyphs inside math get the document's East-Asian font (xeCJK)
         self.math.cjk_font = doc
             .meta
@@ -375,9 +369,7 @@ impl<'r> DocumentWriter<'r> {
             body.append(p);
         }
         if let Some(abs) = meta.abstract_.as_ref().filter(|a| !a.is_empty()) {
-            for block in abs {
-                self.block(block, body, "Abstract");
-            }
+            self.abstract_(meta, abs, body);
         }
         if let Some(kw) = meta.keywords.as_ref().filter(|k| !k.is_empty()) {
             let mut p = styled_paragraph("Abstract");
@@ -391,6 +383,44 @@ impl<'r> DocumentWriter<'r> {
             self.inlines(kw, &mut p);
             body.append(p);
         }
+    }
+
+    /// The abstract with the heading its class prints: a line above it
+    /// ("Abstract"), run-in ("Abstract." / IEEEtran's "Abstract—"), or none.
+    fn abstract_(&mut self, meta: &DocumentMeta, blocks: &[Block], body: &mut Element) {
+        let name = match meta.abstract_name.as_str() {
+            "" => "Abstract",
+            n => n,
+        };
+        let form = meta.abstract_form.as_str();
+        let bold = RunStyle::default().with_flag("bold");
+        if form == "block" {
+            let mut p = styled_paragraph("Abstract");
+            set_align(&mut p, "center");
+            p.append(run(name, &bold));
+            body.append(p);
+        }
+        let start = body.children.len();
+        for block in blocks {
+            self.block(block, body, "Abstract");
+        }
+        let label = match form {
+            "runin" => run(&format!("{name}. "), &bold),
+            "dash" => run(&format!("{name}—"), &bold.italic()),
+            _ => return,
+        };
+        let wp = qn("w:p");
+        if !body.children.get(start).is_some_and(|c| c.is(&wp)) {
+            body.insert(start, styled_paragraph("Abstract"));
+        }
+        let first = &mut body.children[start];
+        let wppr = qn("w:pPr");
+        let at = first
+            .children
+            .iter()
+            .position(|c| c.is(&wppr))
+            .map_or(0, |i| i + 1);
+        first.insert(at, label);
     }
 
     // -- blocks ----------------------------------------------------------- //
@@ -459,10 +489,24 @@ impl<'r> DocumentWriter<'r> {
                 "w:ilvl",
                 &[("w:val", &(block.level - 1).to_string())],
             );
+            let restart = block.number_start.as_ref().filter(|s| !s.is_empty());
+            if let Some(start) = restart.filter(|_| !block.appendix) {
+                // \setcounter{section}{n}: a new instance of the heading scheme
+                // starting at the new values; later headings continue in it
+                self.heading_num_id = FIRST_LIST_NUM_ID + self.list_restarts.len() as i64;
+                for (ilvl, &value) in start.iter().enumerate() {
+                    self.list_restarts.push((
+                        self.heading_num_id,
+                        ilvl as i64,
+                        value,
+                        HEADING_ABSTRACT_ID,
+                    ));
+                }
+            }
             let num_id = if block.appendix {
                 HEADING_APPENDIX_NUM_ID
             } else {
-                HEADING_NUM_ID
+                self.heading_num_id
             };
             sub(numpr, "w:numId", &[("w:val", &num_id.to_string())]);
         }
@@ -504,9 +548,52 @@ impl<'r> DocumentWriter<'r> {
                 body.append(p);
             }
             MathResult::Omml(omaths) => {
+                let tags = &block.line_tags;
+                // a block that carries one number (equation, a collapsed align,
+                // every line of a multline) takes the tag of whichever line has one
+                let lines = omaths.len();
+                let multline = block.env.starts_with("multline") && lines > 1;
+                let nonempty = |t: &&String| !t.is_empty();
+                let whole_tag: Option<&str> = tags
+                    .iter()
+                    .flatten()
+                    .find(nonempty)
+                    .map(String::as_str)
+                    .or_else(|| tags.iter().flatten().next().map(|_| ""));
                 for (idx, omath) in omaths.into_iter().enumerate() {
-                    if block.numbered {
-                        body.append(self.numbered_equation(omath, block, idx));
+                    // multline numbers its last line only, and that line takes
+                    // the label
+                    let last = idx + 1 == lines;
+                    let line_label = if multline {
+                        last.then(|| {
+                            block
+                                .label
+                                .iter()
+                                .find(nonempty)
+                                .or_else(|| block.line_labels.iter().flatten().find(nonempty))
+                        })
+                        .flatten()
+                        .map(String::as_str)
+                    } else if idx < block.line_labels.len() {
+                        block.line_labels[idx].as_deref()
+                    } else if idx == 0 && block.line_labels.is_empty() {
+                        block.label.as_deref()
+                    } else {
+                        None
+                    };
+                    let tag = if multline {
+                        if last {
+                            whole_tag
+                        } else {
+                            Some("")
+                        }
+                    } else if lines == 1 && tags.len() > 1 {
+                        whole_tag
+                    } else {
+                        tags.get(idx).and_then(|t| t.as_deref())
+                    };
+                    if tag.is_some_and(|t| !t.is_empty()) || (block.numbered && tag.is_none()) {
+                        body.append(self.numbered_equation(omath, tag, line_label));
                     } else {
                         let mut p = styled_paragraph("Normal");
                         let mut para = el("m:oMathPara", &[]);
@@ -519,7 +606,14 @@ impl<'r> DocumentWriter<'r> {
         }
     }
 
-    fn numbered_equation(&mut self, omath: Element, block: &MathBlock, idx: usize) -> Element {
+    /// An equation with its number: the next of the "Equation" series, or
+    /// `tag` (`\tag`). `line_label` is the `\label` this line bookmarks.
+    fn numbered_equation(
+        &mut self,
+        omath: Element,
+        tag: Option<&str>,
+        line_label: Option<&str>,
+    ) -> Element {
         let mut p = el("w:p", &[]);
         let ppr = sub(&mut p, "w:pPr", &[]);
         let tabs = sub(ppr, "w:tabs", &[]);
@@ -529,28 +623,33 @@ impl<'r> DocumentWriter<'r> {
         p.append(tab_run());
         p.append(omath);
         p.append(tab_run());
-        p.append(run("(", &RunStyle::default()));
-        // each numbered line bookmarks its own \label
-        let line_label: Option<&str> = if idx < block.line_labels.len() {
-            block.line_labels[idx].as_deref()
-        } else if idx == 0 && block.line_labels.is_empty() {
-            block.label.as_deref()
-        } else {
-            None
-        };
+        // \tag{A} prints "(A)", \tag*{A} prints "A"; the bookmark holds what
+        // \ref prints ("A"), and \eqref adds the parentheses
+        let tagged = tag.and_then(|t| t.strip_prefix('(')?.strip_suffix(')'));
+        let parens = tag.is_none() || tagged.is_some();
+        if parens {
+            p.append(run("(", &RunStyle::default()));
+        }
         let start = line_label
             .filter(|l| !l.is_empty())
             .map(|l| fields::bookmark_start(&bookmark_for(l)));
         if let Some(s) = &start {
             p.append(s.clone());
         }
-        for r in self.number_runs("Equation", self.number_by_section) {
-            p.append(r);
+        match tag {
+            None => {
+                for r in self.number_runs("Equation", self.number_by_section) {
+                    p.append(r);
+                }
+            }
+            Some(t) => p.append(run(tagged.unwrap_or(t), &RunStyle::default())),
         }
         if let Some(s) = &start {
             p.append(fields::bookmark_end_for(s));
         }
-        p.append(run(")", &RunStyle::default()));
+        if parens {
+            p.append(run(")", &RunStyle::default()));
+        }
         p
     }
 
@@ -570,7 +669,8 @@ impl<'r> DocumentWriter<'r> {
         } else {
             // its own instance, so the list restarts at 1 (or at its start=)
             let id = FIRST_LIST_NUM_ID + self.list_restarts.len() as i64;
-            self.list_restarts.push((id, level, block.start));
+            self.list_restarts
+                .push((id, level, block.start, DECIMAL_ABSTRACT_ID));
             id
         };
         for item in &block.items {
@@ -674,7 +774,36 @@ impl<'r> DocumentWriter<'r> {
         }
     }
 
+    /// A panel's "(a) ..." line, centred above or below its table.
+    fn subcaption(&mut self, subcaption: &[Inline], body: &mut Element) {
+        let mut p = styled_paragraph("Caption");
+        set_align(&mut p, "center");
+        self.inlines(subcaption, &mut p);
+        body.append(p);
+    }
+
+    fn table_caption(&mut self, block: &Table, body: &mut Element) {
+        if let Some(caption) = &block.caption {
+            let c = self.caption(
+                "Table",
+                caption,
+                block.label.as_deref(),
+                None,
+                block.caption_numbered,
+            );
+            body.append(c);
+        }
+    }
+
     fn table(&mut self, block: &Table, body: &mut Element) {
+        // a caption (and a panel's "(a) ..." line) written above the tabular
+        if block.caption_above {
+            self.table_caption(block, body);
+        }
+        let subcaption = block.subcaption.as_deref().filter(|c| !c.is_empty());
+        if let Some(c) = subcaption.filter(|_| block.subcaption_above) {
+            self.subcaption(c, body);
+        }
         let mut tbl = el("w:tbl", &[]);
         let ncols = block
             .rows
@@ -757,15 +886,11 @@ impl<'r> DocumentWriter<'r> {
             tbl.append(tr);
         }
         body.append(tbl);
-        if let Some(caption) = &block.caption {
-            let c = self.caption(
-                "Table",
-                caption,
-                block.label.as_deref(),
-                None,
-                block.caption_numbered,
-            );
-            body.append(c);
+        if let Some(c) = subcaption.filter(|_| !block.subcaption_above) {
+            self.subcaption(c, body);
+        }
+        if !block.caption_above {
+            self.table_caption(block, body);
         }
     }
 
@@ -1445,7 +1570,8 @@ impl<'r> DocumentWriter<'r> {
             tc.append(cap);
         }
         // numbered, indented pseudocode lines
-        let mut line_no = 0;
+        let mut line_no: i64 = 0;
+        let every = block.line_numbers; // 0: none; n: every n-th line shows its number
         for aline in &block.lines {
             let mut p = styled_paragraph("SourceCode");
             sub(
@@ -1453,9 +1579,14 @@ impl<'r> DocumentWriter<'r> {
                 "w:ind",
                 &[("w:left", &(360 + aline.indent * 360).to_string())],
             );
-            if aline.number {
+            if every != 0 && aline.number {
                 line_no += 1;
-                p.append(run(&format!("{line_no:>2}  "), &RunStyle::default()));
+                let number = if line_no % every == 0 {
+                    format!("{line_no:>2}: ")
+                } else {
+                    "    ".to_string()
+                };
+                p.append(run(&number, &RunStyle::default()));
             }
             self.inlines(&aline.inlines, &mut p);
             tc.append(p);
@@ -1589,7 +1720,11 @@ impl<'r> DocumentWriter<'r> {
                 }
             }
             Inline::Math(m) => self.inline_math(m, p, st),
-            Inline::Ref(r) => ref_runs(r, p),
+            Inline::Ref(r) => Refs {
+                labels: &self.labels,
+                cref: &self.cref,
+            }
+            .write(r, p),
             Inline::Cite(c) => self.cite(c, p),
             Inline::Link(l) => self.link(l, p),
             Inline::Footnote(f) => self.footnote(f, p),
@@ -1856,6 +1991,11 @@ impl<'r> DocumentWriter<'r> {
 
 // -- run / paragraph primitives ------------------------------------------- //
 
+/// A run with no character formatting.
+pub(crate) fn plain_run(text: &str) -> Element {
+    run(text, &RunStyle::default())
+}
+
 fn run(text: &str, st: &RunStyle) -> Element {
     let mut r = el("w:r", &[]);
     let color = st.color.as_deref().filter(|c| !c.is_empty());
@@ -2014,34 +2154,6 @@ fn special_note(tag: &str, kind: &str, note_id: i64, mark_tag: &str) -> Element 
     n.set(&qn("w:type"), kind);
     n.set(&qn("w:id"), note_id.to_string());
     n
-}
-
-fn ref_runs(node: &Ref, p: &mut Element) {
-    let Some(bookmark) = &node.bookmark else {
-        p.append(run("??", &RunStyle::default()));
-        return;
-    };
-    // cleveref-style type prefix ("Figure ", "fig. ", ...)
-    if let Some(prefix) = ref_prefix(&node.ref_kind, &node.style) {
-        p.append(run(prefix, &RunStyle::default()));
-    }
-    let runs = match node.ref_kind.as_str() {
-        "page" => fields::pageref_field(bookmark, "0"),
-        "equation" => {
-            p.append(run("(", &RunStyle::default()));
-            for r in fields::ref_field(bookmark, "0", false) {
-                p.append(r);
-            }
-            p.append(run(")", &RunStyle::default()));
-            return;
-        }
-        // \r inserts the paragraph's (list) number
-        "section" | "listitem" => fields::ref_field(bookmark, "0", true),
-        _ => fields::ref_field(bookmark, "0", false),
-    };
-    for r in runs {
-        p.append(r);
-    }
 }
 
 fn rotation(image: Option<&Image>) -> Option<i64> {

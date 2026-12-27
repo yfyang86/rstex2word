@@ -1,0 +1,105 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Cite",
+            "bare": true,
+            "full": false,
+            "keys": [
+              "b13",
+              "b04"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "Bengio (2013); Bach and Jordan (2004a)",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "b13"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "(Bengio, 2013, p. 2)",
+            "suffix": "p. 2"
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "_long": "",
+              "_order": 1,
+              "_short": "Bengio",
+              "_year": "2013",
+              "note": "Bengio, Y. (2013). Title."
+            },
+            "id": "b13",
+            "type": "document"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "_long": "",
+              "_order": 2,
+              "_short": "Bach and Jordan",
+              "_year": "2004a",
+              "note": "Bach, F. (2004a). Title."
+            },
+            "id": "b04",
+            "type": "document"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": null,
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 32 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{equation}a_{n} = b\\label{eq:gaussian-smoothing-with-dp}\\end{equation}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:singlelayer}\\end{figure}\nWcyu wcyv wcyw, wcyx wcyy $x_t$ wcyz wcza wczb wczc wczd $e^{i\\theta_k}$ wcze wczf wczg wczh wczi $\\theta_k$ wczj wczk wczl wczm wczn wczo wczp wczq wczr. Wczs wczt wczu wczv wczw wczx (Wczy~\\ref{fig:singlelayer}) wczz wdaa $N_h=1$ wdab $N_h=3$ wdac wdad wdae wdaf wdag wdah wdai wdaj wdak. Wdal wdam wdan wdao wdap wdaq wdar wdas wdat wdau wdav  wdaw wdax wday ${3\\times3}$ wdaz wdba $W_\\varphi$ wdbb $W_\\psi$. Wdbc wdbd wdbe wdbf wdbg~\\eqref{eq:gaussian-smoothing-with-dp} wdbh wdbi wdbj wdbk $\\beta=50$. Wdbl wdbm ${3\\times3}$ wdbn wdbo $W_z$ wdbp wdbq wdbr wdbs wdbt wdbu wdbv wdbw $z_T$ wdbx wdby wdbz $x_{T+1}$. Wdca wdcb wdcc wdcd wdce wdcf wdcg: wdch wdci wdcj wdck $W_\\varphi$, $W_\\psi$, wdcl $W_z$ wdcm wdcn wdco wdcp wdcq wdcr wdcs wdct wdcu wdcv wdcw wdcx wdcy wdcz.\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "bdd7c6a1f1f98945eeb88a9c08926c467b735c0119a5f3cbec1a49a4ac181e5b",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-bdd7c6a1f1]"
+]
+}

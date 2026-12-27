@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{algorithm,algpseudocode}\\begin{document}\\begin{algorithm}\\caption{K}\\begin{algorithmic}\\Require $n$\\For{$i=1$ to $n$}\\If{$i>2$}\\State x\\EndIf\\EndFor\\State \\Return $y$\\end{algorithmic}\\end{algorithm}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_algorithmic_lines_like_latex"
+]
+}

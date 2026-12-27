@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath}\\begin{document}\\begin{equation} x = y \\tag*{B}\\end{equation}\\[ z \\tag{C} \\]\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_tag_star_equation_and_unnumbered_display"
+]
+}

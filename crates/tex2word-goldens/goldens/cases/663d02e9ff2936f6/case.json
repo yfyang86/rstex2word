@@ -1,0 +1,14 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "1cc517a8cb191acc4cb4d9dc874fde136d0f934c9ba243aed4c1aaab821482da"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_validate.py::test_valid_output_passes",
+"tests/test_validate.py::test_valid_output_with_manifest_passes"
+]
+}

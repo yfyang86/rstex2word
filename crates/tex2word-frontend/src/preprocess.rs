@@ -821,6 +821,8 @@ pub fn preprocess(source: &str, base_dir: &str) -> io::Result<String> {
     source = recover_tikz_boxes(&source);
     source = normalize_begin_star(&source);
     source = crate::conditionals::resolve_conditionals(&source, base_dir);
+    source = font_selection(&source); // \usefont{..}{..}{b}{n} -> \bfseries
+    source = document_hooks(&source); // \AtBeginDocument / \AtEndDocument
     source = inline_listing_files(&source, base_dir)?;
     source = rewrite_mathoperators(&source);
     source = VERBSTAR_RE.sub(r"\\verb", &source);
@@ -828,6 +830,122 @@ pub fn preprocess(source: &str, base_dir: &str) -> io::Result<String> {
     source = LSTINLINE_DELIM_RE.sub_fn(&source, |m| format!(r"\verb{}", m.group_str(1)));
     source = CMIDRULE_TRIM_RE.sub(r"\1", &source);
     Ok(normalize_listing_envs(&source))
+}
+
+static USEFONT_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(concat!(
+        r"\\usefont\s*\{[^{}]*\}\s*\{[^{}]*\}\s*\{([^{}]*)\}\s*\{([^{}]*)\}",
+        r"|\\fontseries\s*\{([^{}]*)\}|\\fontshape\s*\{([^{}]*)\}|\\fontencoding\s*\{[^{}]*\}"
+    ))
+});
+
+/// NFSS font selection as the declarations the converter styles text by:
+/// `\usefont{enc}{family}{series}{shape}`, `\fontseries{b}` and
+/// `\fontshape{it}` become `\bfseries`/`\itshape`/`\scshape` (medium upright
+/// becomes `\normalfont`); encodings and families are dropped.
+fn font_selection(source: &str) -> String {
+    if !["\\usefont", "\\fontse", "\\fontsh", "\\fontenc"]
+        .iter()
+        .any(|c| source.contains(c))
+    {
+        return source.to_string();
+    }
+    let decl = |series: Option<&str>, shape: Option<&str>| {
+        let mut out = String::new();
+        if let Some(series) = series {
+            let s = pystr::strip(series);
+            out.push_str(
+                if ["b", "sb", "eb", "ub"].iter().any(|p| s.starts_with(p)) {
+                    "\\bfseries"
+                } else {
+                    "\\mdseries"
+                },
+            );
+        }
+        if let Some(shape) = shape {
+            out.push_str(match pystr::strip(shape) {
+                "it" | "sl" => "\\itshape",
+                "sc" => "\\scshape",
+                _ => "\\upshape",
+            });
+        }
+        out
+    };
+    USEFONT_RE.sub_fn(source, |m| {
+        let all = m.as_str();
+        let mut text = if all.starts_with("\\usefont") {
+            let t = decl(m.group(1), m.group(2));
+            if t == "\\mdseries\\upshape" {
+                "\\normalfont".to_string()
+            } else {
+                t
+            }
+        } else if all.starts_with("\\fontseries") {
+            decl(m.group(3), None)
+        } else if all.starts_with("\\fontshape") {
+            decl(None, m.group(4))
+        } else {
+            return String::new();
+        };
+        // a declaration must not glue onto the letters that follow it
+        if source[m.end()..]
+            .chars()
+            .next()
+            .is_some_and(pystr::is_alpha)
+        {
+            text.push(' ');
+        }
+        text
+    })
+}
+
+static HOOK_RE: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\\(AtBeginDocument|AtEndDocument)\s*\{"));
+
+/// Run the preamble's `\AtBeginDocument{..}`/`\AtEndDocument{..}` where LaTeX
+/// runs them: their content moves to the start/end of the body.
+fn document_hooks(source: &str) -> String {
+    const BEGIN: &str = "\\begin{document}";
+    let (Some(begin), Some(end)) = (source.find(BEGIN), source.rfind("\\end{document}")) else {
+        return source.to_string();
+    };
+    if end < begin || !source[..begin].contains("Document") {
+        return source.to_string();
+    }
+    let mut head = String::new();
+    let mut start_add: Vec<&str> = Vec::new();
+    let mut end_add: Vec<&str> = Vec::new();
+    let mut i = 0;
+    for m in HOOK_RE.find_iter(&source[..begin]) {
+        if m.start() < i {
+            continue;
+        }
+        let (body, close) = read_balanced(source, m.end() - 1, '{', '}');
+        head.push_str(&source[i..m.start()]);
+        if m.group_str(1) == "AtBeginDocument" {
+            start_add.push(body);
+        } else {
+            end_add.push(body);
+        }
+        i = close;
+    }
+    if start_add.is_empty() && end_add.is_empty() {
+        return source.to_string();
+    }
+    // Python slices source[i:begin], empty when a hook's group ran past it
+    head.push_str(source.get(i..begin).unwrap_or(""));
+    head.push_str(BEGIN);
+    for body in start_add {
+        head.push_str(body);
+        head.push('\n');
+    }
+    head.push_str(&source[begin + BEGIN.len()..end]);
+    for body in end_add {
+        head.push('\n');
+        head.push_str(body);
+    }
+    head.push_str(&source[end..]);
+    head
 }
 
 /// Read a balanced `open..close` group starting at byte `i` (which must hold

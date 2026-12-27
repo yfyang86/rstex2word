@@ -1,0 +1,14 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{apalike}\\begin{document}\\cite{b13,b04} \\cite[p.~2]{b13}\\bibliographystyle{apalike}\\bibliography{refs}\\end{document}"
+},
+"base_dir": "base",
+"files": {
+"base/main.bbl": "c19251bae19c4cf716c1dc0a91e80ce8fbe864e101ab9a82e6ac8cc8023c0cb0",
+"base/refs.bib": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_apalike_labels_need_natbib_to_be_read"
+]
+}

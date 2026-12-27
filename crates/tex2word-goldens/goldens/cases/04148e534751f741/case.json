@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "6490d89b46a5170d927e0c1f2dd0fcf7af8db12b1b6e1e942a40f9a6ee39f663"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_custom_item_label.py::test_custom_label_is_rendered_without_bullet"
+]
+}

@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}\\section{One}\\label{sec:one}\\begin{figure}\\rule{1cm}{1cm}\\caption{First.}\\label{fig:a}\\end{figure}\\begin{figure}\\rule{1cm}{1cm}\\caption{\\label{fig:b}Second.}\\end{figure}\\begin{table}\\caption{\\label{tab:t}Tab.}\\begin{tabular}{l}x\\end{tabular}\\end{table}See \\ref{fig:a}, \\ref{fig:b}, \\ref{tab:t}, \\ref{sec:one}.\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_label_inside_a_caption_names_its_own_float"
+]
+}

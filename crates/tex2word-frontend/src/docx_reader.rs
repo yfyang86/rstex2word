@@ -73,7 +73,7 @@ static RE_HYPERLINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"HYPERLINK\
 static RE_REC_NUMBER: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"<rec-number>([^<]+)</rec-number>"));
 static RE_EN_KEY: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"<key[^>]*>([^<]+)</key>"));
-static RE_ALG_NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*\d+\s+"));
+static RE_ALG_NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*\d+:?\s+| {4}"));
 static RE_BIB_NUMBER: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\[\d+\]\s*"));
 
 /// An exception the reference lets escape from `read_docx`.
@@ -930,6 +930,7 @@ impl Reader {
             caption,
             label,
             numbered,
+            line_numbers: 1,
         })))
     }
 

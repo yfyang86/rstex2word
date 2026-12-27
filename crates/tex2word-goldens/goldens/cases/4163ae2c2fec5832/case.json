@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}A\n\\if0\nhidden \\textbf{text}\n\\fi\nB\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_if0_comment_out_idiom_is_skipped"
+]
+}

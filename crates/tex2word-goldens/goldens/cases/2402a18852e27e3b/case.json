@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 12 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\def\\E{\\mathbb{E}}\n\\begin{document}\n\\begin{figure}\n    \\centering\n    \\includegraphics[width=.7\\linewidth]{img.png}\n    \\caption{Wacs wact wacu. Wacv wacw $k_T$ wacx wacy wacz wada wadb wadc wadd wade $(x_t)_{t\\leq T}$. Wadf wadg $v_T$ wadh wadi wadj wadk. Wadl wadm wadn, wado wadp wadq wadr wads wadt wadu wadv $x_{T+1}$. Wadw wadx $T$, wady wadz waea waeb waec waed waee $k_T$ waef waeg waeh waei $y_T$ waej $\\mathbb{E}(v_T|k_T)$ waek wael waem waen waeo waep $(k_t,v_t)$, $t<T$. Waeq waer waes waet, waeu waev~$x_{T+1}$ waew waex, waey waez $v_T$ wafa wafb wafc, wafd wafe waff $(k_T,v_T)$ wafg wafh wafi wafj wafk.}\n    \\label{fig:module}\n\\end{figure}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "81decba06716c2bb3be9e6a62896dbbb520929112fc64cd7cf205b35a9ba9c00",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-81decba067]"
+]
+}

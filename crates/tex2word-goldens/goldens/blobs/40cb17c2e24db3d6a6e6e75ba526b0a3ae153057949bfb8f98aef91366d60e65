@@ -1,0 +1,166 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Main"
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": null,
+        "source": "\\begin{figure}[h]\\centering\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Wfzc wfzd wfze wfzf wfzg wfzh wfzi-wfzj wfzk wfzl wfzm wfzn wfzo, wfzp \\textsc{Wfzq} wfzr \\citep{laibson1997} wfzs wfzt wfzu wfzv wfzw wfzx wfzy wfzz wgaa (Wgab). Wgac wgad wgae wgaf wgag wgah~10 wgai~20 wgaj wgak wgal wgam wgan Wgao wgap wgaq wgar wgas. Wgat wgau wgav wgaw wgax wgay wgaz wgba wgbb wgbc wgbd wgbe, wgbf wgbg wgbh wgbi wgbj wgbk wgbl wgbm wgbn wgbo wgbp wgbq wgbr wgbs wgbt wgbu wgbv Wgbw. KEEP103}\\end{subfigure}\\hfill\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Other}\\end{subfigure}\\caption{Main}\\end{figure}",
+        "spanning": false,
+        "subfigures": [
+          {
+            "@type": "SubFigure",
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Wfzc wfzd wfze wfzf wfzg wfzh wfzi-wfzj wfzk wfzl wfzm wfzn wfzo, wfzp "
+              },
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wfzq"
+                  }
+                ],
+                "kind_": "smallcaps"
+              },
+              {
+                "@type": "Text",
+                "value": " wfzr "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "laibson1997"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Laibson, 1997]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": " wfzs wfzt wfzu wfzv wfzw wfzx wfzy wfzz wgaa (Wgab). Wgac wgad wgae wgaf wgag wgah 10 wgai 20 wgaj wgak wgal wgam wgan Wgao wgap wgaq wgar wgas. Wgat wgau wgav wgaw wgax wgay wgaz wgba wgbb wgbc wgbd wgbe, wgbf wgbg wgbh wgbi wgbj wgbk wgbl wgbm wgbn wgbo wgbp wgbq wgbr wgbs wgbt wgbu wgbv Wgbw. KEEP103"
+              }
+            ],
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": null,
+              "scale": null,
+              "trim": null,
+              "width": 720000.0
+            },
+            "label": null
+          },
+          {
+            "@type": "SubFigure",
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Other"
+              }
+            ],
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": null,
+              "scale": null,
+              "trim": null,
+              "width": 720000.0
+            },
+            "label": null
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

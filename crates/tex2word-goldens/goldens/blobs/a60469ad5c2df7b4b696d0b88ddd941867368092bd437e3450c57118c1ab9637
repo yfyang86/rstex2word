@@ -1,0 +1,254 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Table",
+        "booktabs": false,
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_above": true,
+        "caption_numbered": true,
+        "colspec": [
+          "left",
+          "left"
+        ],
+        "colwidths": [
+          null,
+          null
+        ],
+        "label": "tab:gpt2_baseline_hyperparameters",
+        "layout": false,
+        "rows": [
+          {
+            "@type": "TableRow",
+            "cells": [
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              },
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "b"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              }
+            ],
+            "is_header": false,
+            "rule_above": false,
+            "rule_below": false
+          }
+        ],
+        "spanning": false,
+        "subcaption": null,
+        "subcaption_above": false
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Whsa2 whsb whsc whsd"
+          }
+        ],
+        "label": "sec:gpt2_baseline_hyperparameters",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Whse "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "tab_gpt2_baseline_hyperparameters",
+            "is_range": false,
+            "key": "tab:gpt2_baseline_hyperparameters",
+            "more": [],
+            "ref_kind": "table",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " whsf whsg whsh-whsi whsj whsk whsl Whsm2 whsn whso whsp whsq "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " whsr, whss whst whsu Whsv whsw "
+          },
+          {
+            "@type": "Cite",
+            "bare": true,
+            "full": false,
+            "keys": [
+              "laibson1997"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "Laibson [1997]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": ", whsx-whsy 512, whsz-whta 512, whtb whtc whtd whte whtf whtg whth whti whtj whtk "
+          },
+          {
+            "@type": "Math",
+            "latex": "1e-4"
+          },
+          {
+            "@type": "Text",
+            "value": " whtl whtm whtn."
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "sec:gpt2_baseline_hyperparameters": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_gpt2_baseline_hyperparameters",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Whsa2 whsb whsc whsd",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "tab:gpt2_baseline_hyperparameters": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_gpt2_baseline_hyperparameters",
+        "counter_name": "Table",
+        "kind": "table",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "table",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "sec:gpt2_baseline_hyperparameters": {
+      "bookmark": "sec_gpt2_baseline_hyperparameters",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "tab:gpt2_baseline_hyperparameters": {
+      "bookmark": "tab_gpt2_baseline_hyperparameters",
+      "counter": "Table",
+      "kind": "table"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

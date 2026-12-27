@@ -1,0 +1,128 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:gpt_mm_ood",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt_mm_ood}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wfvt "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "fig_gpt_mm_ood",
+                "is_range": false,
+                "key": "fig:gpt_mm_ood",
+                "more": [],
+                "ref_kind": "figure",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wfvu wfvv wfvw-wfvx wfvy wfvz wfwa wfwb wfwc wfwd wfwe wfwf wfwg wfwh wfwi wfwj wfwk wfwl wfwm wfwn. Wfwo wfwp wfwq wfwr wfws Wfwt Wfwu wfwv "
+              },
+              {
+                "@type": "Math",
+                "latex": "N_b=12"
+              },
+              {
+                "@type": "Text",
+                "value": " wfww wfwx. Wfwy wfwz wfxa, wfxb wfxc wfxd wfxe wfxf wfxg wfxh wfxi wfxj wfxk wfxl wfxm wfxn wfxo wfxp wfxq wfxr wfxs. Wfxt wfxu wfxv wfxw wfxx 100 wfxy 150 wfxz, wfya wfyb wfyc wfyd wfye wfyf wfyg wfyh wfyi wfyj. Wfyk Wfyl wfym wfyn wfyo wfyp wfyq 50 wfyr, wfys wfyt wfyu-wfyv wfyw wfyx. KEEP131"
+              }
+            ]
+          }
+        ],
+        "border": null,
+        "shade": null,
+        "title": null,
+        "title_shade": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt_mm_ood": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt_mm_ood",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt_mm_ood": {
+      "bookmark": "fig_gpt_mm_ood",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

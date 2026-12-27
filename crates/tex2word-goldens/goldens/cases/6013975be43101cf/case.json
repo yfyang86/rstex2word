@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{siunitx}\\sisetup{group-separator={,}, output-decimal-marker={;}}\\begin{document}\\num{12345.678}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_sisetup_changes_the_separator_and_marker"
+]
+}

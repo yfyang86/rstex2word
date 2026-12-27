@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "b3adffa82c9c34d6e1b0ab5affa2f7ac91b86c92875017b0e9095edf9cdc4b47"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_box_environments.py::test_newmdenv_callout_renders_as_shaded_box"
+]
+}

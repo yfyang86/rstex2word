@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 71 inside subcaption\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:steamroller}\\end{figure}\n\\begin{figure}[h]\\centering\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Whcb whcc whcd-whce whcf whcg whch whci whcj whck whcl whcm whcn whco whcp Whcq whcr whcs whct whcu whcv \\citep{laibson1997}. Whcw whcx whcy whcz whda whdb whdc. Whdd, whde whdf whdg whdh whdi whdj whdk whdl $3\\times3$ whdm whdn (18 whdo whdp) whdq whdr $6\\times6$ whds whdt (36 whdu whdv) whdw whdx whdy 3-whdz whea wheb whec 6-whed whee whef. Wheg, wheh whei whej whek whel whem when wheo whep wheq wher whes whet wheu whev whew whex whey whez whfa whfb whfc whfd whfe whff whfg.\\footnote{Whfh whfi whfj (Whfk~\\ref{fig:steamroller}) whfl whfm whfn whfo whfp whfq whfr whfs.} KEEP121}\\end{subfigure}\\hfill\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Other}\\end{subfigure}\\caption{Main}\\end{figure}\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "faf9e4b0f489f75711e164f102b55a23b8190784dbbebbb314e97078609649bc",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-faf9e4b0f4]"
+]
+}

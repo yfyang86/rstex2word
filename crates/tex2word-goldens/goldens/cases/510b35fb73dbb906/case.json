@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 57 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{table}\\centering\\caption{Stub A}\\label{tab:gpt_mm_generation_18layers}\\begin{tabular}{ll}a & b\\\\ \\end{tabular}\\end{table}\nWfns wfnt wfnu wfnv wfnw wfnx wfny wfnz wfoa wfob wfoc wfod wfoe wfof wfog wfoh, \\citeauthor{knuth1984} wfoi wfoj-wfok wfol wfom wfon wfoo wfop, wfoq, wfor wfos wfot wfou wfov wfow wfox. Wfoy~\\ref{tab:gpt_mm_generation_18layers} wfoz wfpa Wfpb wfpc wfpd wfpe wfpf wfpg wfph wfpi wfpj wfpk wfpl wfpm wfpn Wfpo Wfpp, wfpq $N_b=18$ wfpr wfps. Wfpt wfpu wfpv wfpw wfpx wfpy wfpz wfqa.\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "0a5c2673f83da98b9ef9f92b5aa994693a37b1cf715a0461fa6ebdd05c0fccea",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-0a5c2673f8]"
+]
+}

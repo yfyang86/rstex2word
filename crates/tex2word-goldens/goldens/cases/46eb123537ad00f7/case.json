@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath}\\begin{document}\\begin{align} a &= b \\tag{A}\\label{a}\\\\ c &= d \\notag\\\\ e &= f\\label{e}\\end{align} See \\eqref{a}, \\ref{a}, \\eqref{e}.\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_tag_notag_nonumber"
+]
+}

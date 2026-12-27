@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath,xcolor}\\begin{document}\\begin{equation} f ~=~ \\mathbb{E}\\/(V) \\end{equation}\\begin{equation} v = \\psi(\\textcolor{purple}{\\mathbf{x_{T+1}}}) \\end{equation}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_paper_like_document_is_fully_native_without_the_mathml_package"
+]
+}

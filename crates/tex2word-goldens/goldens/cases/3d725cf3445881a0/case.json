@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{subcaption}\\begin{document}\\begin{table}\\caption{Main}\\label{tm}\\begin{subtable}{.45\\textwidth}\\caption{Left}\\label{ts}\\begin{tabular}{l}x\\\\\\end{tabular}\\end{subtable}\\begin{subtable}{.45\\textwidth}\\caption{Right}\\label{tr}\\begin{tabular}{l}y\\\\\\end{tabular}\\end{subtable}\\end{table}\\ref{tm} \\ref{ts} \\subref{tr}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_subtable_refs_and_caption_order"
+]
+}

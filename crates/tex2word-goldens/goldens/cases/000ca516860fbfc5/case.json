@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 70 inside figure-text-body\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\section{Stub A}\\label{fig:one-head-loss-all}\n\\section{Stub B}\\label{fig:3-head-loss-all}\n\\begin{figure}[h]\\centering\\begin{minipage}{0.8\\textwidth}Wdfl~\\ref{fig:one-head-loss-all} wdfm~\\ref{fig:3-head-loss-all} wdfn wdfo wdfp wdfq wdfr wdfs wdft wdfu wdfv wdfw wdfx wdfy wdfz wdga, wdgb wdgc, wdgd wdge wdgf wdgg wdgh wdgi wdgj wdgk.  Wdgl wdgm, wdgn wdgo wdgp $(x_t)$ wdgq wdgr wdgs wdgt $T$, wdgu wdgv wdgw wdgx wdgy wdgz wdha wdhb wdhc 25 wdhd wdhe wdhf $x_{T+1}\\dots x_{T+25}$ wdhg wdhh wdhi 25 wdhj-wdhk wdhl (wdhm wdhn wdho wdhp wdhq wdhr wdhs wdht wdhu wdhv wdhw wdhx.) Wdhy wdhz wdia wdib wdic wdid 512 wdie wdif wdig wdih wdii wdij wdik wdil wdim wdin wdio wdip wdiq wdir wdis wdit. KEEP28\\end{minipage}\\caption{Box}\\end{figure}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "44ed52754b8285cfe4ad5a4f619e1e8076065851f29cb1de4f640a99d8507b67",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-44ed52754b]"
+]
+}

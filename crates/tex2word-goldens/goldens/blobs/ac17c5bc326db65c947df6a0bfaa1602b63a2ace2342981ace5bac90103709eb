@@ -1,0 +1,179 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [
+          {
+            "@type": "Table",
+            "booktabs": false,
+            "caption": null,
+            "caption_above": false,
+            "caption_numbered": true,
+            "colspec": [
+              "left",
+              "left"
+            ],
+            "colwidths": [],
+            "label": null,
+            "layout": true,
+            "rows": [
+              {
+                "@type": "TableRow",
+                "cells": [
+                  {
+                    "@type": "TableCell",
+                    "align": "left",
+                    "blocks": [
+                      {
+                        "@type": "Figure",
+                        "blocks": [],
+                        "caption": null,
+                        "caption_numbered": true,
+                        "image": {
+                          "@type": "Image",
+                          "alt": "a.png",
+                          "angle": null,
+                          "clip": false,
+                          "height": null,
+                          "keep_aspect": false,
+                          "original_format": "png",
+                          "path": "a.png",
+                          "rel_height": null,
+                          "rel_width": null,
+                          "scale": null,
+                          "trim": null,
+                          "width": null
+                        },
+                        "label": null,
+                        "source": "\\includegraphics{a.png}",
+                        "spanning": false,
+                        "subfigures": []
+                      }
+                    ],
+                    "border_bottom": false,
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "shade": null
+                  },
+                  {
+                    "@type": "TableCell",
+                    "align": "left",
+                    "blocks": [
+                      {
+                        "@type": "MathBlock",
+                        "env": "align",
+                        "label": "fig:arch",
+                        "latex": "N_h &= 1 \\text{~or~} 3\\\\ y &= W x",
+                        "line_labels": [],
+                        "line_tags": [],
+                        "numbered": false
+                      }
+                    ],
+                    "border_bottom": false,
+                    "colspan": 1,
+                    "rowspan": 1,
+                    "shade": null
+                  }
+                ],
+                "is_header": false,
+                "rule_above": false,
+                "rule_below": false
+              }
+            ],
+            "spanning": false,
+            "subcaption": null,
+            "subcaption_above": false
+          }
+        ],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "An architecture."
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": "fig:arch",
+        "source": "\\begin{figure}\\centering\\begin{minipage}{.3\\linewidth}\\includegraphics{a.png}\\end{minipage}\\begin{minipage}{.4\\linewidth}\\begin{align*}N_h &= 1 \\text{~or~} 3\\\\ y &= W x\\end{align*}\\end{minipage}\\caption{An architecture.}\\label{fig:arch}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "See "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_arch",
+            "is_range": false,
+            "key": "fig:arch",
+            "more": [],
+            "ref_kind": "equation",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:arch": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_arch",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": null,
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:arch": {
+      "bookmark": "fig_arch",
+      "counter": "Equation",
+      "kind": "equation"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

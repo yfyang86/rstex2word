@@ -165,6 +165,7 @@ impl Numbering {
         let no_levels = HashMap::new();
         let levels = self.levels.get(aid).unwrap_or(&no_levels);
         let start_of = |k: i64| levels.get(&k).map_or(1, |l| l.0);
+        let upper_start = |k: i64| overrides.get(&k).copied().unwrap_or_else(|| start_of(k));
         let counts = self.counters.entry(num_id.to_string()).or_insert([None; 9]);
         let start = overrides
             .get(&ilvl)
@@ -181,7 +182,7 @@ impl Numbering {
         for upper in 0..ilvl {
             // an unnumbered upper level counts as its start
             if counts[slot(upper)].is_none() {
-                counts[slot(upper)] = Some(start_of(upper));
+                counts[slot(upper)] = Some(upper_start(upper));
             }
         }
         let (fmt, text) = match levels.get(&ilvl) {
@@ -351,7 +352,16 @@ fn num_of(p: &Element) -> Option<(String, i64)> {
     ))
 }
 
-/// Set the cached result of every SEQ/STYLEREF/REF field (in place).
+/// An on/off property that is present and not switched off.
+fn is_on(e: Option<&Element>) -> bool {
+    e.is_some_and(|e| !matches!(e.get(w!("val")), Some("0" | "false" | "off")))
+}
+
+/// Set the cached result of every SEQ/STYLEREF/REF/PAGEREF field (in place).
+///
+/// `PAGEREF` needs layout, which only Word has: its cached result is an
+/// estimate, 1 plus the page breaks before the bookmark (explicit breaks,
+/// page-break-before paragraphs, new-page section breaks).
 ///
 /// `body` is the `w:body` built by the document writer, `numbering_xml` the
 /// `word/numbering.xml` bytes the package will carry (with the list
@@ -370,11 +380,16 @@ pub fn fill_field_results<'a>(
     let mut heading_numbers: HashMap<i64, String> = HashMap::new();
     let mut bookmark_text: HashMap<String, Vec<String>> = HashMap::new();
     let mut bookmark_number: HashMap<String, String> = HashMap::new();
+    let mut bookmark_page: HashMap<String, i64> = HashMap::new();
+    let mut page = 1;
     // (None = body / Some(i) = notes[i], field)
     let mut refs: Vec<(Option<usize>, Field)> = Vec::new();
 
     for pp in iter_paths(body, &[w!("p")]) {
         let p = node(body, &pp);
+        if is_on(p.find_path(&[w!("pPr"), w!("pageBreakBefore")])) {
+            page += 1;
+        }
         let mut number: Option<(String, String)> = None;
         if let Some((num_id, ilvl)) = num_of(p) {
             number = numbering.advance(&num_id, ilvl);
@@ -415,7 +430,7 @@ pub fn fill_field_results<'a>(
                 let value = heading_numbers.get(&level).map_or("0", String::as_str);
                 let value = pystr::rstrip_chars(value, ".").to_string();
                 set(body, &f, &value);
-            } else if f.kind == "REF" && !f.args.is_empty() {
+            } else if (f.kind == "REF" || f.kind == "PAGEREF") && !f.args.is_empty() {
                 refs.push((None, f));
             }
         }
@@ -425,18 +440,18 @@ pub fn fill_field_results<'a>(
         let mut open_marks: Dict<String> = Dict::new();
         for rel in iter_paths(
             p,
-            &[
-                w!("bookmarkStart"),
-                w!("bookmarkEnd"),
-                w!("t"),
-                w!("instrText"),
-            ],
+            &[w!("bookmarkStart"), w!("bookmarkEnd"), w!("t"), w!("br")],
         ) {
             let e = node(p, &rel);
-            if e.is(w!("bookmarkStart")) {
+            if e.is(w!("br")) {
+                if e.get(w!("type")) == Some("page") {
+                    page += 1;
+                }
+            } else if e.is(w!("bookmarkStart")) {
                 let name = e.get(w!("name")).unwrap_or("").to_string();
                 open_marks.insert(e.get(w!("id")).unwrap_or(""), name.clone());
                 bookmark_text.entry(name.clone()).or_default();
+                bookmark_page.entry(name.clone()).or_insert(page);
                 if let Some((full, _)) = &number {
                     bookmark_number.insert(name, full.clone());
                 }
@@ -451,6 +466,15 @@ pub fn fill_field_results<'a>(
                 }
             }
         }
+        // a section break that starts a new page (the paragraph ends a section)
+        if let Some(sect) = p.find_path(&[w!("pPr"), w!("sectPr")]) {
+            let continuous = sect
+                .find(w!("type"))
+                .is_some_and(|t| t.get(w!("val")) == Some("continuous"));
+            if !continuous {
+                page += 1;
+            }
+        }
     }
     let mut notes: Vec<&mut Element> = notes.into_iter().collect();
     for (ni, note) in notes.iter().enumerate() {
@@ -458,7 +482,7 @@ pub fn fill_field_results<'a>(
             refs.extend(
                 paragraph_fields(note, &pp)
                     .into_iter()
-                    .filter(|f| f.kind == "REF" && !f.args.is_empty())
+                    .filter(|f| (f.kind == "REF" || f.kind == "PAGEREF") && !f.args.is_empty())
                     .map(|f| (Some(ni), f)),
             );
         }
@@ -469,6 +493,11 @@ pub fn fill_field_results<'a>(
             Some(i) => &mut *notes[*i],
         };
         let mark = &f.args[0];
+        if f.kind == "PAGEREF" {
+            let page = bookmark_page.get(mark).copied().unwrap_or(1);
+            set(root, f, &page.to_string());
+            continue;
+        }
         if f.has("\\r") || f.has("\\n") || f.has("\\w") {
             if let Some(value) = bookmark_number.get(mark) {
                 set(root, f, pystr::rstrip_chars(value, "."));
@@ -548,7 +577,7 @@ mod tests {
         let mut body = fromstring(body.as_bytes()).unwrap();
         let mut notes = vec![fromstring(footnote.as_bytes()).unwrap()];
         // the source's one enumerate list has its own instance
-        fill_field_results(&mut body, &numbering_xml(&[(100, 0, 1)]), &mut notes).unwrap();
+        fill_field_results(&mut body, &numbering_xml(&[(100, 0, 1, 1)]), &mut notes).unwrap();
         (ser(&body), ser(&notes[0]))
     }
 
@@ -603,8 +632,12 @@ mod tests {
         // half -- one instance per list -- belongs to `document.rs`)
         let base = numbering_xml(&[]);
         assert_eq!(base, crate::data::NUMBERING_XML.as_bytes());
-        let xml =
-            String::from_utf8(numbering_xml(&[(100, 0, 1), (101, 0, 1), (102, 0, 5)])).unwrap();
+        let xml = String::from_utf8(numbering_xml(&[
+            (100, 0, 1, 1),
+            (101, 0, 1, 1),
+            (102, 0, 5, 1),
+        ]))
+        .unwrap();
         assert!(xml.contains(r#"<w:startOverride w:val="5"/>"#));
         // Python: numbering_xml([(100, 0, 1), (101, 1, 5), (102, 0, 3)])
         let expected = String::from_utf8(base).unwrap().replace(
@@ -619,7 +652,7 @@ mod tests {
             ),
         );
         assert_eq!(
-            numbering_xml(&[(100, 0, 1), (101, 1, 5), (102, 0, 3)]),
+            numbering_xml(&[(100, 0, 1, 1), (101, 1, 5, 1), (102, 0, 3, 1)]),
             expected.into_bytes()
         );
     }
@@ -664,7 +697,7 @@ mod tests {
     #[test]
     fn seq_and_styleref_switches() {
         check(
-            &numbering_xml(&[(100, 0, 1), (101, 1, 4)]),
+            &numbering_xml(&[(100, 0, 1, 1), (101, 1, 4, 1)]),
             BODY_SEQ_STYLEREF,
             NOTES_SEQ_STYLEREF,
             EXPECT_SEQ_STYLEREF,
@@ -696,7 +729,8 @@ mod tests {
         assert_eq!(format_number(-3, "decimal"), "-3");
     }
 
-    // generated by synth.py (expected values from Python 1.1.0)
+    // generated by synth.py (expected values from Python 1.1.0; the start
+    // override of an upper level and the PAGEREF estimate from 1.3.0)
     // list_formats
     const BODY_LIST_FORMATS: &str = r##"<w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr></w:pPr><w:bookmarkStart w:id="1" w:name="m1"/><w:r><w:t>a</w:t></w:r><w:bookmarkEnd w:id="1"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="1"/><w:numId w:val="1"/></w:numPr></w:pPr><w:bookmarkStart w:id="2" w:name="m2"/><w:r><w:t>b</w:t></w:r><w:bookmarkEnd w:id="2"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="2"/><w:numId w:val="1"/></w:numPr></w:pPr><w:bookmarkStart w:id="3" w:name="m3"/><w:r><w:t>c</w:t></w:r><w:bookmarkEnd w:id="3"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="2"/><w:numId w:val="1"/></w:numPr></w:pPr><w:bookmarkStart w:id="4" w:name="m4"/><w:r><w:t>c2</w:t></w:r><w:bookmarkEnd w:id="4"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="1"/><w:numId w:val="1"/></w:numPr></w:pPr><w:bookmarkStart w:id="5" w:name="m5"/><w:r><w:t>b2</w:t></w:r><w:bookmarkEnd w:id="5"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="4"/><w:numId w:val="1"/></w:numPr></w:pPr><w:bookmarkStart w:id="6" w:name="m6"/><w:r><w:t>bullet</w:t></w:r><w:bookmarkEnd w:id="6"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="3"/><w:numId w:val="2"/></w:numPr></w:pPr><w:bookmarkStart w:id="7" w:name="m7"/><w:r><w:t>deep</w:t></w:r><w:bookmarkEnd w:id="7"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="3"/><w:numId w:val="2"/></w:numPr></w:pPr><w:bookmarkStart w:id="8" w:name="m8"/><w:r><w:t>deep2</w:t></w:r><w:bookmarkEnd w:id="8"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="2"/></w:numPr></w:pPr><w:bookmarkStart w:id="10" w:name="m9"/><w:r><w:t>big</w:t></w:r><w:bookmarkEnd w:id="10"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="3"/></w:numPr></w:pPr><w:bookmarkStart w:id="11" w:name="m10"/><w:r><w:t>zero</w:t></w:r><w:bookmarkEnd w:id="11"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="2"/><w:numId w:val="3"/></w:numPr></w:pPr><w:bookmarkStart w:id="12" w:name="m11"/><w:r><w:t>zero2</w:t></w:r><w:bookmarkEnd w:id="12"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="4"/></w:numPr></w:pPr><w:bookmarkStart w:id="13" w:name="m12"/><w:r><w:t>noabs</w:t></w:r><w:bookmarkEnd w:id="13"/></w:p><w:p><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="99"/></w:numPr></w:pPr><w:bookmarkStart w:id="14" w:name="m13"/><w:r><w:t>nonum</w:t></w:r><w:bookmarkEnd w:id="14"/></w:p><w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m1 \r \h</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m2 \r \h</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m3 \n</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m4 \w</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m5 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m6 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m7 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m8 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m9 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m10 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m11 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m12 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m13 \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF nothere \r</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve">REF m1 \h</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t xml:space="preserve"> </w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>"##;
     const NOTES_LIST_FORMATS: &[&str] = &[];
@@ -722,7 +756,7 @@ mod tests {
         r##" "##,
         r##"[AA]"##,
         r##"[AB]"##,
-        r##"II"##,
+        r##"L"##,
         r##"0"##,
         r##"0.a.i"##,
         r##"1"##,
@@ -787,7 +821,7 @@ mod tests {
         r##" "##,
         r##" "##,
         r##" "##,
-        r##" "##,
+        r##"1"##,
         r##"keep"##,
     ];
     const EXPECT_NOTES_SEQ_STYLEREF: &[&[&str]] = &[];

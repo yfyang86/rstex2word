@@ -1,0 +1,14 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "0761810d13a0d02a2d703408f177d4dcd45a896917310a596f68beacd56c6f38"
+},
+"reconcile": true
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_reconcile.py::test_reconcile_keeps_unchanged_uses_exact_source"
+]
+}

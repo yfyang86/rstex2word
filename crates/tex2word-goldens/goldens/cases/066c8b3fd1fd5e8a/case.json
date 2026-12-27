@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "c3c17a59b66727c4acabf477f3ad5ff4b8c9df01eee869baae309a025620a87c"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_uat_bundle.py::test_uat_bundle_converts_cleanly[bundle:cheetsheet-colored.tex]"
+]
+}

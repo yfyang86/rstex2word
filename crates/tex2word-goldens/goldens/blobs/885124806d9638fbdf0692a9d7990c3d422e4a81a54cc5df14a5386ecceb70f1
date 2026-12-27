@@ -1,0 +1,199 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wcew wcex wcey wcez wcfa wcfb wcfc "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "knuth1984"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Knuth, 1984]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " wcfd wcfe wcff wcfg wcfh wcfi "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "tk1991",
+              "laibson1997",
+              "knuth1984"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Tversky and Kahneman, 1991, Laibson, 1997, Knuth, 1984]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": ". Wcfj wcfk wcfl wcfm wcfn wcfo wcfp wcfq-wcfr wcfs wcft "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "tk1991"
+            ],
+            "mode": "text",
+            "prefix": null,
+            "rendered": "Tversky and Kahneman [1991]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " wcfu wcfv wcfw wcfx wcfy wcfz wcga wcgb wcgc wcgd wcge wcgf wcgg wcgh wcgi wcgj wcgk. Wcgl wcgm wcgn wcgo wcgp wcgq wcgr wcgs wcgt wcgu wcgv wcgw wcgx wcgy wcgz wcha wchb, wchc wchd wche wchf wchg wchh wchi wchj wchk wchl. KEEP36"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": null,
+        "source": "\\begin{center}\\includegraphics[width=2cm]{img.png}\\captionof{figure}{Wcew wcex wcey wcez wcfa wcfb wcfc \\citep{knuth1984} wcfd wcfe wcff wcfg wcfh wcfi \\citep{tk1991,laibson1997,knuth1984}. Wcfj wcfk wcfl wcfm wcfn wcfo wcfp wcfq-wcfr wcfs wcft \\citet{tk1991} wcfu  wcfv wcfw wcfx wcfy wcfz wcga wcgb wcgc wcgd wcge wcgf wcgg wcgh wcgi wcgj wcgk. Wcgl wcgm wcgn wcgo wcgp wcgq wcgr wcgs wcgt wcgu wcgv wcgw wcgx wcgy wcgz wcha wchb, wchc wchd wche wchf wchg wchh wchi wchj wchk wchl. KEEP36}\\end{center}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

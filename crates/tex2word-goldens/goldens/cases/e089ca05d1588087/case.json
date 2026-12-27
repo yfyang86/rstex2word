@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}\\section{A}\\setcounter{subsection}{3}\\subsection{X}\\section{B}\\subsection{Y}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_setcounter_section"
+]
+}

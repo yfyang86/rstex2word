@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}\\fbox{\\parbox{5cm}{\\paragraph{Head} body}}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_heading_command_inside_a_box_prints_its_title"
+]
+}

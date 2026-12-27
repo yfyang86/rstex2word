@@ -7,6 +7,73 @@ tracks the reference implementation and shares its version numbers; see
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.0 — 2026-12-27 — catch up with the Python 1.3.0 reference
+
+Ports the Python tex2word **1.2.0** (yfyang86/tex2word#47–#54) and **1.3.0**
+(the arXiv:2405.06394 paper) releases into the Rust line. The goldens are
+re-recorded from 1.3.0 (1,236 calls of the reference's test suite, up from
+912 for 1.1.0).
+
+### Added
+
+- **Display math numbering**: `\tag`/`\tag*`, `\notag` and `\nonumber` lines,
+  `multline` numbering its last line only. A plain `\ref` to an equation
+  prints "1"; only `\eqref`, `\labelcref` and cleveref add the parentheses.
+- **cleveref and `\autoref` names**: grouping and plurals for `\cref{a,b}`,
+  `\crefrange`, `capitalise`/`noabbrev`, `\crefname`/`\Crefname`.
+- **natbib citations**: `.bbl` labels are split into authors and year
+  (natbib, chicago, harvard, astron, named, apalike), `\citealp`,
+  `\citealt`, `\citeyearpar` and starred forms, and punctuation from the
+  package options, `\setcitestyle`/`\bibpunct`/`\citestyle`, local style
+  files or the bibliography style's preset.
+- **Math**: `\textcolor`/`\color`/`\mathcolor`, `\colorbox`, amsmath's
+  capital accents, `\/` and break hints; a font or colour command reaches
+  the whole group (`\mathbf{x_{T+1}}`), and `{\sum_i} e_i` keeps its operand.
+- **Structure**: the abstract's heading as each class prints it, `\pageref`
+  page estimates, `\setcounter`/`\addtocounter` on sections,
+  `\AtBeginDocument`/`\AtEndDocument`, `\@title`/`\@author`/`\@date` in the
+  body, no title-block date where the class or conference style prints none.
+- **Floats and tables**: captions above tables, subtables' "(a) …" lines and
+  `\ref` to a panel, column specs (`[t]`, `@{…}`, `*{n}{…}`), siunitx digit
+  grouping and options, algorithmic "Require:"/"end if" lines and `[n]`
+  numbering.
+- **Source handling**: `\if0`, `\if` and `\ifnum` on literals, NFSS font
+  selection (`\usefont`, `\fontseries`, `\fontshape`), `\label` inside
+  `\caption`, heading commands inside boxes.
+
+### Fixed
+
+- Reference lists print every entry of a `.bbl` or `thebibliography` and
+  number them by position.
+- A figure with images in one table row and captions in the next pairs them
+  in order; a figure with an image and equations beside it keeps both.
+
+### Changed (API)
+
+- New IR fields (`Ref.more`/`is_range`, `Cite.bare`/`full`,
+  `Heading.number_start`, `MathBlock.line_tags`, table sub-captions,
+  `Algorithm.line_numbers`, `DocumentMeta.abstract_name`/`abstract_form`,
+  `LabelInfo.ref_type`/`type_name`, `Document.sub_labels`/`cref`) and
+  `Lit.color` in the math AST.
+- `parse_bbl`, `build_bibliography`, `resolve_citations`,
+  `siunitx::num_to_text` and `package::numbering_xml` take more arguments.
+- `ColorTable` moved to `tex2word_ir::colors` (still exported as
+  `tex2word_frontend::colors`).
+
+### Golden parity
+
+- IR, report and `.docx` bytes match Python 1.3.0 except where Rust's math
+  coverage differs on purpose (`\overset`/`\stackrel`, `\not`, `\big(`
+  delimiters, blanks kept in `\textit`), and the hint for a PDF figure that
+  cannot be embedded.
+- `gen_math_tables.py` now re-attaches each hand-written `EXTENSIONS` block
+  to its own table; it placed them by position before.
+
+### Known reference behaviour, kept
+
+- `\cref` to a sub-figure prints the panel letter twice ("fig. 1aa"), as
+  Python 1.3.0 does.
+
 ## 2.4.0 — 2026-10-29 — catch up with the Python 1.1.0 reference
 
 Ports the Python tex2word **1.1.0** fixes (yfyang86/tex2word#45/#46) into the

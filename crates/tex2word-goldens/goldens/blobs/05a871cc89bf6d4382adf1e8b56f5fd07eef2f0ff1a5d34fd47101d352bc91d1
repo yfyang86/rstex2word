@@ -1,0 +1,3 @@
+\RequirePackage{natbib}
+% \setcitestyle{square}
+\setcitestyle{authoryear,round,citesep={;},aysep={,},yysep={;}}

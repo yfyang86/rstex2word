@@ -1,0 +1,28 @@
+% probe: arxiv-2405.06394 unit 50 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\paragraph{Wevf}
+\begin{figure}[ht]
+\centering
+\includegraphics[height=.38\linewidth]{img.png}
+\quad
+\includegraphics[height=.38\linewidth]{img.png}
+\caption{\emph{Wevg}: Wevh Wevi2-wevj wevk. \emph{Wevl}: Wevm2-wevn Wevo Wevp}
+\label{fig:gpt2}
+\end{figure}
+\end{document}

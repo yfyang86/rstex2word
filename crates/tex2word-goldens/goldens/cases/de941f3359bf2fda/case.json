@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 4 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\begin{document}\nWfq wfr wfs wft wfu wfv wfw wfx (wfy) wfz wga wgb wgc wgd wge wgf wgg wgh wgi-wgj wgk wgl wgm wgn wgo wgp wgq, (wgr) wgs wgt wgu wgv wgw wgx wgy wgz wha whb whc whd whe whf whg whh whi whj, whk (whl) whm whn who whp whq whr whs wht \\iid. whu whv whw whx why whz wia wib wic, wid wie wif wig \\ood. wih wii wij wik-wil wim.\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "f609b01c2c15e7a0d3ca7813c8027c232aaf23ec4a0d37aec38d913ea20a7c31",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-f609b01c2c]"
+]
+}

@@ -11,6 +11,7 @@ use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Arc;
 
+use tex2word_bib::render::CitePunct;
 use tex2word_ir::pystr;
 use tex2word_ir::{
     AlgLine, Algorithm, Bibliography, Block, CSLItem, Cite, CodeBlock, Colored, Comment,
@@ -25,6 +26,8 @@ use super::frontmatter::is_front_matter;
 use super::helpers::*;
 use crate::colors::ColorTable;
 use crate::siunitx;
+
+super::helpers::lazy_re!(LINE_MARK_RE, r"\\(?:label|tag|nonumber|notag)\b");
 
 static BUILDER_IDS: AtomicUsize = AtomicUsize::new(0);
 const LABEL_SLOT: &str = "\u{0}t2w-label:";
@@ -42,6 +45,50 @@ struct Panel {
     caption: Option<Vec<Inline>>,
     label: Option<String>,
     numbered: bool,
+}
+
+/// The panels of the figure being collected.
+struct Panels {
+    list: Vec<Panel>,
+    /// the panel the last `\caption` went to (a following `\label` is its)
+    current: Option<usize>,
+    /// `\caption`s of this figure, and how often the rest was counted
+    captions: usize,
+    seen: usize,
+}
+
+impl Panels {
+    /// The caption's panel: the image right above it, or -- images in one
+    /// table row, captions in the next -- the first image of that run still
+    /// without a caption.
+    fn caption(&mut self, cap: Vec<Inline>, numbered: bool) {
+        let mut k = self.list.len();
+        while k > 0 && self.list[k - 1].caption.is_none() && self.list[k - 1].image.is_some() {
+            k -= 1;
+        }
+        let run = self.list.len() - k;
+        let captions_after = run >= 2 && {
+            // captions of the figure from this one on (this one included)
+            self.seen += 1;
+            (self.captions + 1).saturating_sub(self.seen) >= 2
+        };
+        let target = if captions_after {
+            k
+        } else if run > 0 {
+            self.list.len() - 1
+        } else {
+            self.list.push(Panel {
+                image: None,
+                caption: None,
+                label: None,
+                numbered,
+            });
+            self.list.len() - 1
+        };
+        self.list[target].caption = Some(cap);
+        self.list[target].numbered = numbered;
+        self.current = Some(target);
+    }
 }
 
 pub(crate) struct Builder {
@@ -100,6 +147,23 @@ pub(crate) struct Builder {
     title_done: bool,
     /// env -> division its counter resets in
     pub theorem_within: HashMap<String, String>,
+    /// natbib punctuation and options (set from the preamble before the
+    /// bibliography is resolved)
+    pub cite_punct: CitePunct,
+    /// subtable panel labels -> [overall table label, panel letter]
+    pub sub_labels: Dict<Vec<String>>,
+    /// numbered heading counters by level (index = level - 1)
+    heading_counts: [i64; 6],
+    /// a value `\setcounter{section}{n}` gave a level for the next heading
+    heading_set: HashMap<i64, i64>,
+    /// levels the current heading numbering instance overrides
+    heading_override_depth: i64,
+    /// algpseudocode/algorithmic `[noend]`: no "end if" lines
+    pub alg_noend: bool,
+    /// algorithm2e numbers its lines (`[linesnumbered]`, `\LinesNumbered`)
+    pub alg2e_numbered: bool,
+    /// the document's siunitx number format (`\sisetup`)
+    pub si: siunitx::Options,
     /// front matter: elsarticle \fnref labels -> marks
     pub(crate) fn_marks: Dict<String>,
     /// front matter: ICML affiliation keys, in author order
@@ -147,6 +211,14 @@ impl Builder {
             pending_listing: None,
             title_done: false,
             theorem_within: HashMap::new(),
+            cite_punct: CitePunct::default(),
+            sub_labels: Dict::new(),
+            heading_counts: [0; 6],
+            heading_set: HashMap::new(),
+            heading_override_depth: 0,
+            alg_noend: false,
+            alg2e_numbered: false,
+            si: siunitx::Options::new(),
             fn_marks: Dict::new(),
             icml_keys: Vec::new(),
             letter_from: None,
@@ -336,6 +408,7 @@ impl Builder {
                 Block::Table(t) => {
                     self.resolve_label(&mut t.label);
                     self.resolve_opt_inlines(&mut t.caption);
+                    self.resolve_opt_inlines(&mut t.subcaption);
                     for row in t.rows.iter_mut() {
                         for cell in row.cells.iter_mut() {
                             self.resolve_blocks(&mut cell.blocks);
@@ -575,9 +648,14 @@ impl Builder {
             let kind = ref_kind(name).unwrap();
             let style = ref_style(name);
             if groups.len() >= 2 {
-                out.push(make_ref(pystr::strip(&chars_of(groups[0])), kind, style));
-                out.push(Inline::text(" to "));
-                out.push(make_ref(pystr::strip(&chars_of(groups[1])), kind, "plain"));
+                out.push(Inline::Ref(Ref {
+                    key: pystr::strip(&chars_of(groups[0])).into(),
+                    ref_kind: kind.into(),
+                    style: style.into(),
+                    more: vec![pystr::strip(&chars_of(groups[1])).into()],
+                    is_range: true,
+                    ..Default::default()
+                }));
             } else if let Some(last) = groups.last() {
                 out.push(make_ref(pystr::strip(&chars_of(last)), kind, style));
             }
@@ -591,6 +669,18 @@ impl Builder {
                 .map(pystr::strip)
                 .filter(|k| !k.is_empty())
                 .collect();
+            if is_ref_list(name) && !keys.is_empty() {
+                // one reference to several labels: the back-end writes
+                // cleveref's grouped form ("sections 1 and 2 and fig. 3")
+                out.push(Inline::Ref(Ref {
+                    key: keys[0].into(),
+                    ref_kind: kind.into(),
+                    style: style.into(),
+                    more: keys[1..].iter().map(|k| k.to_string()).collect(),
+                    ..Default::default()
+                }));
+                return;
+            }
             for (idx, key) in keys.iter().enumerate() {
                 if idx > 0 {
                     // cleveref joins multi-labels with ", " / " and "
@@ -617,12 +707,19 @@ impl Builder {
                 .map(str::to_string)
                 .collect();
             let (prefix, suffix) = self.cite_locators(node);
+            // natbib: \cite is textual only when it has no optional argument
+            let noted = argnlist(node)
+                .iter()
+                .flatten()
+                .any(|a| matches!(group_parts(a), Some((_, d)) if d.0 == "[" && d.1 == "]"));
             out.push(Inline::Cite(Cite {
                 keys,
                 mode: mode.into(),
                 prefix,
                 suffix,
                 rendered: None,
+                bare: name == "cite" && !noted,
+                full: has_star(node),
             }));
             return;
         }
@@ -773,7 +870,7 @@ impl Builder {
             let groups = brace_groups(node);
             let num = groups
                 .first()
-                .map_or(String::new(), |g| siunitx::num_to_text(&chars_of(g)));
+                .map_or(String::new(), |g| self.num_text(&chars_of(g), node));
             let unit = groups
                 .get(1)
                 .map_or(String::new(), |g| siunitx::units_to_text(g));
@@ -782,9 +879,8 @@ impl Builder {
             return;
         }
         if name == "num" {
-            out.push(Inline::text(siunitx::num_to_text(&chars_of(&group_nodes(
-                node,
-            )))));
+            let text = self.num_text(&chars_of(&group_nodes(node)), node);
+            out.push(Inline::text(text));
             return;
         }
         if name == "ang" {
@@ -797,8 +893,8 @@ impl Builder {
             // a to b [unit]
             let groups = brace_groups(node);
             if groups.len() >= 2 {
-                let a = siunitx::num_to_text(&chars_of(groups[0]));
-                let b = siunitx::num_to_text(&chars_of(groups[1]));
+                let a = self.num_text(&chars_of(groups[0]), node);
+                let b = self.num_text(&chars_of(groups[1]), node);
                 let unit = groups
                     .get(2)
                     .map_or(String::new(), |g| siunitx::units_to_text(g));
@@ -818,7 +914,7 @@ impl Builder {
                 let items: Vec<String> = chars_of(first)
                     .split(';')
                     .filter(|x| !pystr::strip(x).is_empty())
-                    .map(|x| siunitx::num_to_text(pystr::strip(x)))
+                    .map(|x| self.num_text(pystr::strip(x), node))
                     .collect();
                 let unit = groups
                     .get(1)
@@ -844,6 +940,22 @@ impl Builder {
             for g in brace_groups(node) {
                 let inner = self.inlines(g);
                 out.extend(inner);
+            }
+            return;
+        }
+        if matches!(
+            name,
+            "section" | "subsection" | "subsubsection" | "paragraph" | "subparagraph"
+        ) {
+            // a heading where only inline content can go (a \parbox, a box
+            // title, a note): LaTeX prints its title there, in bold
+            let title = self.inlines(&group_nodes(node));
+            if !title.is_empty() {
+                out.push(Inline::Emphasis(Emphasis {
+                    inlines: title,
+                    kind: "bold".into(),
+                }));
+                out.push(Inline::text(" "));
             }
             return;
         }
@@ -950,6 +1062,14 @@ impl Builder {
             latex: node.latex_verbatim().to_string(),
             reason: format!("unsupported macro \\{name}"),
         }));
+    }
+
+    /// A number as siunitx prints it, honouring the command's own options.
+    fn num_text(&self, s: &str, node: &Node) -> String {
+        let options = optional_group(node)
+            .filter(|o| !o.is_empty())
+            .map(|o| siunitx::parse_keyvals(&chars_of(o)));
+        siunitx::num_to_text(s, &self.si, options.as_ref())
     }
 
     /// Expand a glossaries/acronym reference (\gls/\acrshort/…) to text.
@@ -1156,6 +1276,9 @@ impl Builder {
                 }
                 if name == "appendix" || name == "beginappendix" {
                     self.in_appendix = true;
+                    continue;
+                }
+                if matches!(name, "setcounter" | "addtocounter") && self.heading_counter(node) {
                     continue;
                 }
                 if section_level(name.trim_end_matches('*'), false).is_some() {
@@ -1488,31 +1611,93 @@ impl Builder {
         let is_part = name == "part";
         let numbered = !has_star(node) && (is_numbered_section(name) || is_part);
         let label = self.label_target(None);
-        out.push(Block::Heading(Heading {
+        let mut heading = Heading {
             level,
             inlines: inner,
             label,
             numbered,
             appendix: self.in_appendix && numbered && !is_part,
             part: is_part,
-        }));
+            number_start: None,
+        };
+        if numbered && !is_part && !heading.appendix && (1..=6).contains(&level) {
+            let at = level as usize - 1;
+            let counts = &mut self.heading_counts;
+            if let Some(value) = self.heading_set.remove(&level) {
+                // \setcounter before this heading
+                counts[at] = value.saturating_add(1);
+                heading.number_start = Some(counts[..=at].to_vec());
+                self.heading_override_depth = level;
+            } else {
+                counts[at] = counts[at].saturating_add(1);
+                if level < self.heading_override_depth {
+                    // leave an instance whose deeper start override would make
+                    // every later sub-level restart at it ("2.4" for "2.1")
+                    heading.number_start = Some(counts[..=at].to_vec());
+                    self.heading_override_depth = level;
+                }
+            }
+            counts[at + 1..].fill(0);
+            // a higher heading resets the deeper counters
+            self.heading_set.retain(|&k, _| k <= level);
+        }
+        out.push(Block::Heading(heading));
+    }
+
+    /// `\setcounter`/`\addtocounter` on a sectioning counter: the next heading
+    /// of that level is numbered from the new value. True if handled.
+    fn heading_counter(&mut self, node: &Node) -> bool {
+        let groups = brace_groups(node);
+        if groups.len() < 2 {
+            return false;
+        }
+        let name = chars_of(groups[0]);
+        let name = pystr::strip(&name);
+        let Some(level) = section_level(name, self.book_mode) else {
+            return false;
+        };
+        if name == "part" || (name == "chapter" && !self.book_mode) || !(1..=6).contains(&level) {
+            return false;
+        }
+        let Some(value) = pystr::parse_int(pystr::strip(&chars_of(groups[1]))) else {
+            return false;
+        };
+        let current = self
+            .heading_set
+            .get(&level)
+            .copied()
+            .unwrap_or(self.heading_counts[level as usize - 1]);
+        let new = if node.macroname() == Some("setcounter") {
+            value
+        } else {
+            current.saturating_add(value)
+        };
+        self.heading_set.insert(level, new);
+        true
     }
 
     fn math_block(&mut self, verbatim: &str, env: &str, numbered: bool) -> Block {
         let latex = strip_math_delims(verbatim, env);
-        // Per-line labels, aligned with the lines the math engine renders
+        // Per-line labels and tags, aligned with the lines the math engine renders
         let mut line_labels: Vec<Option<String>> = Vec::new();
-        if latex.contains("\\label") {
+        let mut line_tags: Vec<Option<String>> = Vec::new();
+        if LINE_MARK_RE.is_match(&latex) {
             for seg in tex2word_math::omml::split_top_level(&latex, "\\\\") {
-                let lab = if seg.contains("\\label") {
-                    extract_label(&seg)
-                } else {
-                    None
-                };
                 if !pystr::strip(&LABEL_TAG_RE.sub("", &seg)).is_empty() {
-                    line_labels.push(lab);
+                    line_labels.push(if seg.contains("\\label") {
+                        extract_label(&seg)
+                    } else {
+                        None
+                    });
+                    line_tags.push(line_tag(&seg));
                 }
             }
+        }
+        if !latex.contains("\\label") {
+            line_labels.clear();
+        }
+        if line_tags.iter().all(Option::is_none) {
+            line_tags.clear();
         }
         let label = line_labels
             .iter()
@@ -1527,6 +1712,7 @@ impl Builder {
             label,
             env: env.into(),
             line_labels,
+            line_tags,
         })
     }
 
@@ -1826,14 +2012,22 @@ impl Builder {
                 _ => {}
             }
         }
-        let lines: Vec<AlgLine> =
-            crate::algorithms::parse_algorithm_body(nodelist, &mut |ns| self.inlines(ns));
+        let end_lines = !self.alg_noend;
+        let lines: Vec<AlgLine> = crate::algorithms::parse_algorithm_body(
+            nodelist,
+            &mut |ns| self.inlines(ns),
+            end_lines,
+        );
+        // algorithm2e is numbered with linesnumbered/\LinesNumbered
+        let line_numbers = crate::algorithms::algorithmic_numbering(nodelist)
+            .unwrap_or(i64::from(self.alg2e_numbered));
         let label = self.label_target(label);
         Block::Algorithm(Algorithm {
             lines,
             caption,
             label,
             numbered: true,
+            line_numbers,
         })
     }
 
@@ -1976,13 +2170,34 @@ impl Builder {
         };
         // panels: one entry per top-level \includegraphics (plus a possible
         // leading caption-only entry)
-        let mut panels: Vec<Panel> = Vec::new();
+        let mut panels = Panels {
+            list: Vec::new(),
+            current: None,
+            captions: walk_macros(nodelist)
+                .iter()
+                .filter(|m| matches!(m.macroname(), Some("caption" | "captionof")))
+                .count(),
+            seen: 0,
+        };
         self.collect_figure_parts(nodelist, &mut fig, Some(&mut panels));
+        let panels = panels.list;
         let img_panels = panels.iter().filter(|p| p.image.is_some()).count();
         if !fig.subfigures.is_empty() || img_panels <= 1 {
             if fig.image.is_none() && fig.subfigures.is_empty() && !has_opaque_env(&fig.source) {
                 // no graphic and no drawing env: the figure *is* its body
                 fig.blocks = self.figure_body_blocks(nodelist);
+            } else if fig.image.is_some()
+                && fig.subfigures.is_empty()
+                && !has_opaque_env(&fig.source)
+                && has_body_content(nodelist)
+            {
+                // a graphic *and* other content (equations or a table beside
+                // the image): keep all of it, the image in its place
+                let blocks = self.figure_body_blocks(nodelist);
+                if !blocks.is_empty() {
+                    fig.blocks = blocks;
+                    fig.image = None;
+                }
             }
             if fig.image.is_none() && fig.subfigures.is_empty() && fig.blocks.is_empty() {
                 if has_opaque_env(&fig.source) {
@@ -2196,7 +2411,7 @@ impl Builder {
         &mut self,
         nodes: &[Node],
         fig: &mut Figure,
-        mut panels: Option<&mut Vec<Panel>>,
+        mut panels: Option<&mut Panels>,
     ) {
         for child in nodes {
             match &child.kind {
@@ -2228,12 +2443,13 @@ impl Builder {
                         let img = make_image(child);
                         fig.image = Some(img.clone());
                         if let Some(p) = panels.as_deref_mut() {
-                            p.push(Panel {
+                            p.list.push(Panel {
                                 image: Some(img),
                                 caption: None,
                                 label: None,
                                 numbered: true,
                             });
+                            p.current = None;
                         }
                     }
                     "caption" | "captionof" => {
@@ -2242,18 +2458,7 @@ impl Builder {
                         fig.caption = Some(cap.clone());
                         fig.caption_numbered = numbered;
                         if let Some(p) = panels.as_deref_mut() {
-                            match p.last_mut() {
-                                Some(last) if last.caption.is_none() => {
-                                    last.caption = Some(cap);
-                                    last.numbered = numbered;
-                                }
-                                _ => p.push(Panel {
-                                    image: None,
-                                    caption: Some(cap),
-                                    label: None,
-                                    numbered,
-                                }),
-                            }
+                            p.caption(cap, numbered);
                         }
                     }
                     "label" => {
@@ -2261,8 +2466,11 @@ impl Builder {
                         if fig.label.is_none() {
                             fig.label = Some(lab.clone());
                         }
-                        if let Some(last) = panels.as_deref_mut().and_then(|p| p.last_mut()) {
-                            last.label = Some(lab);
+                        if let Some(p) = panels.as_deref_mut() {
+                            let last = p.list.len().checked_sub(1);
+                            if let Some(i) = last.map(|last| p.current.unwrap_or(last)) {
+                                p.list[i].label = Some(lab);
+                            }
                         }
                     }
                     _ => {}
@@ -2340,6 +2548,7 @@ impl Builder {
         }
         let mut caption: Option<Vec<Inline>> = None;
         let mut caption_numbered = true;
+        let mut caption_above = false;
         let mut label: Option<String> = None;
         let mut content: Vec<Node> = Vec::new();
         for child in &unwrap_table_layout(node.nodelist().unwrap_or(&[])) {
@@ -2347,6 +2556,7 @@ impl Builder {
                 Some("caption") => {
                     caption = Some(self.inlines(&group_nodes(child)));
                     caption_numbered = !has_star(child);
+                    caption_above = !content.iter().any(is_table_body);
                 }
                 // \captionof{table}{...} inside the float (e.g. in a rotated
                 // minipage) is the float's caption
@@ -2382,6 +2592,7 @@ impl Builder {
         // attach the float caption/label to the first table (for \ref)
         let slot = self.label_target(label);
         if let Block::Table(t) = &mut sub_blocks[first] {
+            t.caption_above = caption.is_some() && caption_above;
             t.caption = caption;
             t.caption_numbered = caption_numbered;
             t.label = slot;
@@ -2446,9 +2657,16 @@ impl Builder {
     ) {
         let mut outer_caption: Option<Vec<Inline>> = None;
         let mut outer_label: Option<String> = None;
-        for child in node.nodelist().unwrap_or(&[]) {
+        let mut outer_above = false;
+        let nodelist = node.nodelist().unwrap_or(&[]);
+        let first_panel = nodelist.iter().position(|n| std::ptr::eq(n, panels[0]));
+        for (at, child) in nodelist.iter().enumerate() {
             match child.macroname() {
-                Some("caption") => outer_caption = Some(self.inlines(&group_nodes(child))),
+                Some("caption") => {
+                    outer_caption = Some(self.inlines(&group_nodes(child)));
+                    // written before the first panel -> printed above the panels
+                    outer_above = first_panel.is_none_or(|p| p >= at);
+                }
                 Some("label") if outer_label.as_deref().is_none_or(str::is_empty) => {
                     outer_label = Some(chars_of(&group_nodes(child)));
                 }
@@ -2465,26 +2683,23 @@ impl Builder {
                 let Block::Table(t) = &mut sub[ti] else {
                     unreachable!()
                 };
-                let cap = t.caption.take().filter(|c| !c.is_empty());
-                let t_label = t.label.take();
-                if let Some(cap) = cap {
-                    let letter = char::from(b'a' + (i % 26) as u8);
+                let letter = char::from(b'a' + (i % 26) as u8);
+                // the panel's caption becomes its "(a) ..." line
+                if let Some(cap) = t.caption.take().filter(|c| !c.is_empty()) {
                     let mut inl = vec![Inline::text(format!("({letter}) "))];
                     inl.extend(cap);
-                    sub.insert(
-                        ti,
-                        Block::Paragraph(Paragraph {
-                            inlines: inl,
-                            align: Some("center".into()),
-                        }),
-                    );
+                    t.subcaption = Some(inl);
+                    t.subcaption_above = t.caption_above;
                 }
+                t.caption_above = false;
+                let t_label = t.label.take();
                 let t_label = self.current_label(&t_label).filter(|l| !l.is_empty());
                 if let (Some(tl), Some(ol)) =
                     (t_label, outer_label.as_ref().filter(|l| !l.is_empty()))
                 {
-                    // \ref{sub-label} -> the table's number
-                    self.label_aliases.set_default(tl, ol.clone());
+                    // \ref{sub-label} -> "1a"
+                    self.sub_labels
+                        .set_default(tl, vec![ol.clone(), letter.to_string()]);
                 }
             }
             if first_table.is_none() {
@@ -2498,6 +2713,7 @@ impl Builder {
             let slot = self.label_target(outer_label);
             if let Block::Table(t) = &mut out[fi] {
                 t.caption = Some(cap);
+                t.caption_above = outer_above;
                 t.label = slot;
             }
         }
@@ -2517,7 +2733,8 @@ impl Builder {
             caption = c;
             label = l;
         }
-        let rows = self.tabular_rows(&nodes, &colspec);
+        let mut rows = self.tabular_rows(&nodes, &colspec);
+        self.format_numeric_cells(&mut rows, &numeric_columns(&env_colspec(node)));
         Block::Table(Table {
             rows,
             colspec,
@@ -2527,6 +2744,27 @@ impl Builder {
             colwidths,
             ..Table::default()
         })
+    }
+
+    /// siunitx `S` columns print their numbers formatted (`12345` ->
+    /// `12 345`); header text in braces stays as written.
+    fn format_numeric_cells(&self, rows: &mut [TableRow], columns: &HashSet<usize>) {
+        if columns.is_empty() {
+            return;
+        }
+        for row in rows {
+            let mut col = 0usize;
+            for cell in &mut row.cells {
+                if columns.contains(&col) {
+                    if let [Block::Paragraph(p)] = cell.blocks.as_mut_slice() {
+                        if let [Inline::Text(t)] = p.inlines.as_mut_slice() {
+                            t.value = siunitx::num_to_text(&t.value, &self.si, None);
+                        }
+                    }
+                }
+                col = col.saturating_add(usize::try_from(cell.colspan).unwrap_or(0));
+            }
+        }
     }
 
     /// Prepare a `longtable` body for the generic row parser: pull out the
@@ -2827,12 +3065,45 @@ fn typewriter(text: String) -> Inline {
     })
 }
 
+/// A figure body holds content of its own besides graphics and the caption:
+/// display math, a table, a list, a listing.
+fn has_body_content(nodes: &[Node]) -> bool {
+    const BODY_ENVS: &[&str] = &[
+        "tabular",
+        "tabularx",
+        "tabulary",
+        "array",
+        "itemize",
+        "enumerate",
+        "description",
+        "verbatim",
+        "lstlisting",
+        "minted",
+        "algorithmic",
+        "quote",
+    ];
+    nodes.iter().any(|n| match &n.kind {
+        NodeKind::Environment {
+            environmentname,
+            nodelist,
+            ..
+        } => {
+            let base = environmentname.trim_end_matches('*');
+            is_math_env(base) || BODY_ENVS.contains(&base) || has_body_content(nodelist)
+        }
+        NodeKind::Math { .. } => is_display(n),
+        NodeKind::Group { nodelist, .. } => has_body_content(nodelist),
+        _ => false,
+    })
+}
+
 fn make_ref(key: &str, kind: &str, style: &str) -> Inline {
     Inline::Ref(Ref {
         key: key.to_string(),
         ref_kind: kind.into(),
         bookmark: None,
         style: style.into(),
+        ..Default::default()
     })
 }
 

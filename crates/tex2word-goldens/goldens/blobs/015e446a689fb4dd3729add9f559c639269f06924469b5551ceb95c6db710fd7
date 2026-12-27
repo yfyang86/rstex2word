@@ -1,0 +1,53 @@
+% probe: seed unit 75 inside description-body
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{eq:gaussian-smoothing-with-dp}
+\begin{description}\item[Term] KEEP6
+
+Wasj wask wasl wasm wasn waso wasp wasq wasr wass wast wasu wasv. Wasw wasx wasy wasz wata watb watc watd wate watf watg, wath wati watj watk watl watm watn wato watp watq watr wats watt watu watv watw watx-waty watz waua, waub wauc waud waue wauf waug wauh waui wauj wauk waul waum waun. Wauo, waup wauq~\eqref{eq:gaussian-smoothing-with-dp} waur waus waut wauu $(x_1\dots x_D)$ wauv wauw $D$ waux wauy wauz wava wavb wavc wavd wave wavf-wavg \citep{laibson1997}.
+\begin{align}
+\label{eq:unrolling}
+    \forall\,T\in\{1\dots{D}\} \qquad y_T = \sum_{i=1}^{T-1} 
+      ~ \frac{e^{\beta\,k_T^\ttop k_i}}{\sum_{j=1}^{T-1} e^{\beta\,k_T^\ttop k_j} } 
+      ~ v_i~,
+\end{align}\end{description}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

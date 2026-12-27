@@ -1,0 +1,30 @@
+% probe: arxiv-2405.06394 unit 15 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{equation}a_{n} = b\label{eq:gaussian-smoothing-with-dp}\end{equation}
+\vspace{-1ex}
+\begin{equation}
+\label{eq:betterfeatures}
+ \begin{aligned}
+ k_T &= \mathrm{Norm}\big(\textcolor{purple}{\Bar{k}_T}\big) &\text{waqw}  \quad \overbrace{\textcolor{purple}{\Bar{k}_T} = \textcolor{blue}{\tilde{k}_T} + \lambda_{\varphi}\textcolor{purple}{\Bar{k}_{T-1}} \quad\quad \textcolor{blue}{\tilde{k}_T} = W_\varphi\,x_T  }^{\text{waqx waqy waqz wara = Warb, {Warc-1}\dots, 1}}  \\
+   v_T &= \mathrm{Norm}\big(\textcolor{purple}{\Bar{v}_T}\big) & \text{ward}  \quad   \underbrace{\textcolor{purple}{\Bar{v}_T} = \textcolor{blue}{\tilde{v}_T} + \lambda_{\psi}\textcolor{blue}{\tilde{v}_{T+1}} \quad\quad \textcolor{blue}{\tilde{v}_T} = W_\psi\,x_T
+ }_{\text{ware warf warg=Warh wari Warj+1}}
+ \end{aligned}
+\end{equation}
+Wark warl warm warn waro warp warq warr ({\small $\mathrm{Norm}(x)=x/\|x\|$}), wars wart waru warv warw warx wary warz wasa wasb $\beta$ wasc wasd \eqref{eq:gaussian-smoothing-with-dp}.
+\end{document}

@@ -5,19 +5,18 @@ OfficeMath (OMML) equations and live Word fields, and convert the `.docx` back
 to LaTeX.
 
 This is a Rust port of the Python [`tex2word`](https://pypi.org/project/tex2word/)
-**1.1.0**, matching what `pip install tex2word` gives you without extras. It
+**1.3.0**, matching what `pip install tex2word` gives you without extras. It
 has **no crate dependencies**: the XML parser, ZIP container, zlib-compatible
 compressor, regex engine, LaTeX walker and the LaTeX→OMML math engine are all
 in the workspace.
 
-> **Version 2.4.0.** Catches up with the Python 1.1.0 reference: journal
-> front matter for 17 classes, `threeparttable`/`sidewaystable`/sub-tables,
-> real cached field numbers, ordered lists that restart, `\pageref`,
-> `\subref` and listing captions, `\let`/`\csname`/conditionals/counters,
-> block footnotes, and the reference's math fixes. For the inputs recorded
-> from the Python test suite the Rust port produces the same IR and
-> conversion report; `.docx` bytes differ only where Rust's broader math
-> coverage changes them. See [Parity with Python](#parity-with-python) and
+> **Version 2.5.0.** Catches up with the Python 1.3.0 reference: `\tag` and
+> `\notag` equation numbering, cleveref and natbib as LaTeX prints them,
+> coloured math, class-specific abstract headings, subtables and caption
+> positions, and complete reference lists. For the inputs recorded from the
+> Python test suite the Rust port produces the same IR and conversion report
+> and `.docx` bytes, except where Rust's broader math coverage differs on
+> purpose. See [Parity with Python](#parity-with-python) and
 > [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Install
@@ -78,7 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## What it converts
 
-Everything the Python 1.1.0 core install converts, including:
+Everything the Python 1.3.0 core install converts, including:
 
 - **Structure**: title block and abstract, `\part`/`\chapter`/`\section`…
   with auto-numbered multilevel headings, `\appendix`, book/report classes,
@@ -118,18 +117,18 @@ The `tex2word-goldens` crate checks the port against outputs recorded from
 the Python reference (CPython 3.12, pylatexenc 2.11, lxml 6 / libxml2 2.14,
 zlib 1.3):
 
-- **Conversion**: all 496 recorded `convert_source` calls give the same IR
+- **Conversion**: all 701 recorded `convert_source` calls give the same IR
   and report, and the same `.docx` bytes except where a documented
   improvement changes the output on purpose (Rust's broader math symbol
-  coverage; see the CHANGELOG's "Golden parity" notes); all 671
+  coverage; see the CHANGELOG's "Golden parity" notes); all 177
   `parse_document` calls give the same IR and report.
 - **Reverse path**: `read_docx`, `to_latex` (with and without reconciliation,
   and after simulated Word edits), `recover_ir` and `write_latex` match on
   every recorded conversion.
 - **Building blocks**: the LaTeX walker, `latex2text`, macro expansion,
-  preprocessing, BibTeX/`.bbl` parsing, LaTeX→OMML, the regex engine (13,560
+  preprocessing, BibTeX/`.bbl` parsing, LaTeX→OMML, the regex engine (14,834
   function-level cases), XML round-trips and libxml2's error messages for
-  malformed XML (2,250 cases), zlib's compressed output, `validate_docx`, the
+  malformed XML (2,235 cases), zlib's compressed output, `validate_docx`, the
   report helpers and the CLI.
 
 **Figures through system tools.** Where the Python reference needs its

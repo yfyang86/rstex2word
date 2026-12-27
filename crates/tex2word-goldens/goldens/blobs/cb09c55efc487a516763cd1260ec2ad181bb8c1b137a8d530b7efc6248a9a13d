@@ -1,0 +1,2 @@
+\def\maketitle{\par\@maketitle}
+\def\@maketitle{{\LARGE\@title\par}\@author}

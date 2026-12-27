@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 77 inside quote\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\section{Stub A}\\label{sec:3moons}\n\\section{Stub B}\\label{sec:layered_memories}\n\\begin{quote}Wgoc wgod, wgoe wgof wgog Wgoh Wgoi wgoj wgok wgol wgom wgon wgoo wgop wgoq wgor. Wgos, wgot wgou wgov wgow wgox wgoy wgoz wgpa wgpb wgpc wgpd wgpe wgpf wgpg wgph wgpi wgpj. Wgpk, wgpl wgpm wgpn wgpo wgpp wgpq wgpr wgps Wgpt Wgpu wgpv wgpw wgpx wgpy wgpz wgqa wgqb wgqc wgqd wgqe wgqf wgqg wgqh wgqi wgqj wgqk wgql (Wgqm~\\ref{sec:3moons}). Wgqn, Wgqo Wgqp wgqq wgqr wgqs wgqt wgqu-wgqv wgqw, wgqx wgqy wgqz {wgra}\\footnote{Wgrb wgrc wgrd ``wgre wgrf'' wgrg wgrh wgri ``wgrj wgrk wgrl wgrm wgrn wgro wgrp wgrq.''} wgrr wgrs wgrt wgru wgrv wgrw wgrx wgry wgrz wgsa wgsb, wgsc wgsd wgse wgsf wgsg wgsh wgsi wgsj wgsk wgsl wgsm wgsn wgso wgsp wgsq wgsr wgss (Wgst~\\ref{sec:layered_memories}). KEEP37\\end{quote}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "0939694bb376b9bfe1c4bfaf0919369e3556c42ba27e36296e5f6eb5174ed5fa",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-0939694bb3]"
+]
+}

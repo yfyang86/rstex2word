@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 54 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\babistories{\\textsc{BabiStories}}\n\\begin{document}\n\\section{Stub A}\\label{app:figseven}\n\\begin{figure}[ht]\n    \\centering\n    \\includegraphics[width=\\linewidth]{img.png}\n    \\caption{Wfgk wfgl wfgm wfgn wfgo wfgp wfgq wfgr Wfgs Wfgt wfgu wfgv wfgw {\\babistories} wfgx wfgy wfgz wfha. Wfhb wfhc wfhd wfhe wfhf wfhg wfhh wfhi wfhj. Wfhk wfhl-wfhm wfhn wfho wfhp wfhq wfhr wfhs wfht wfhu wfhv wfhw wfhx wfhy Wfhz Wfia wfib.  Wfic Wfid Wfie wfif wfig wfih wfii wfij wfik wfil wfim, wfin wfio wfip wfiq wfir wfis wfit wfiu. \\CHANGE{Wfiv wfiw wfix wfiy wfiz Wfja~\\ref{app:figseven}.}}\n    \\label{fig:gpt2_mm_comparison}\n\\end{figure}\nWfjb~\\ref{fig:gpt2_mm_comparison} wfjc wfjd wfje wfjf wfjg wfjh wfji wfjj wfjk wfjl Wfjm Wfjn wfjo wfjp wfjq wfjr wfjs \\babistories. Wfjt Wfju Wfjv wfjw wfjx wfjy wfjz wfka wfkb wfkc wfkd,\\footnote{Wfke wfkf wfkg wfkh wfki Wfkj Wfkk wfkl wfkm wfkn wfko wfkp wfkq wfkr wfks wfkt, wfku wfkv wfkw wfkx wfky wfkz wfla wflb wflc wfld.} wfle wflf wflg wflh wfli wflj wflk wfll wflm wfln wflo wflp wflq wflr wfls wflt wflu. \\CHANGE{Wflv wflw wflx wfly wflz Wfma~\\ref{app:figseven}.}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "8d71d1a320f21ac82cc35cda76618c6ae94bb9680e8d82507ee3232f315f02b4",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-8d71d1a320]"
+]
+}

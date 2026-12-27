@@ -1,0 +1,457 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "sec:language",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:storygen",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:storygen}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Table",
+        "booktabs": false,
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub C"
+          }
+        ],
+        "caption_above": true,
+        "caption_numbered": true,
+        "colspec": [
+          "left",
+          "left"
+        ],
+        "colwidths": [
+          null,
+          null
+        ],
+        "label": "tab:alternative_tinystories_statistic",
+        "layout": false,
+        "rows": [
+          {
+            "@type": "TableRow",
+            "cells": [
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              },
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "b"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              }
+            ],
+            "is_header": false,
+            "rule_above": false,
+            "rule_below": false
+          }
+        ],
+        "spanning": false,
+        "subcaption": null,
+        "subcaption_above": false
+      },
+      {
+        "@type": "Algorithm",
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Whlt whlu whlv Whlw "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "sec_language",
+            "is_range": false,
+            "key": "sec:language",
+            "more": [],
+            "ref_kind": "section",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " whlx whly whlz whma whmb whmc whmd whme whmf whmg whmh whmi whmj whmk "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Whml-8whmm7Whmn"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " whmo whmp whmq whmr whms whmt whmu whmv whmw. Whmx whmy whmz whna "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": ". Whnb whnc whnd whne whnf whng whnh whni whnj whnk whnl whnm "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "tk1991"
+            ],
+            "mode": "author",
+            "prefix": null,
+            "rendered": "Tversky and Kahneman",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": ". Whnn "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "tab_alternative_tinystories_statistic",
+            "is_range": false,
+            "key": "tab:alternative_tinystories_statistic",
+            "more": [],
+            "ref_kind": "table",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " whno whnp whnq whnr whns whnt whnu "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " whnv, whnw whnx whny whnz whoa whob "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Whoc"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " whod whoe "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "laibson1997"
+            ],
+            "mode": "text",
+            "prefix": null,
+            "rendered": "Laibson [1997]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": ". Whof whog whoh whoi whoj whok whol whom whon whoo whop whoq whor whos whot whou whov whow whox whoy whoz whpa whpb whpc whpd whpe, whpf whpg whph whpi whpj whpk whpl whpm whpn whpo "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "knuth1984"
+            ],
+            "mode": "author",
+            "prefix": null,
+            "rendered": "Knuth",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " (Whpp "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_storygen",
+            "is_range": false,
+            "key": "fig:storygen",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": "). Whpq whpr whps whpt whpu whpv whpw whpx Whpy. KEEP75"
+          }
+        ],
+        "label": null,
+        "line_numbers": 0,
+        "lines": [
+          {
+            "@type": "AlgLine",
+            "indent": 0,
+            "inlines": [
+              {
+                "@type": "Math",
+                "latex": "x \\gets 1"
+              }
+            ],
+            "number": true
+          }
+        ],
+        "numbered": true
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:storygen": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_storygen",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "sec:language": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_language",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "tab:alternative_tinystories_statistic": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_alternative_tinystories_statistic",
+        "counter_name": "Table",
+        "kind": "table",
+        "name": "Stub C",
+        "number": null,
+        "ref_type": "table",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:storygen": {
+      "bookmark": "fig_storygen",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "sec:language": {
+      "bookmark": "sec_language",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "tab:alternative_tinystories_statistic": {
+      "bookmark": "tab_alternative_tinystories_statistic",
+      "counter": "Table",
+      "kind": "table"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

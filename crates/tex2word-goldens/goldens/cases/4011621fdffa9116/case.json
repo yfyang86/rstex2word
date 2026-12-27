@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "bce5fc72ea17f1050c9a5346343b7ef11e06d9b0bb78659b0df216f34183a0ce"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_cite_variants.py::test_valid"
+]
+}

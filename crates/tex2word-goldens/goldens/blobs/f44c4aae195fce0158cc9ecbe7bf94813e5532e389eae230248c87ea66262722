@@ -1,0 +1,337 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:one-head-loss-all",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:one-head-loss-all}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:3-head-loss-all",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:3-head-loss-all}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub C"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:attn-3-heads",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub C}\\label{fig:attn-3-heads}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "ItemList",
+        "description": false,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wdiu wdiv wdiw wdix wdiy (Wdiz "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "fig_one_head_loss_all",
+                    "is_range": false,
+                    "key": "fig:one-head-loss-all",
+                    "more": [],
+                    "ref_kind": "figure",
+                    "style": "plain"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "), wdja wdjb wdjc wdjd wdje wdjf wdjg "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\mathrm{lcm}(p_1,p_2,p_3)"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wdjh, wdji wdjj, wdjk wdjl wdjm wdjn wdjo wdjp wdjq wdjr wdjs wdjt (wdju wdjv wdjw). Wdjx wdjy wdjz, wdka wdkb wdkc wdkd wdke wdkf wdkg wdkh. Wdki wdkj wdkk, wdkl wdkm wdkn wdko wdkp wdkq wdkr wdks wdkt wdku wdkv wdkw, wdkx wdky wdkz wdla wdlb wdlc wdld."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          },
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wdle wdlf wdlg-wdlh wdli (Wdlj "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "fig_3_head_loss_all",
+                    "is_range": false,
+                    "key": "fig:3-head-loss-all",
+                    "more": [],
+                    "ref_kind": "figure",
+                    "style": "plain"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "), wdlk wdll wdlm wdln wdlo wdlp wdlq wdlr "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "p_1"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ", "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "p_2"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ", wdls "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "p_3"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wdlt (wdlu wdlv), wdlw wdlx wdly wdlz wdma wdmb wdmc wdmd wdme wdmf wdmg wdmh. Wdmi wdmj wdmk wdml wdmm wdmn Wdmo "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "fig_attn_3_heads",
+                    "is_range": false,
+                    "key": "fig:attn-3-heads",
+                    "more": [],
+                    "ref_kind": "figure",
+                    "style": "plain"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wdmp wdmq Wdmr. Wdms wdmt wdmu wdmv wdmw wdmx wdmy wdmz wdna wdnb wdnc wdnd wdne wdnf "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\max(p_1,p_2,p_3)"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wdng wdnh wdni wdnj (wdnk wdnl wdnm), wdnn wdno wdnp wdnq wdnr "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\mathrm{lcm}(p_1,p_2,p_3)"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " (wdns wdnt) wdnu wdnv wdnw wdnx. Wdny wdnz wdoa, "
+                  },
+                  {
+                    "@type": "Emphasis",
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "wdob wdoc wdod wdoe wdof wdog wdoh wdoi wdoj wdok wdol wdom wdon wdoo wdop wdoq wdor"
+                      }
+                    ],
+                    "kind_": "italic"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ". Wdos wdot wdou "
+                  },
+                  {
+                    "@type": "Emphasis",
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "wdov wdow wdox wdoy, wdoz wdpa wdpb wdpc wdpd wdpe wdpf"
+                      }
+                    ],
+                    "kind_": "italic"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          }
+        ],
+        "ordered": false,
+        "start": 1
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:3-head-loss-all": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_3_head_loss_all",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:attn-3-heads": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_attn_3_heads",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub C",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:one-head-loss-all": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_one_head_loss_all",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:3-head-loss-all": {
+      "bookmark": "fig_3_head_loss_all",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "fig:attn-3-heads": {
+      "bookmark": "fig_attn_3_heads",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "fig:one-head-loss-all": {
+      "bookmark": "fig_one_head_loss_all",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

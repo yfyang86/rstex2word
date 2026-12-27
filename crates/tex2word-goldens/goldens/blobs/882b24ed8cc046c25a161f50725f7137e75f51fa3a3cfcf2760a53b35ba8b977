@@ -1,0 +1,280 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "tab:icll_iid_100",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:icll_acc",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:icll_acc}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub section"
+          }
+        ],
+        "label": null,
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "KEEP115"
+          }
+        ]
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wiyy-wiyz wiza wizb wizc"
+          }
+        ],
+        "label": null,
+        "level": 2,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wizd "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "tab_icll_iid_100",
+            "is_range": false,
+            "key": "tab:icll_iid_100",
+            "more": [],
+            "ref_kind": "section",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " wize wizf Wizg wizh wizi wizj wizk wizl wizm wizn "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wizo"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "knuth1984"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Knuth, 1984]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " wizp 100 wizq wizr. Wizs wizt wizu wizv wizw, wizx wizy wizz wjaa, wjab wjac wjad wjae wjaf wjag wjah wjai Wjaj "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_icll_acc",
+            "is_range": false,
+            "key": "fig:icll_acc",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wjak wjal wjam wjan wjao wjap wjaq wjar wjas 100 wjat wjau wjav (wjaw wjax) wjay wjaz wjba wjbb. Wjbc wjbd, wjbe wjbf Wjbg "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_icll_acc",
+            "is_range": false,
+            "key": "fig:icll_acc",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ", wjbh wjbi "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "wjbj wjbk wjbl wjbm wjbn wjbo (wjbp Wjbq) wjbr wjbs wjbt wjbu-wjbv wjbw (wjbx Wjby)"
+              }
+            ],
+            "kind_": "italic"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:icll_acc": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_icll_acc",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "tab:icll_iid_100": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_icll_iid_100",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:icll_acc": {
+      "bookmark": "fig_icll_acc",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "tab:icll_iid_100": {
+      "bookmark": "tab_icll_iid_100",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

@@ -1,0 +1,266 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Main"
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": null,
+        "source": "\\begin{figure}[h]\\centering\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Wcs wct wcu wcv wcw wcx wcy, \\emph{Wcz Wda}, wdb wdc wdd wde wdf wdg wdh wdi wdj wdk wdl wdm wdn wdo wdp wdq. Wdr wds wdt wdu wdv wdw wdx wdy \\citep{tk1991,laibson1997} wdz wea web \\citep{knuth1984} wec wed wee. Wef weg, Weh Wei wej wek wel wem wen weo wep weq wer wes wet weu wev wew wex \\citep{tk1991}. Wey wez wfa wfb wfc wfd wfe wff wfg \\citep{laibson1997,knuth1984}, Wfh Wfi wfj wfk wfl wfm wfn wfo wfp. KEEP184}\\end{subfigure}\\hfill\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Other}\\end{subfigure}\\caption{Main}\\end{figure}",
+        "spanning": false,
+        "subfigures": [
+          {
+            "@type": "SubFigure",
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Wcs wct wcu wcv wcw wcx wcy, "
+              },
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wcz Wda"
+                  }
+                ],
+                "kind_": "italic"
+              },
+              {
+                "@type": "Text",
+                "value": ", wdb wdc wdd wde wdf wdg wdh wdi wdj wdk wdl wdm wdn wdo wdp wdq. Wdr wds wdt wdu wdv wdw wdx wdy "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "tk1991",
+                  "laibson1997"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Tversky and Kahneman, 1991, Laibson, 1997]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": " wdz wea web "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "knuth1984"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Knuth, 1984]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": " wec wed wee. Wef weg, Weh Wei wej wek wel wem wen weo wep weq wer wes wet weu wev wew wex "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "tk1991"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Tversky and Kahneman, 1991]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ". Wey wez wfa wfb wfc wfd wfe wff wfg "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "laibson1997",
+                  "knuth1984"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Laibson, 1997, Knuth, 1984]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ", Wfh Wfi wfj wfk wfl wfm wfn wfo wfp. KEEP184"
+              }
+            ],
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": null,
+              "scale": null,
+              "trim": null,
+              "width": 720000.0
+            },
+            "label": null
+          },
+          {
+            "@type": "SubFigure",
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Other"
+              }
+            ],
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": null,
+              "scale": null,
+              "trim": null,
+              "width": 720000.0
+            },
+            "label": null
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{graphicx,amsmath}\\begin{document}\\begin{figure}\\centering\\begin{minipage}{.3\\linewidth}\\includegraphics{a.png}\\end{minipage}\\begin{minipage}{.4\\linewidth}\\begin{align*}N_h &= 1 \\text{~or~} 3\\\\ y &= W x\\end{align*}\\end{minipage}\\caption{An architecture.}\\label{fig:arch}\\end{figure}See \\ref{fig:arch}.\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_equations_beside_the_image_of_a_figure_are_kept"
+]
+}

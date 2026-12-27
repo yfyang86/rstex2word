@@ -104,8 +104,9 @@ node! {
 
 node! {
     /// A cross-reference (`\ref`/`\eqref`/`\cref`/`\pageref`/…). `bookmark` is
-    /// filled in by the cross-reference pass. `style` is `plain` (bare number),
-    /// `abbrev` (`fig. N`) or `full` (`Figure N`).
+    /// filled in by the cross-reference pass. `style` is `plain` (bare number,
+    /// `\ref`), `eqref` (an equation number in parentheses), `abbrev`
+    /// (cleveref's `\cref` names), `full` (`\Cref`) or `auto` (`\autoref`).
     Ref {
         key: String = "key" => String::new(),
         /// `generic`, `equation`, `figure`, `table`, `section`, `theorem`,
@@ -113,11 +114,15 @@ node! {
         ref_kind: String = "ref_kind" => "generic".into(),
         bookmark: Option<String> = "bookmark" => None,
         style: String = "style" => "plain".into(),
+        /// the further keys of a `\cref{a,b,c}`; `[b]` of a `\crefrange{a}{b}`
+        more: Vec<String> = "more" => Vec::new(),
+        is_range: bool = "is_range" => false,
     }
 }
 
 node! {
-    /// A citation. `mode` is `paren`, `text`, `foot`, `author`, `year` or `num`;
+    /// A citation. `mode` is `paren`, `text`, `foot`, `author`, `year`, `num`,
+    /// `alp`, `alt` or `yearpar`;
     /// `rendered` is the formatted in-text marker filled by the citation pass.
     Cite {
         keys: Vec<String> = "keys" => Vec::new(),
@@ -125,6 +130,10 @@ node! {
         prefix: Option<String> = "prefix" => None,
         suffix: Option<String> = "suffix" => None,
         rendered: Option<String> = "rendered" => None,
+        /// a bare `\cite`: textual under natbib's author-year mode
+        bare: bool = "bare" => false,
+        /// starred form (`\citet*`): the full author list
+        full: bool = "full" => false,
     }
 }
 
@@ -364,6 +373,9 @@ node! {
         appendix: bool = "appendix" => false,
         /// `\part` -> "Part I" upper-roman, independent of the section counter
         part: bool = "part" => false,
+        /// `\setcounter{section}{4}` before this heading: the heading counters
+        /// from here on, top level first (`[5]` -> "5"; `[2, 4]` -> "2.4")
+        number_start: Option<Vec<i64>> = "number_start" => None,
     }
 }
 
@@ -387,6 +399,10 @@ node! {
         /// numbered lines of a multi-line `align`/`eqnarray`. Empty for a
         /// single equation (`label` carries it).
         line_labels: Vec<Option<String>> = "line_labels" => Vec::new(),
+        /// per rendered line, what replaces its number: `None` = the next
+        /// equation number, `""` = none (`\notag`), else the tag as printed.
+        /// Empty when no line has a tag.
+        line_tags: Vec<Option<String>> = "line_tags" => Vec::new(),
     }
 }
 
@@ -449,6 +465,11 @@ node! {
         colwidths: Vec<Option<f64>> = "colwidths" => Vec::new(),
         /// false for `\caption*` (unnumbered caption)
         caption_numbered: bool = "caption_numbered" => true,
+        /// `\caption` came before the tabular -> the caption goes above
+        caption_above: bool = "caption_above" => false,
+        /// a panel's own caption line ("(a) ...") in a table of subtables
+        subcaption: Option<Vec<Inline>> = "subcaption" => None,
+        subcaption_above: bool = "subcaption_above" => false,
         /// `table*` -> span the full page width in a multi-column body
         spanning: bool = "spanning" => false,
         /// a borderless, full-width layout grid (side-by-side minipages), not
@@ -514,6 +535,8 @@ node! {
         caption: Option<Vec<Inline>> = "caption" => None,
         label: Option<String> = "label" => None,
         numbered: bool = "numbered" => true,
+        /// line numbers: 0 = none, n = every n-th line
+        line_numbers: i64 = "line_numbers" => 1,
     }
 }
 
@@ -698,6 +721,10 @@ node! {
         authors: Vec<Vec<Inline>> = "authors" => Vec::new(),
         date: Option<Vec<Inline>> = "date" => None,
         abstract_: Option<Vec<Block>> = "abstract" => None,
+        /// the heading the class prints with the abstract
+        abstract_name: String = "abstract_name" => "Abstract".into(),
+        /// `block`, `runin`, `dash` or `none`
+        abstract_form: String = "abstract_form" => "block".into(),
         keywords: Option<Vec<Inline>> = "keywords" => None,
         affiliations: Vec<Vec<Inline>> = "affiliations" => Vec::new(),
         /// a subtitle (KOMA `\subtitle`, beamer, a CV's job title)
@@ -733,6 +760,10 @@ node! {
         name: Option<String> = "name" => None,
         /// a sub-figure's letter ("a"): `\subref` prints "(a)", `\ref` "1a"
         sub: Option<String> = "sub" => None,
+        /// the target's counter type as cleveref/hyperref name it
+        ref_type: Option<String> = "ref_type" => None,
+        /// a theorem-like target's display name ("Lemma")
+        type_name: Option<String> = "type_name" => None,
     }
 }
 
@@ -747,6 +778,11 @@ node! {
         /// extra `\label`s on an already-labelled target -> the label it kept
         /// (`\label{sec:a}\label{sec:b}` makes `sec:b` an alias of `sec:a`)
         label_aliases: Dict<String> = "label_aliases" => Dict::new(),
+        /// a panel's label -> [the overall float's label, the panel's letter]
+        sub_labels: Dict<Vec<String>> = "sub_labels" => Dict::new(),
+        /// cleveref set-up from the preamble: `{"options": [...], "crefname":
+        /// {type: [singular, plural]}, "Crefname": {...}}`
+        cref: Value = "cref" => Value::Object(Vec::new()),
     }
 }
 

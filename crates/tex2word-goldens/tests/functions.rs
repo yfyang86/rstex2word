@@ -81,7 +81,7 @@ fn call(f: &str, s: &str) -> Option<String> {
             tex2word_latexwalker::latex2text::latex_to_text(s).unwrap_or_else(|_| "<error>".into())
         }
         "parse_bibtex" => dumps(&tex2word_bib::bibtex::parse_bibtex(s).to_json()),
-        "parse_bbl" => dumps(&tex2word_bib::bbl::parse_bbl(s).to_json()),
+        "parse_bbl" => dumps(&tex2word_bib::bbl::parse_bbl(s, "and").to_json()),
         "omml_inline" => omml_json(tex2word_math::omml::render_inline(s).map(|e| vec![e])),
         "omml_block" => omml_json(tex2word_math::omml::render_block_lines(s, true)),
         "omml_block_nocollapse" => omml_json(tex2word_math::omml::render_block_lines(s, false)),

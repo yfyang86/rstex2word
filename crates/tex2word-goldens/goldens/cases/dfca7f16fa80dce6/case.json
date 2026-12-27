@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "efa5a5d5f94ea3459663d78094fcdc259b9c784810098de4668e1f0121339354"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_epigraph.py::test_valid"
+]
+}

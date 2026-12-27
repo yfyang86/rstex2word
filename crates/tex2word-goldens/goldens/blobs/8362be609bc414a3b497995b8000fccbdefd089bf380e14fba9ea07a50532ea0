@@ -1,0 +1,150 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Theorem",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "T."
+              }
+            ]
+          }
+        ],
+        "counter": "Theorem",
+        "kind": "Theorem",
+        "label": "THM:a",
+        "title": null,
+        "within": null
+      },
+      {
+        "@type": "Theorem",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "L."
+              }
+            ]
+          }
+        ],
+        "counter": "Theorem",
+        "kind": "Lemma",
+        "label": "LEM:b",
+        "title": null,
+        "within": null
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "See "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "THM_a",
+            "is_range": false,
+            "key": "THM:a",
+            "more": [],
+            "ref_kind": "theorem",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ", "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "LEM_b",
+            "is_range": false,
+            "key": "LEM:b",
+            "more": [],
+            "ref_kind": "theorem",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "LEM:b": {
+        "@type": "LabelInfo",
+        "bookmark": "LEM_b",
+        "counter_name": "Theorem",
+        "kind": "theorem",
+        "name": "Lemma",
+        "number": null,
+        "ref_type": "theorem",
+        "sub": null,
+        "type_name": "Lemma"
+      },
+      "THM:a": {
+        "@type": "LabelInfo",
+        "bookmark": "THM_a",
+        "counter_name": "Theorem",
+        "kind": "theorem",
+        "name": "Theorem",
+        "number": null,
+        "ref_type": "theorem",
+        "sub": null,
+        "type_name": "Theorem"
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": null,
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "LEM:b": {
+      "bookmark": "LEM_b",
+      "counter": "Theorem",
+      "kind": "theorem"
+    },
+    "THM:a": {
+      "bookmark": "THM_a",
+      "counter": "Theorem",
+      "kind": "theorem"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

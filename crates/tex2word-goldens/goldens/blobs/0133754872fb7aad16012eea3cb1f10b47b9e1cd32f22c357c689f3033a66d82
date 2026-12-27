@@ -1,0 +1,205 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "tab:gpt_mm_generation_18layers",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Main"
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": null,
+        "source": "\\begin{figure}[h]\\centering\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Wfns wfnt wfnu wfnv wfnw wfnx wfny wfnz wfoa wfob wfoc wfod wfoe wfof wfog wfoh, \\citeauthor{knuth1984} wfoi wfoj-wfok wfol wfom wfon wfoo wfop, wfoq, wfor wfos wfot wfou wfov wfow wfox. Wfoy~\\ref{tab:gpt_mm_generation_18layers} wfoz wfpa Wfpb wfpc wfpd wfpe wfpf wfpg wfph wfpi wfpj wfpk wfpl wfpm wfpn Wfpo Wfpp, wfpq $N_b=18$ wfpr wfps. Wfpt wfpu wfpv wfpw wfpx wfpy wfpz wfqa. KEEP53}\\end{subfigure}\\hfill\\begin{subfigure}{0.45\\textwidth}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Other}\\end{subfigure}\\caption{Main}\\end{figure}",
+        "spanning": false,
+        "subfigures": [
+          {
+            "@type": "SubFigure",
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Wfns wfnt wfnu wfnv wfnw wfnx wfny wfnz wfoa wfob wfoc wfod wfoe wfof wfog wfoh, "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "knuth1984"
+                ],
+                "mode": "author",
+                "prefix": null,
+                "rendered": "Knuth",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": " wfoi wfoj-wfok wfol wfom wfon wfoo wfop, wfoq, wfor wfos wfot wfou wfov wfow wfox. Wfoy "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "tab_gpt_mm_generation_18layers",
+                "is_range": false,
+                "key": "tab:gpt_mm_generation_18layers",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wfoz wfpa Wfpb wfpc wfpd wfpe wfpf wfpg wfph wfpi wfpj wfpk wfpl wfpm wfpn Wfpo Wfpp, wfpq "
+              },
+              {
+                "@type": "Math",
+                "latex": "N_b=18"
+              },
+              {
+                "@type": "Text",
+                "value": " wfpr wfps. Wfpt wfpu wfpv wfpw wfpx wfpy wfpz wfqa. KEEP53"
+              }
+            ],
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": null,
+              "scale": null,
+              "trim": null,
+              "width": 720000.0
+            },
+            "label": null
+          },
+          {
+            "@type": "SubFigure",
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Other"
+              }
+            ],
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": null,
+              "scale": null,
+              "trim": null,
+              "width": 720000.0
+            },
+            "label": null
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "tab:gpt_mm_generation_18layers": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_gpt_mm_generation_18layers",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "tab:gpt_mm_generation_18layers": {
+      "bookmark": "tab_gpt_mm_generation_18layers",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath}\\crefname{section}{sect.}{sects.}\\usepackage{cleveref}\\begin{document}\n\\section{A}\\label{s:a}\n\\section{B}\\label{s:b}\n\\section{C}\\label{s:c}\n\\begin{equation}x\\label{e:x}\\end{equation}\n\\begin{figure}\\caption{F}\\label{f:x}\\end{figure}\n\\cref{s:a,s:b}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_cref_multi.py::test_cleveref_default_names_and_options"
+]
+}

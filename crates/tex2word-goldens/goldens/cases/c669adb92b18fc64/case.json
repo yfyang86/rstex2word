@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "5a21343debd2c1e1c7885f5e2a05851943e24eee614ddf1d14df79aad6aea05b"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_text_symbols_extra.py::test_valid_output"
+]
+}

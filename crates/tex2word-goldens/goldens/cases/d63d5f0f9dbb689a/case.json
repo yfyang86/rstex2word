@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}\\begin{tabular}{ll}A & \\begin{tabular}[t]{@{}l@{}}first\\\\second\\end{tabular}\\\\ B & \\begin{tabular}[b]{c}p\\end{tabular}\\\\\\end{tabular}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_tabular_position_argument_does_not_leak"
+]
+}

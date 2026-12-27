@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{graphicx}\\begin{document}\\begin{figure}\\begin{tabular}{p{.4\\linewidth}p{.4\\linewidth}}\\includegraphics{a.png} & \\includegraphics{b.png} \\\\\\caption{\\label{fig:l}%\n Left.} & \\caption{\\label{fig:r}Right.}\\end{tabular}\\end{figure}\\begin{figure}\\includegraphics{a.png}\\includegraphics{b.png}\\caption{Both.}\\label{fig:both}\\end{figure}See \\ref{fig:l}, \\ref{fig:r} and \\ref{fig:both}.\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_images_in_one_table_row_captions_in_the_next"
+]
+}

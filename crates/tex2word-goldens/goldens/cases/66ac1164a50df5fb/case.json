@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "db0db7f358fed027d98c55f442cc4501b26aaba91a0d27ab797e9b2641d34be9"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_caching.py::test_identical_images_share_one_media_part"
+]
+}

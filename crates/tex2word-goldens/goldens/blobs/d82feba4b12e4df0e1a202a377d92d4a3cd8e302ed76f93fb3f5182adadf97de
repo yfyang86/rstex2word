@@ -1,0 +1,148 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "ItemList",
+        "description": false,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "@type": "ItemList",
+                "description": false,
+                "items": [
+                  {
+                    "@type": "ListItem",
+                    "blocks": [
+                      {
+                        "@type": "Paragraph",
+                        "align": null,
+                        "inlines": [
+                          {
+                            "@type": "Text",
+                            "value": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "@type": "ItemList",
+                        "description": false,
+                        "items": [
+                          {
+                            "@type": "ListItem",
+                            "blocks": [
+                              {
+                                "@type": "Paragraph",
+                                "align": null,
+                                "inlines": [
+                                  {
+                                    "@type": "Text",
+                                    "value": "KEEP85"
+                                  }
+                                ]
+                              },
+                              {
+                                "@type": "Heading",
+                                "appendix": false,
+                                "inlines": [
+                                  {
+                                    "@type": "Text",
+                                    "value": "Wdvd wdve"
+                                  }
+                                ],
+                                "label": "sec:layered_memories",
+                                "level": 1,
+                                "number_start": null,
+                                "numbered": true,
+                                "part": false
+                              }
+                            ],
+                            "label": null,
+                            "term": null
+                          }
+                        ],
+                        "ordered": true,
+                        "start": 1
+                      }
+                    ],
+                    "label": null,
+                    "term": null
+                  }
+                ],
+                "ordered": true,
+                "start": 1
+              }
+            ],
+            "label": null,
+            "term": null
+          }
+        ],
+        "ordered": true,
+        "start": 1
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "sec:layered_memories": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_layered_memories",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Wdvd wdve",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "sec:layered_memories": {
+      "bookmark": "sec_layered_memories",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

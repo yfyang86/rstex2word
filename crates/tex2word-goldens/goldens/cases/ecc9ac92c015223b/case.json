@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{iclr2025_conference}\\title{T}\\author{A}\\begin{document}\\maketitle Body\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_conference_style_prints_no_date"
+]
+}

@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "0b075bc801560dcae7b67ff898f6c6593242ed6cfbcbd7ab9d20389ef8db5224"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_tables.py::test_table_colour_roundtrips"
+]
+}

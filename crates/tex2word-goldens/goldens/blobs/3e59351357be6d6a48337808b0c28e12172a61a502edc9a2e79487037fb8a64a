@@ -1,0 +1,27 @@
+% probe: arxiv-2405.06394 unit 81 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\def\babistories{\textsc{BabiStories}}
+\begin{document}
+\begin{table}\centering\caption{Stub A}\label{tab:gpt2_baseline_hyperparameters}\begin{tabular}{ll}a & b\\ \end{tabular}\end{table}
+\section{Whsa2 whsb whsc whsd}
+\label{sec:gpt2_baseline_hyperparameters}
+Whse \ref{tab:gpt2_baseline_hyperparameters} whsf whsg whsh-whsi whsj whsk whsl Whsm2 whsn whso whsp whsq {\babistories} whsr, whss whst whsu Whsv whsw \cite{laibson1997}, whsx-whsy 512, whsz-whta 512, whtb whtc whtd whte whtf whtg whth whti whtj whtk $1e-4$ whtl whtm whtn.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,265 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [
+          {
+            "@type": "Figure",
+            "blocks": [],
+            "caption": null,
+            "caption_numbered": true,
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": 1.0,
+              "scale": null,
+              "trim": null,
+              "width": null
+            },
+            "label": null,
+            "source": "\\includegraphics[width=\\linewidth]{img.png}",
+            "spanning": false,
+            "subfigures": []
+          },
+          {
+            "@type": "MathBlock",
+            "env": "align",
+            "label": "fig:singlelayer",
+            "latex": "N_h &= 1 \\text{~wctk~} 3\\\\\n    \\mathop{\\rm Stack}_{h=1\\dots N_h}\\left[k_T^{(h)}\\right] &= W_\\varphi\\,x_T &  W_\\varphi&\\in\\mathbb{C}^{3\\times3}\\\\\n    \\mathop{\\rm Stack}_{h=1\\dots N_h}\\left[v_T^{(h)}\\right] &= W_\\psi\\,x_{T+1}  &  W_\\psi&\\in\\mathbb{C}^{3\\times3}\\\\\n    y_t^{(h)} &= \\frac{1}{Z_T}\\, \\sum_{t<T} e^{\\beta \\, k_T^{(h)}\\boldsymbol{\\cdot}k_t^{(h)}}v_t^{(h)} \\\\\n    z_t &= W_z\\,\\mathop{\\rm Stack}_{h=1\\dots N_h}\\left[y_T^{(h)}\\right]  & W_z &\\in\\mathbb{C}^{3\\times3}",
+            "line_labels": [],
+            "line_tags": [],
+            "numbered": false
+          }
+        ],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wctl wctm wctn wcto wctp wctq wctr. Wcts wctt wctu-wctv wctw wctx wcty "
+          },
+          {
+            "@type": "Math",
+            "latex": "N_h=1"
+          },
+          {
+            "@type": "Text",
+            "value": " wctz "
+          },
+          {
+            "@type": "Math",
+            "latex": "N_h=3"
+          },
+          {
+            "@type": "Text",
+            "value": " wcua wcub wcuc wcud wcue wcuf wcug wcuh wcui "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\mathbb{C}^3"
+          },
+          {
+            "@type": "Text",
+            "value": " ("
+          },
+          {
+            "@type": "Math",
+            "latex": "N_h=1"
+          },
+          {
+            "@type": "Text",
+            "value": ") wcuj "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\mathbb{C}^1"
+          },
+          {
+            "@type": "Text",
+            "value": " ("
+          },
+          {
+            "@type": "Math",
+            "latex": "N_h=3"
+          },
+          {
+            "@type": "Text",
+            "value": "). Wcuk wcul wcum "
+          },
+          {
+            "@type": "Math",
+            "latex": "3\\times3\\times2\\times3=54"
+          },
+          {
+            "@type": "Text",
+            "value": " wcun wcuo wcup wcuq wcur wcus wcut wcuu wcuv wcuw wcux wcuy wcuz wcva wcvb 6-wcvc wcvd wcve wcvf 2-wcvg wcvh."
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": "fig:singlelayer",
+        "source": "\\begin{figure}\n    \\centering\n    \\begin{minipage}[c]{.33\\linewidth}\n        \\includegraphics[width=\\linewidth]{img.png}\n    \\end{minipage}\n    ~~~~~~~~~~\n    \\hspace{-.05\\linewidth}\n    \\begin{minipage}[c]{.4\\linewidth}\n    \\small\n    \n    \n    \\begin{align*}\n    N_h &= 1 \\text{~wctk~} 3\\\\\n    \\mathop{\\rm Stack}_{h=1\\dots N_h}\\left[k_T^{(h)}\\right] &= W_\\varphi\\,x_T &  W_\\varphi&\\in\\mathbb{C}^{3\\times3}\\\\\n    \\mathop{\\rm Stack}_{h=1\\dots N_h}\\left[v_T^{(h)}\\right] &= W_\\psi\\,x_{T+1}  &  W_\\psi&\\in\\mathbb{C}^{3\\times3}\\\\\n    y_t^{(h)} &= \\frac{1}{Z_T}\\, \\sum_{t<T} e^{\\beta \\, k_T^{(h)}\\boldsymbol{\\cdot}k_t^{(h)}}v_t^{(h)} \\\\\n    z_t &= W_z\\,\\mathop{\\rm Stack}_{h=1\\dots N_h}\\left[y_T^{(h)}\\right]  & W_z &\\in\\mathbb{C}^{3\\times3}\n    \\end{align*}\n    \\end{minipage}\n    \\caption{Wctl wctm wctn wcto wctp wctq wctr. \n    Wcts wctt wctu-wctv wctw wctx wcty $N_h=1$ wctz $N_h=3$ wcua wcub wcuc wcud wcue wcuf wcug wcuh wcui $\\mathbb{C}^3$ ($N_h=1$) wcuj $\\mathbb{C}^1$ ($N_h=3$). Wcuk wcul wcum $3\\times3\\times2\\times3=54$ wcun wcuo wcup wcuq wcur wcus wcut wcuu wcuv wcuw wcux wcuy wcuz wcva wcvb 6-wcvc wcvd wcve wcvf 2-wcvg wcvh.}\n    \\label{fig:singlelayer}\n\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wcvi wcvj wcvk wcvl wcvm wcvn wcvo wcvp. Wcvq wcvr wcvs wcvt wcvu wcvv wcvw wcvx "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\mathrm{lcm}(p_1,p_2,p_3)"
+          },
+          {
+            "@type": "Text",
+            "value": " wcvy (wcvz wcwa wcwb), wcwc wcwd wcwe wcwf wcwg wcwh wcwi wcwj wcwk wcwl wcwm wcwn wcwo wcwp wcwq wcwr wcws wcwt wcwu wcwv wcww wcwx wcwy."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 1.0,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:one-head-loss-all",
+        "source": "",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wcwz-wcxa wcxb wcxc wcxd wcxe wcxf wcxg. Wcxh wcxi wcxj wcxk wcxl wcxm wcxn wcxo wcxp wcxq wcxr wcxs wcxt wcxu wcxv (wcxw wcxx wcxy), wcxz wcya wcyb wcyc wcyd wcye wcyf, wcyg wcyh wcyi wcyj wcyk wcyl wcym wcyn wcyo wcyp (wcyq wcyr wcys)."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 0.97,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:3-head-loss-all",
+        "source": "",
+        "spanning": false,
+        "subfigures": []
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:3-head-loss-all": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_3_head_loss_all",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wcwz-wcxa wcxb wcxc wcxd wcxe wcxf wcxg. Wcxh wcxi wcxj wcxk wcxl wcxm wcxn wcxo wcxp wcxq wcxr wcxs wcxt wcxu wcxv (wcxw wcxx wcxy), wcxz wcya wcyb wcyc wcyd wcye wcyf, wcyg wcyh wcyi wcyj wcyk wcyl wcym wcyn wcyo wcyp (wcyq wcyr wcys).",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:one-head-loss-all": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_one_head_loss_all",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wcvi wcvj wcvk wcvl wcvm wcvn wcvo wcvp. Wcvq wcvr wcvs wcvt wcvu wcvv wcvw wcvx  wcvy (wcvz wcwa wcwb), wcwc wcwd wcwe wcwf wcwg wcwh wcwi wcwj wcwk wcwl wcwm wcwn wcwo wcwp wcwq wcwr wcws wcwt wcwu wcwv wcww wcwx wcwy.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:singlelayer": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_singlelayer",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:3-head-loss-all": {
+      "bookmark": "fig_3_head_loss_all",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "fig:one-head-loss-all": {
+      "bookmark": "fig_one_head_loss_all",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "fig:singlelayer": {
+      "bookmark": "fig_singlelayer",
+      "counter": "Equation",
+      "kind": "equation"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

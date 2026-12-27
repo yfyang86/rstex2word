@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}{\\fontseries{b}\\selectfont Strong} and {\\fontshape{it}\\selectfont slanted}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_fontseries_and_fontshape"
+]
+}

@@ -9,6 +9,8 @@ use tex2word_ir::pystr;
 use tex2word_ir::{AlgLine, Emphasis, Inline};
 use tex2word_latexwalker::{Node, NodeKind};
 
+use crate::parser::helpers::optional_group;
+
 /// command (lowercased) -> (opener keyword, keyword after the condition)
 fn open(name: &str) -> Option<(&'static str, &'static str)> {
     match name {
@@ -26,18 +28,39 @@ fn stmt(name: &str) -> Option<&'static str> {
         "state" | "statex" => "",
         "return" => "return ",
         "print" => "print ",
-        "require" | "input" | "kwin" => "Input: ",
-        "ensure" | "output" | "kwout" => "Output: ",
+        "require" => "Require: ",
+        "ensure" => "Ensure: ",
+        "input" | "kwin" => "Input: ",
+        "output" | "kwout" => "Output: ",
         "kwresult" => "Result: ",
         "kwdata" => "Data: ",
         _ => return None,
     })
 }
 
+/// The line algpseudocode/algorithmic print for each block end (unless
+/// `noend`).
+fn end_text(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "endif" => "end if",
+        "endfor" => "end for",
+        "endwhile" => "end while",
+        "endloop" => "end loop",
+        "endfunction" => "end function",
+        "endprocedure" => "end procedure",
+        _ => return None,
+    })
+}
+
 fn is_close(name: &str) -> bool {
+    end_text(name).is_some()
+}
+
+/// Statements that label the algorithm's input/output: printed, not numbered.
+fn is_unnumbered(name: &str) -> bool {
     matches!(
         name,
-        "endif" | "endfor" | "endwhile" | "endloop" | "endfunction" | "endprocedure"
+        "require" | "ensure" | "input" | "output" | "kwin" | "kwout" | "kwresult" | "kwdata"
     )
 }
 
@@ -93,17 +116,22 @@ fn find_algorithmic(nodes: &[Node]) -> Option<&Node> {
 }
 
 /// Parse an algorithm body into lines; `inlines` converts a raw node run to
-/// IR inlines (the parser's inline converter).
+/// IR inlines (the parser's inline converter). `end_lines`: print "end
+/// if"/"end for"/… (algpseudocode without `noend`).
 pub fn parse_algorithm_body(
     nodes: &[Node],
     inlines: &mut dyn FnMut(&[Node]) -> Vec<Inline>,
+    end_lines: bool,
 ) -> Vec<AlgLine> {
-    let body = match find_algorithmic(nodes) {
+    let inner = find_algorithmic(nodes);
+    let body = match inner {
         Some(inner) => inner.nodelist().unwrap_or(&[]),
         None => nodes,
     };
     let mut p = Parser {
         inlines,
+        end_lines: end_lines && inner.is_some(),
+        unnumbered: false,
         lines: Vec::new(),
         indent: 0,
         prefix: Vec::new(),
@@ -111,6 +139,29 @@ pub fn parse_algorithm_body(
     };
     p.run(body);
     p.lines
+}
+
+/// `\begin{algorithmic}[n]` -> n (0 without the argument); `None` when the
+/// body is not an algorithmic environment (algorithm2e).
+pub fn algorithmic_numbering(nodes: &[Node]) -> Option<i64> {
+    let inner = find_algorithmic(nodes)?;
+    let Some(group) = optional_group(inner) else {
+        return Some(0);
+    };
+    let text: String = group
+        .iter()
+        .filter_map(|n| match &n.kind {
+            NodeKind::Chars { chars } => Some(chars.as_str()),
+            _ => None,
+        })
+        .collect();
+    let text = pystr::strip(&text);
+    let digits = !text.is_empty() && text.chars().all(pystr::is_digit);
+    Some(if digits {
+        pystr::parse_int(text).unwrap_or(1)
+    } else {
+        1
+    })
 }
 
 /// A pending line item: a raw node (converted on flush) or a built inline.
@@ -121,6 +172,9 @@ enum Pending {
 
 struct Parser<'f> {
     inlines: &'f mut dyn FnMut(&[Node]) -> Vec<Inline>,
+    end_lines: bool,
+    /// the line being built is `\Require`/`\Ensure`/…
+    unnumbered: bool,
     lines: Vec<AlgLine>,
     indent: i64,
     /// content for the line currently being built
@@ -199,9 +253,10 @@ impl Parser<'_> {
             self.lines.push(AlgLine {
                 indent: self.indent.max(0),
                 inlines: out,
-                number: true,
+                number: !self.unnumbered,
             });
         }
+        self.unnumbered = false;
     }
 
     fn emit(&mut self, parts: Vec<Inline>) {
@@ -306,6 +361,9 @@ impl Parser<'_> {
             }
             _ if is_close(name) => {
                 self.indent = (self.indent - 1).max(0);
+                if let Some(text) = end_text(name).filter(|_| self.end_lines) {
+                    self.emit(vec![kw(text)]);
+                }
                 i + 1
             }
             _ => {
@@ -314,6 +372,7 @@ impl Parser<'_> {
                     if !p.is_empty() {
                         self.prefix = vec![kw(p), Inline::text(" ")];
                     }
+                    self.unnumbered = is_unnumbered(name);
                 }
                 i + 1
             }

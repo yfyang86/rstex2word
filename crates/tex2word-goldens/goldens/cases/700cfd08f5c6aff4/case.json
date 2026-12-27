@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "f865aa0d39ef8e4bc8d77175fc842a4427aa112d7f211cd7a19b769fe38f5f54"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_uat_bundle.py::test_uat_bundle_converts_cleanly[bundle:sribe2.tex]"
+]
+}

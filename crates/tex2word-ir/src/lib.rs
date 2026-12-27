@@ -17,6 +17,7 @@
 //! * [`re`] — a regex engine compatible with Python's `re` module;
 //! * [`pyos`] — `os.path` and text-file reading with Python semantics.
 
+pub mod colors;
 pub mod crossref;
 pub mod dict;
 pub mod json;

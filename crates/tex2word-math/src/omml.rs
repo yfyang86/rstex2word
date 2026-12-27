@@ -10,11 +10,11 @@ use tex2word_ir::re::Regex;
 use tex2word_ooxml::xml::{el, preserve_space, qn, sub, Element};
 use tex2word_ooxml::xml_safe;
 
-use crate::latex_math::{self as L, MNode, MathError, Row};
+use crate::latex_math::{self as L, Lit, MNode, MathError, Row};
 
 // strip equation-numbering / label noise before parsing a math line
 static LABEL_RE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\\(?:label|tag|nonumber|notag)\b\s*(?:\{[^{}]*\})?"));
+    LazyLock::new(|| Regex::new(r"\\(?:label|tag|nonumber|notag)\b\*?\s*(?:\{[^{}]*\})?"));
 
 /// CJK ranges (Unified Ideographs + ext A, compat ideographs, kana, Hangul,
 /// CJK symbols/punctuation and fullwidth forms).
@@ -91,13 +91,14 @@ fn plain_math_char(c: char) -> bool {
         )
 }
 
-fn run(text: &str, upright: bool, bold: bool, script: Option<&str>) -> Element {
+fn run(l: &Lit) -> Element {
+    let (text, bold, script) = (l.text.as_str(), l.bold, l.script.as_deref());
     // digits, brackets, punctuation and binary + − are upright in math
     // anyway; as normal text (`m:nor`) they lose Word's operator spacing and
     // LibreOffice shows the brackets as `\(`. Relations keep `m:nor`:
     // LibreOffice's importer rejects a relation without a left operand (an
     // aligned `&= ...` cell).
-    let upright = upright && !text.chars().all(plain_math_char);
+    let upright = l.upright && !text.chars().all(plain_math_char);
     let mut r = el("m:r", &[]);
     if upright || bold || script.is_some() {
         let rpr = sub(&mut r, "m:rPr", &[]);
@@ -113,10 +114,19 @@ fn run(text: &str, upright: bool, bold: bool, script: Option<&str>) -> Element {
             sub(rpr, "m:sty", &[("m:val", "p")]);
         }
     }
+    add_color(&mut r, l);
     let t = sub(&mut r, "m:t", &[]);
     t.text = Some(xml_safe(text));
     preserve_space(t);
     r
+}
+
+/// WordprocessingML run properties follow `m:rPr` in a math run.
+fn add_color(r: &mut Element, l: &Lit) {
+    if let Some(color) = l.color.as_deref().filter(|c| !c.is_empty()) {
+        let rpr = sub(r, "w:rPr", &[]);
+        sub(rpr, "w:color", &[("w:val", color)]);
+    }
 }
 
 // --------------------------------------------------------------------------- //
@@ -130,7 +140,7 @@ fn emit(node: &MNode) -> Vec<Element> {
             if l.text.is_empty() {
                 return Vec::new();
             }
-            vec![run(&l.text, l.upright, l.bold, l.script.as_deref())]
+            vec![run(l)]
         }
         MNode::Row(r) | MNode::Group(r) => emit_row(r),
         other => vec![emit_single(other)],
@@ -164,6 +174,7 @@ fn lone_operator(mut node: &MNode) -> Option<Element> {
     if l.bold {
         sub(rpr, "m:sty", &[("m:val", "b")]);
     }
+    add_color(&mut r, l);
     let t = sub(&mut r, "m:t", &[]);
     t.text = Some(l.text.clone());
     preserve_space(t);

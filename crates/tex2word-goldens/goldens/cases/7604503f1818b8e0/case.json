@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 95 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{figure}[h]\n    \\centering\n    \\includegraphics[width=0.4\\textwidth]{img.png}\n    \\includegraphics[width=0.4\\textwidth]{img.png}\n    \\\\\n    \\caption{Wium wiun wiuo wiup wiuq wiur wius wiut wiuu wiuv (wiuw wiux wiuy wiuz-wiva wivb wivc). Wivd wive wivf wivg wivh wivi wivj wivk wivl wivm wivn wivo wivp wivq Wivr Wivs wivt wivu wivv. \n    Wivw wivx wivy wivz wiwa wiwb wiwc wiwd wiwe. \n    Wiwf wiwg wiwh wiwi wiwj wiwk wiwl 512.\n    }\n    \\label{fig:gpt2_mm_attn}\n\\end{figure}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "38160b0d9366218469bf95cc80bca4f6e72b897dd746b3908e7a9a937299fd11",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-38160b0d93]"
+]
+}

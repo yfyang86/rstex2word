@@ -1,0 +1,208 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Table",
+        "booktabs": false,
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_above": true,
+        "caption_numbered": true,
+        "colspec": [
+          "left",
+          "left"
+        ],
+        "colwidths": [
+          null,
+          null
+        ],
+        "label": "tab:gpt_mm_generation_18layers",
+        "layout": false,
+        "rows": [
+          {
+            "@type": "TableRow",
+            "cells": [
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              },
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "b"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              }
+            ],
+            "is_header": false,
+            "rule_above": false,
+            "rule_below": false
+          }
+        ],
+        "spanning": false,
+        "subcaption": null,
+        "subcaption_above": false
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wfns wfnt wfnu wfnv wfnw wfnx wfny wfnz wfoa wfob wfoc wfod wfoe wfof wfog wfoh, "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "knuth1984"
+            ],
+            "mode": "author",
+            "prefix": null,
+            "rendered": "Knuth",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " wfoi wfoj-wfok wfol wfom wfon wfoo wfop, wfoq, wfor wfos wfot wfou wfov wfow wfox. Wfoy "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "tab_gpt_mm_generation_18layers",
+            "is_range": false,
+            "key": "tab:gpt_mm_generation_18layers",
+            "more": [],
+            "ref_kind": "table",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " wfoz wfpa Wfpb wfpc wfpd wfpe wfpf wfpg wfph wfpi wfpj wfpk wfpl wfpm wfpn Wfpo Wfpp, wfpq "
+          },
+          {
+            "@type": "Math",
+            "latex": "N_b=18"
+          },
+          {
+            "@type": "Text",
+            "value": " wfpr wfps. Wfpt wfpu wfpv wfpw wfpx wfpy wfpz wfqa."
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "tab:gpt_mm_generation_18layers": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_gpt_mm_generation_18layers",
+        "counter_name": "Table",
+        "kind": "table",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "table",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "tab:gpt_mm_generation_18layers": {
+      "bookmark": "tab_gpt_mm_generation_18layers",
+      "counter": "Table",
+      "kind": "table"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

@@ -1,0 +1,46 @@
+% probe: seed unit 78 inside itemize-in-theorem
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub A}\label{fig:gpt2_mm_attn}\end{figure}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub B}\label{fig:mm_attn_details}\end{figure}
+\begin{theorem}\begin{itemize}\item Wimq Wimr Wims wimt wimu wimv wimw wimx wimy wimz wina winb winc, wind wine winf wing winh wini winj wink winl winm winn.  Wino~\ref{fig:gpt2_mm_attn} winp winq winr wins wint winu winv winw winx winy-winz wioa wiob wioc wiod wioe wiof (wiog wioh) wioi wioj wiok-wiol wiom Wion Wioo (wiop wioq). Wior wios wiot wiou wiov 5000 {\babistories} wiow wiox wioy wioz wipa wipb wipc wipd wipe wipf wipg wiph wipi 512 wipj wipk wipl wipm. Wipn wipo wipp wipq wipr wips, wipt wipu wipv ``wipw wipx'' wipy wipz 0 \citep{tk1991}. Wiqa wiqb, wiqc Wiqd Wiqe wiqf wiqg wiqh wiqi wiqj, wiqk wiql wiqm wiqn wiqo wiqp wiqq wiqr wiqs.\footnote{Wiqt wiqu wiqv wiqw wiqx wiqy wiqz wira wirb $\lambda_\varphi$, wirc wird wire Wirf~\ref{fig:mm_attn_details}.} KEEP35\end{itemize}\end{theorem}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

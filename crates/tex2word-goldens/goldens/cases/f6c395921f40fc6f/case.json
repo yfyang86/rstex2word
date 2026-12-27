@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "86a28fb0d5402f3dbe76bfbbfb675d82eed7e83b9117df63ee8d664f2744dd53"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_substack.py::test_three_row_substack"
+]
+}

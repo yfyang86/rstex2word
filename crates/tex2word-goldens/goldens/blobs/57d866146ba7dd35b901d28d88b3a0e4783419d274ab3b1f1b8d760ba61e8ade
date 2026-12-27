@@ -1,0 +1,142 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "ItemList",
+        "description": true,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "KEEP193"
+                  }
+                ]
+              },
+              {
+                "@type": "Figure",
+                "blocks": [],
+                "caption": [
+                  {
+                    "@type": "Text",
+                    "value": "Whij whik whil whim "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "W_\\varphi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ", "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "W_\\psi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ", whin "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "W_z"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " whio whip whiq 3-whir whis. Whit whiu whiv whiw whix whiy whiz whja whjb whjc whjd."
+                  }
+                ],
+                "caption_numbered": true,
+                "image": {
+                  "@type": "Image",
+                  "alt": "img.png",
+                  "angle": null,
+                  "clip": false,
+                  "height": null,
+                  "keep_aspect": false,
+                  "original_format": "png",
+                  "path": "img.png",
+                  "rel_height": null,
+                  "rel_width": 0.8,
+                  "scale": null,
+                  "trim": null,
+                  "width": null
+                },
+                "label": "fig:attn-3-heads",
+                "source": "\\begin{figure}[h]\n    \\centering\n    \\includegraphics[width=.80\\linewidth]{img.png}\n    \\caption{Whij whik whil whim $W_\\varphi$, $W_\\psi$, whin $W_z$ whio whip whiq 3-whir whis. Whit whiu whiv whiw whix whiy whiz whja whjb whjc whjd.}\n    \\label{fig:attn-3-heads}\n\\end{figure}",
+                "spanning": false,
+                "subfigures": []
+              }
+            ],
+            "label": null,
+            "term": [
+              {
+                "@type": "Text",
+                "value": "Term"
+              }
+            ]
+          }
+        ],
+        "ordered": false,
+        "start": 1
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:attn-3-heads": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_attn_3_heads",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Whij whik whil whim , , whin  whio whip whiq 3-whir whis. Whit whiu whiv whiw whix whiy whiz whja whjb whjc whjd.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:attn-3-heads": {
+      "bookmark": "fig_attn_3_heads",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

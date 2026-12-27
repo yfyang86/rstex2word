@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "e7a7cd484b20352e618f144426d381420d22f287fdace854fa5ede607eeb6617"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_reconcile.py::test_inline_reconcile_falls_back_to_manifest_for_ref_paragraphs"
+]
+}

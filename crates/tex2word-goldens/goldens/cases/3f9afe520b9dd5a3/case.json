@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "d981f669a155770a496d9cf2679d49f9574aa40d7e03611455a2712254125db1"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_toc.py::test_toc_manifest_round_trip_exact"
+]
+}

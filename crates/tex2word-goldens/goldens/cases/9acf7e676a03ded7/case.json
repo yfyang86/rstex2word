@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath}\\begin{document}\\begin{multline} a\\label{m} \\\\ b \\end{multline}\\eqref{m}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_multline_numbers_its_last_line_only"
+]
+}

@@ -1,0 +1,155 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "sec:3moons",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:steamroller",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:steamroller}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wejb wejc wejd weje wejf, wejg wejh weji wejj wejk wejl wejm wejn wejo wejp wejq wejr wejs wejt weju wejv. Wejw wejx, wejy wejz weka Wekb "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_steamroller",
+            "is_range": false,
+            "key": "fig:steamroller",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " wekc wekd weke wekf wekg wekh weki wekj wekk wekl wekm wekn weko wekp wekq. Wekr weks wekt weku wekv wekw wekx weky wekz wela welb welc weld wele welf welg welh weli welj welk Well "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "sec_3moons",
+            "is_range": false,
+            "key": "sec:3moons",
+            "more": [],
+            "ref_kind": "section",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ", welm weln welo welp welq welr wels welt welu welv welw welx wely welz wema wemb wemc wemd weme wemf wemg. KEEP5"
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:steamroller": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_steamroller",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "sec:3moons": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_3moons",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:steamroller": {
+      "bookmark": "fig_steamroller",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "sec:3moons": {
+      "bookmark": "sec_3moons",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

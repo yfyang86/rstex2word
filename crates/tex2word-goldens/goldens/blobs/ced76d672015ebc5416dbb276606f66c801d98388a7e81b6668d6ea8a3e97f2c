@@ -1,0 +1,37 @@
+% probe: arxiv-2405.06394 unit 99 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub A}\label{fig:icll_acc}\end{figure}
+\begin{table}
+    \caption{Wjbz-wjca (Wjcb) wjcc wjcd wjce wjcf wjcg wjch \textsc{Wjci} \citep{tk1991} wjcj wjck 100 wjcl wjcm. Wjcn wjco, wjcp, wjcq wjcr wjcs (100 wjct) wjcu wjcv wjcw wjcx wjcy 100 wjcz wjda wjdb wjdc (Wjdd). Wjde wjdf wjdg wjdh Wjdi wjdj ($\sim$0.45) / Wjdk ($\sim$0.75) wjdl wjdm wjdn wjdo Wjdp \ref{fig:icll_acc}, Wjdq wjdr wjds wjdt wjdu wjdv wjdw Wjdx wjdy wjdz (wjea wjeb wjec 100 wjed wjee). }
+    \label{tab:icll_iid_100}
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{c|c|cccccccccc}
+                                       & Wjef Wjeg & wjeh & Wjei & Wjej4 & Wjek & wjel wjem & Wjen3 & Wjeo & Wjep & Wjeq & Wjer \\
+                                       \toprule
+        Wjes ($\uparrow$)          & \textbf{0.959} &0.856 &0.929 &0.846 & \textbf{\underline{0.967}} & 0.816 & 0.794 & 0.870 & \textbf{0.953} & 0.849 & 0.876  \\
+        Wjet ($\downarrow$)             & 0.417 & 0.308 & \textbf{0.268} & 0.350 & \textbf{\underline{0.183}} & 0.348 & 0.425 &0.284 &\textbf{0.244} &0.343 &0.296  \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

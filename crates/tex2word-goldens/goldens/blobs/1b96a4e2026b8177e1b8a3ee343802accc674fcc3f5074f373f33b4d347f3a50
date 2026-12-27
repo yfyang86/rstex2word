@@ -1,0 +1,271 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:gpt2_mm_attn_long",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt2_mm_attn_long}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Body"
+              }
+            ]
+          }
+        ],
+        "border": "404040",
+        "shade": "F2F2F2",
+        "title": [
+          {
+            "@type": "Colored",
+            "bg": null,
+            "fg": "FFFFFF",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wirg "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "fig_gpt2_mm_attn_long",
+                "is_range": false,
+                "key": "fig:gpt2_mm_attn_long",
+                "more": [],
+                "ref_kind": "figure",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wirh wiri wirj wirk wirl wirm wirn wiro 1536 wirp, wirq wirr wirs wirt 512 wiru wirv wirw. Wirx wiry wirz wisa wisb wisc wisd wise wisf wisg wish wisi, wisj wisk wisl wism wisn wiso wisp "
+              },
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wisq"
+                  }
+                ],
+                "kind_": "smallcaps"
+              },
+              {
+                "@type": "Text",
+                "value": " "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "laibson1997"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Laibson, 1997]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": " wisr "
+              },
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wiss"
+                  }
+                ],
+                "kind_": "smallcaps"
+              },
+              {
+                "@type": "Text",
+                "value": " "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "knuth1984"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Knuth, 1984]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ". Wist "
+              },
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wisu"
+                  }
+                ],
+                "kind_": "smallcaps"
+              },
+              {
+                "@type": "Text",
+                "value": " wisv wisw wisx wisy wisz wita witb witc witd wite witf. Witg "
+              },
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "With"
+                  }
+                ],
+                "kind_": "smallcaps"
+              },
+              {
+                "@type": "Text",
+                "value": " witi witj witk witl witm witn wito witp witq. Witr wits witt Witu Witv witw witx wity witz wiua. KEEP171"
+              }
+            ]
+          }
+        ],
+        "title_shade": "404040"
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt2_mm_attn_long": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2_mm_attn_long",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt2_mm_attn_long": {
+      "bookmark": "fig_gpt2_mm_attn_long",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

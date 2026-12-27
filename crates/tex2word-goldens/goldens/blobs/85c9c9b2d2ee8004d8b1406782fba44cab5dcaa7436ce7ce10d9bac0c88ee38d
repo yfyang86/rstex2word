@@ -1,0 +1,165 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Table",
+        "booktabs": true,
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Waax waay waaz waba "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_t)"
+          },
+          {
+            "@type": "Text",
+            "value": " wabb wabc, wabd wabe wabf wabg wabh. Wabi wabj wabk wabl wabm wabn wabo wabp "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_t)_{t\\leq T}"
+          },
+          {
+            "@type": "Text",
+            "value": " wabq wabr wabs wabt wabu wabv wabw wabx waby "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_t)_{t>T}"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wabz waca wacb wacc wacd wace wacf wacg wach waci "
+          },
+          {
+            "@type": "Math",
+            "latex": "x_{T+1}"
+          },
+          {
+            "@type": "Text",
+            "value": " wacj wack wacl wacm-wacn waco wacp wacq wacr. KEEP19"
+          }
+        ],
+        "caption_above": true,
+        "caption_numbered": true,
+        "colspec": [
+          "left",
+          "left"
+        ],
+        "colwidths": [
+          null,
+          null
+        ],
+        "label": "tab:probe",
+        "layout": false,
+        "rows": [
+          {
+            "@type": "TableRow",
+            "cells": [
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "a"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              },
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "b"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              }
+            ],
+            "is_header": false,
+            "rule_above": false,
+            "rule_below": false
+          }
+        ],
+        "spanning": false,
+        "subcaption": null,
+        "subcaption_above": false
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "tab:probe": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_probe",
+        "counter_name": "Table",
+        "kind": "table",
+        "name": "Waax waay waaz waba  wabb wabc, wabd wabe wabf wabg wabh. Wabi wabj wabk wabl wabm wabn wabo wabp  wabq wabr wabs wabt wabu wabv wabw wabx waby . Wabz waca wacb wacc wacd wace wacf wacg wach waci  wacj wack wacl wacm-wacn waco wacp wacq wacr. KEEP19",
+        "number": null,
+        "ref_type": "table",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "tab:probe": {
+      "bookmark": "tab_probe",
+      "counter": "Table",
+      "kind": "table"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

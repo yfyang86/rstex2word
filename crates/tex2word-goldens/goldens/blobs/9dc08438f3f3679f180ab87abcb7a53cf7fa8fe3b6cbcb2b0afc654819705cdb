@@ -1,0 +1,50 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wfq wfr wfs wft wfu wfv wfw wfx (wfy) wfz wga wgb wgc wgd wge wgf wgg wgh wgi-wgj wgk wgl wgm wgn wgo wgp wgq, (wgr) wgs wgt wgu wgv wgw wgx wgy wgz wha whb whc whd whe whf whg whh whi whj, whk (whl) whm whn who whp whq whr whs wht i.i.d. whu whv whw whx why whz wia wib wic, wid wie wif wig o.o.d. wih wii wij wik-wil wim."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

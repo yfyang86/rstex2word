@@ -1,0 +1,30 @@
+% probe: arxiv-2405.06394 unit 95 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.4\textwidth]{img.png}
+    \includegraphics[width=0.4\textwidth]{img.png}
+    \\
+    \caption{Wium wiun wiuo wiup wiuq wiur wius wiut wiuu wiuv (wiuw wiux wiuy wiuz-wiva wivb wivc). Wivd wive wivf wivg wivh wivi wivj wivk wivl wivm wivn wivo wivp wivq Wivr Wivs wivt wivu wivv. 
+    Wivw wivx wivy wivz wiwa wiwb wiwc wiwd wiwe. 
+    Wiwf wiwg wiwh wiwi wiwj wiwk wiwl 512.
+    }
+    \label{fig:gpt2_mm_attn}
+\end{figure}
+\end{document}

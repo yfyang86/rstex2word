@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 11 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\nWaax waay waaz waba $(x_t)$ wabb wabc, wabd wabe wabf wabg wabh. Wabi wabj wabk wabl wabm wabn wabo wabp $(x_t)_{t\\leq T}$ wabq wabr wabs wabt wabu wabv wabw wabx waby $(x_t)_{t>T}$. Wabz waca wacb wacc wacd wace wacf wacg wach waci $x_{T+1}$ wacj wack wacl wacm-wacn waco wacp wacq wacr.\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "902ed306410bcbeffdb9546cdd2e385fb90b755f75081ca386a8e8aabc860b4f",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-902ed30641]"
+]
+}

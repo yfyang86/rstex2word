@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 78 inside itemize-in-theorem\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt2_mm_attn}\\end{figure}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:mm_attn_details}\\end{figure}\n\\begin{theorem}\\begin{itemize}\\item Wimq Wimr Wims wimt wimu wimv wimw wimx wimy wimz wina winb winc, wind wine winf wing winh wini winj wink winl winm winn.  Wino~\\ref{fig:gpt2_mm_attn} winp winq winr wins wint winu winv winw winx winy-winz wioa wiob wioc wiod wioe wiof (wiog wioh) wioi wioj wiok-wiol wiom Wion Wioo (wiop wioq). Wior wios wiot wiou wiov 5000 {\\babistories} wiow wiox wioy wioz wipa wipb wipc wipd wipe wipf wipg wiph wipi 512 wipj wipk wipl wipm. Wipn wipo wipp wipq wipr wips, wipt wipu wipv ``wipw wipx'' wipy wipz 0 \\citep{tk1991}. Wiqa wiqb, wiqc Wiqd Wiqe wiqf wiqg wiqh wiqi wiqj, wiqk wiql wiqm wiqn wiqo wiqp wiqq wiqr wiqs.\\footnote{Wiqt wiqu wiqv wiqw wiqx wiqy wiqz wira wirb $\\lambda_\\varphi$, wirc wird wire Wirf~\\ref{fig:mm_attn_details}.} KEEP35\\end{itemize}\\end{theorem}\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "9ca74348618999332d1ada16cf97d0b8e0ddead8fd133aa2583aadae54bf67e8",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-9ca7434861]"
+]
+}

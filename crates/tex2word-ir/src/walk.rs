@@ -27,6 +27,8 @@ trait Visit {
     fn inline_list(&mut self, _list: &mut Vec<Inline>) {}
     /// Every node, right before its own children.
     fn node(&mut self, _node: NodeRef<'_>) {}
+    /// The source of every formula (`Math` and `MathBlock`).
+    fn latex(&mut self, _latex: &mut String) {}
 }
 
 fn inlines<V: Visit>(list: &mut Vec<Inline>, v: &mut V) {
@@ -46,6 +48,7 @@ fn inlines<V: Visit>(list: &mut Vec<Inline>, v: &mut V) {
             Inline::Endnote(n) => inlines(&mut n.inlines, v),
             Inline::Colored(n) => inlines(&mut n.inlines, v),
             Inline::FontSize(n) => inlines(&mut n.inlines, v),
+            Inline::Math(n) => v.latex(&mut n.latex),
             _ => {}
         }
     }
@@ -85,6 +88,7 @@ fn blocks<V: Visit>(list: &mut [Block], v: &mut V) {
                         blocks(&mut cell.blocks, v);
                     }
                 }
+                opt_inlines(&mut t.subcaption, v);
             }
             Block::Figure(f) => {
                 image(&mut f.image, v);
@@ -117,10 +121,8 @@ fn blocks<V: Visit>(list: &mut [Block], v: &mut V) {
                     v.node(NodeRef::Other);
                 }
             }
-            Block::MathBlock(_)
-            | Block::TableOfContents(_)
-            | Block::Index(_)
-            | Block::RawPassthrough(_) => {}
+            Block::MathBlock(m) => v.latex(&mut m.latex),
+            Block::TableOfContents(_) | Block::Index(_) | Block::RawPassthrough(_) => {}
         }
     }
 }
@@ -182,4 +184,17 @@ pub fn for_each_node(list: &[Block], f: impl FnMut(NodeRef<'_>)) {
 pub fn meta_for_each_node(m: &DocumentMeta, f: impl FnMut(NodeRef<'_>)) {
     let mut owned = m.clone();
     meta(&mut owned, &mut Nodes(f));
+}
+
+struct Latex<F>(F);
+impl<F: FnMut(&mut String)> Visit for Latex<F> {
+    fn latex(&mut self, latex: &mut String) {
+        (self.0)(latex)
+    }
+}
+
+/// The source of every formula below `list` and in `m`.
+pub fn math_latex_mut(list: &mut [Block], m: &mut DocumentMeta, mut f: impl FnMut(&mut String)) {
+    blocks(list, &mut Latex(&mut f));
+    meta(m, &mut Latex(&mut f));
 }

@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "aec0eeb47f037f89b318d5f7641b3bf4104d38ff438de93d71804cefb3540115"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_nameref.py::test_nameref_valid"
+]
+}

@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "f6ba8a0f8737e3cc3c177a61055c13dee7c8daddf2eb79cf9041eed3af9e6ecc"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_images.py::test_inline_image_round_trips"
+]
+}

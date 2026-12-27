@@ -1,0 +1,94 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Whft whfu whfv whfw whfx whfy whfz whga whgb whgc "
+          },
+          {
+            "@type": "Math",
+            "latex": "W_\\varphi"
+          },
+          {
+            "@type": "Text",
+            "value": ", "
+          },
+          {
+            "@type": "Math",
+            "latex": "W_\\psi"
+          },
+          {
+            "@type": "Text",
+            "value": ", whgd "
+          },
+          {
+            "@type": "Math",
+            "latex": "W_z"
+          },
+          {
+            "@type": "Text",
+            "value": " whge whgf whgg whgh. Whgi whgj whgk whgl whgm whgn whgo whgp whgq whgr whgs whgt, whgu whgv whgw whgx whgy. Whgz whha whhb whhc whhd whhe whhf whhg whhh whhi whhj whhk whhl whhm whhn whho whhp. Whhq whhr, whhs whht whhu whhv whhw whhx whhy whhz whia whib whic, whid whie whif whig whih whii. KEEP138"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": null,
+        "source": "\\begin{figure*}[t]\\centering\\includegraphics[width=2cm]{img.png}\\caption{Whft whfu whfv whfw whfx whfy whfz whga whgb whgc $W_\\varphi$, $W_\\psi$, whgd $W_z$ whge whgf whgg whgh. Whgi whgj whgk whgl whgm whgn whgo whgp whgq whgr whgs whgt, whgu whgv whgw whgx whgy. Whgz whha whhb whhc whhd whhe whhf whhg whhh whhi whhj whhk whhl whhm whhn whho whhp. Whhq whhr, whhs whht whhu whhv whhw whhx whhy whhz whia whib whic, whid whie whif whig whih whii. KEEP138}\\end{figure*}",
+        "spanning": true,
+        "subfigures": []
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

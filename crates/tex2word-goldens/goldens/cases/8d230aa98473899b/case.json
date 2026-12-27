@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "beb50267618942b72bae92e1b9c9519e759a946a094710933dbed3eef9374a32"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_tables.py::test_cmidrule_round_trips"
+]
+}

@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}\\begin{table}\\begin{tabular}{l}z\\\\\\end{tabular}\\caption{Below}\\end{table}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_caption_after_the_tabular_stays_below"
+]
+}

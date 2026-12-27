@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "d7f2c84e98e5a104853fd9c84f3c9ecc4954bc5963e659cfdfed2ef1b59768ac"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_latex_writer.py::test_roundtrip_description_term"
+]
+}

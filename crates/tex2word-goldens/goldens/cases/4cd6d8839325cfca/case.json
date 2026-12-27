@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "09ec37c7325bb3a94f0a2404aeab1b63289a6eec0ae9ed67ef22f07d2e960f93"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_latex_writer.py::test_to_latex_prefers_manifest_then_reader"
+]
+}

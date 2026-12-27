@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "061fa96cb6b21887af92300c1c50a64ff00dfbc7cdcfefab51c3100c1de23fe5"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_math_arrows_mod.py::test_native_omml_no_raw_fallback"
+]
+}

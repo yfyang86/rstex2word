@@ -1,0 +1,152 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Whpz whqa "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": ". Whqb whqc whqd whqe whqf whqg whqh whqi whqj, whqk whql whqm whqn whqo whqp whqq whqr whqs whqt whqu whqv whqw whqx whqy whqz whra (whrb whrc "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "tk1991"
+            ],
+            "mode": "alp",
+            "prefix": null,
+            "rendered": "Tversky and Kahneman, 1991",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": ") whrd whre whrf whrg whrh whri whrj whrk."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 0.7,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:storygen",
+        "source": "\\begin{figure}[h]\n    \\centering\\bigskip\n    \\includegraphics[width=.7\\linewidth]{img.png}\n    \\caption{Whpz whqa \\textsc{BabiStories}. Whqb whqc whqd whqe whqf whqg whqh whqi whqj, whqk whql whqm whqn whqo whqp whqq whqr whqs whqt whqu whqv whqw whqx whqy whqz whra (whrb whrc \\citealp{tk1991}) whrd whre whrf whrg whrh whri whrj whrk.}\n    \\label{fig:storygen}\n\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:storygen": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_storygen",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Whpz whqa BabiStories. Whqb whqc whqd whqe whqf whqg whqh whqi whqj, whqk whql whqm whqn whqo whqp whqq whqr whqs whqt whqu whqv whqw whqx whqy whqz whra (whrb whrc ) whrd whre whrf whrg whrh whri whrj whrk.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:storygen": {
+      "bookmark": "fig_storygen",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

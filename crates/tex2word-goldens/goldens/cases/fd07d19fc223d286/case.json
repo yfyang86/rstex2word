@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "dd3ca3dec0f022c174f2ff53f009afc24962d7560aca7c3b2a685455f7648ba7"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_split_footnote.py::test_split_footnote_in_table_pairs_across_boundary"
+]
+}

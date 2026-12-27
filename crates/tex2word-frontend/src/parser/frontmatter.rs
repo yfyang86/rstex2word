@@ -259,7 +259,7 @@ pub(crate) fn preamble_calls(preamble: &str) -> Vec<(String, String)> {
 }
 
 /// Byte index of the delimiter closing the one at `i` (`_balanced_end`).
-fn balanced_end(s: &str, i: usize, op: char, cl: char) -> Option<usize> {
+pub(crate) fn balanced_end(s: &str, i: usize, op: char, cl: char) -> Option<usize> {
     let mut depth = 0i64;
     let mut chars = s[i..].char_indices();
     while let Some((off, c)) = chars.next() {

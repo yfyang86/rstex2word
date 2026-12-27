@@ -1,0 +1,31 @@
+% probe: arxiv-2405.06394 unit 20 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\begin{document}
+\paragraph{Wbfm wbfn wbfo-wbfp}
+\CHANGE{
+Wbfq wbfr wbfs wbft wbfu wbfv wbfw wbfx wbfy wbfz wbga wbgb wbgc wbgd wbge wbgf (wbgg wbgh wbgi wbgj wbgk wbgl wbgm wbgn wbgo wbgp $v_T$) wbgq wbgr wbgs wbgt wbgu wbgv wbgw wbgx wbgy (wbgz wbha wbhb wbhc wbhd wbhe wbhf wbhg wbhh wbhi wbhj $k_T$). 
+Wbhk wbhl, \emph{wbhm wbhn wbho wbhp wbhq wbhr wbhs wbht wbhu wbhv wbhw wbhx wbhy wbhz wbia wbib} wbic wbid wbie wbif wbig/wbih wbii wbij wbik wbil wbim.  Wbin wbio wbip wbiq wbir wbis wbit wbiu wbiv \textit{wbiw-wbix wbiy}, wbiz wbja wbjb wbjc-wbjd wbje wbjf wbjg wbjh wbji wbjj wbjk wbjl wbjm/wbjn wbjo wbjp wbjq wbjr wbjs wbjt.
+
+\paragraph{Wbju wbjv}
+
+Wbjw wbjx-wbjy wbjz wbka wbkb wbkc wbkd wbke wbkf wbkg \emph{wbkh wbki}\:: wbkj wbkk wbkl wbkm wbkn wbko wbkp wbkq wbkr (\eg., wbks wbkt wbku wbkv wbkw wbkx wbky wbkz wbla) wblb wblc wbld wble-wblf wblg wblh wbli wblj wblk.
+
+}
+\end{document}

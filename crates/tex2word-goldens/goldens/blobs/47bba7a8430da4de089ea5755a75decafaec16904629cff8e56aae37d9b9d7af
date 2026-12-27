@@ -1,0 +1,163 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "sec:3moons",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "label": "sec:layered_memories",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wgoc wgod, wgoe wgof wgog Wgoh Wgoi wgoj wgok wgol wgom wgon wgoo wgop wgoq wgor. Wgos, wgot wgou wgov wgow wgox wgoy wgoz wgpa wgpb wgpc wgpd wgpe wgpf wgpg wgph wgpi wgpj. Wgpk, wgpl wgpm wgpn wgpo wgpp wgpq wgpr wgps Wgpt Wgpu wgpv wgpw wgpx wgpy wgpz wgqa wgqb wgqc wgqd wgqe wgqf wgqg wgqh wgqi wgqj wgqk wgql (Wgqm "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "sec_3moons",
+                "is_range": false,
+                "key": "sec:3moons",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": "). Wgqn, Wgqo Wgqp wgqq wgqr wgqs wgqt wgqu-wgqv wgqw, wgqx wgqy wgqz wgra"
+              },
+              {
+                "@type": "Footnote",
+                "blocks": [],
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wgrb wgrc wgrd \"wgre wgrf\" wgrg wgrh wgri \"wgrj wgrk wgrl wgrm wgrn wgro wgrp wgrq.\""
+                  }
+                ]
+              },
+              {
+                "@type": "Text",
+                "value": " wgrr wgrs wgrt wgru wgrv wgrw wgrx wgry wgrz wgsa wgsb, wgsc wgsd wgse wgsf wgsg wgsh wgsi wgsj wgsk wgsl wgsm wgsn wgso wgsp wgsq wgsr wgss (Wgst "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "sec_layered_memories",
+                "is_range": false,
+                "key": "sec:layered_memories",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": "). KEEP37"
+              }
+            ]
+          }
+        ],
+        "border": null,
+        "shade": null,
+        "title": null,
+        "title_shade": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "sec:3moons": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_3moons",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "sec:layered_memories": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_layered_memories",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "sec:3moons": {
+      "bookmark": "sec_3moons",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "sec:layered_memories": {
+      "bookmark": "sec_layered_memories",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

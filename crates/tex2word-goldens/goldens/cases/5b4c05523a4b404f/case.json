@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 36 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:one-head-loss-all}\\end{figure}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:3-head-loss-all}\\end{figure}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub C}\\label{fig:attn-3-heads}\\end{figure}\n\\begin{itemize}[leftmargin=.2in]\n\\item\nWdiu wdiv wdiw wdix wdiy (Wdiz~\\ref{fig:one-head-loss-all}), wdja wdjb wdjc wdjd wdje wdjf wdjg $\\mathrm{lcm}(p_1,p_2,p_3)$ wdjh, wdji wdjj, wdjk wdjl wdjm wdjn wdjo wdjp wdjq wdjr wdjs wdjt (wdju wdjv wdjw). Wdjx wdjy wdjz, wdka wdkb wdkc wdkd wdke wdkf wdkg wdkh. Wdki wdkj wdkk, wdkl wdkm wdkn wdko wdkp wdkq wdkr wdks wdkt wdku wdkv wdkw, wdkx wdky wdkz wdla wdlb wdlc wdld.\n\\item\nWdle wdlf wdlg-wdlh wdli (Wdlj~\\ref{fig:3-head-loss-all}), wdlk wdll wdlm wdln wdlo wdlp wdlq wdlr $p_1$, $p_2$, wdls $p_3$ wdlt (wdlu wdlv), wdlw wdlx wdly wdlz wdma wdmb wdmc wdmd wdme wdmf wdmg wdmh. Wdmi wdmj wdmk wdml wdmm wdmn Wdmo~\\ref{fig:attn-3-heads} wdmp wdmq Wdmr. Wdms wdmt wdmu wdmv wdmw wdmx wdmy wdmz wdna wdnb wdnc wdnd wdne wdnf $\\max(p_1,p_2,p_3)$ wdng wdnh wdni wdnj (wdnk wdnl wdnm), wdnn wdno wdnp wdnq wdnr $\\mathrm{lcm}(p_1,p_2,p_3)$ (wdns wdnt) wdnu wdnv wdnw wdnx. Wdny wdnz wdoa, \\emph{wdob wdoc wdod wdoe wdof wdog wdoh wdoi wdoj wdok wdol wdom wdon wdoo wdop wdoq wdor}. Wdos wdot wdou \\emph{wdov wdow wdox wdoy, wdoz wdpa wdpb wdpc wdpd wdpe wdpf}. \n\n\\end{itemize}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "f2b34fc31ed87aec571f3043773f44cf43be51385e009907b00144cffa3d3133",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-f2b34fc31e]"
+]
+}

@@ -1,0 +1,14 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "0b6149bfd0454841d9878c79edfa58a64dab2f1bf9c68e6bfdfb9e4e26c53e43"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_acceptance_papers.py::test_tikz_paper[installed]",
+"tests/test_acceptance_papers.py::test_tikz_paper[none]"
+]
+}

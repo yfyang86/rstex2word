@@ -1,0 +1,25 @@
+% probe: arxiv-2405.06394 unit 49 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\def\babistories{\textsc{BabiStories}}
+\begin{document}
+\section{Stub A}\label{sec:alt_tinystories}
+Weth weti wetj wetk wetl \citeauthor{laibson1997} wetm wetn weto wetp wetq wetr wets, wett wetu wetv \textsf{\small Wetw-8wetx7Wety} wetz weua weub \citep{knuth1984} weuc weud weue weuf weug weuh weui weuj weuk \babistories. Weul weum weun weuo weup weuq weur weus Weut~\ref{sec:alt_tinystories}.\footnote{Weuu weuv weuw \textsc{Weux} weuy weuz Weva Wevb wevc wevd weve \url{https://example.org/}.}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

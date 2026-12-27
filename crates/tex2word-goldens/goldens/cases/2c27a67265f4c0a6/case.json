@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "5fbccae9b8375ad03272beb9d7a14c6c664beb90ae804436111c8ecbf3bb9532"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_language.py::test_language_round_trips_as_babel"
+]
+}
