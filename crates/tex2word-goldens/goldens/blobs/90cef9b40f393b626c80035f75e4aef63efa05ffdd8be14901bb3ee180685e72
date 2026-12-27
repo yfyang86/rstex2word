@@ -1,0 +1,50 @@
+% probe: seed unit 68 inside landscape
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{tab:icll_iid_100}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub B}\label{fig:icll_acc}\end{figure}
+\section{Stub section}
+\begin{landscape}KEEP115
+
+\subsection{Wiyy-wiyz wiza wizb wizc}
+Wizd \ref{tab:icll_iid_100} wize wizf Wizg wizh wizi wizj wizk wizl wizm wizn \textsc{Wizo} \citep{knuth1984} wizp 100 wizq wizr. Wizs wizt wizu wizv wizw, wizx wizy wizz wjaa, wjab wjac wjad wjae wjaf wjag wjah wjai Wjaj \ref{fig:icll_acc}. Wjak wjal wjam wjan wjao wjap wjaq wjar wjas 100 wjat wjau wjav (wjaw wjax) wjay wjaz wjba wjbb. Wjbc wjbd, wjbe wjbf Wjbg \ref{fig:icll_acc}, wjbh wjbi \textit{wjbj wjbk wjbl wjbm wjbn wjbo (wjbp Wjbq) wjbr wjbs wjbt wjbu-wjbv wjbw (wjbx Wjby)}.\end{landscape}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

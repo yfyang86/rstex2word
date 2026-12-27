@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "3859a10fdfd808ff3e38ffbcf31473ae4f26fa2a8d0376ec01eb80a93dadc896"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_hyperref.py::test_hyperref_emits_internal_hyperlink"
+]
+}

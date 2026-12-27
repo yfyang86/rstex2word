@@ -1,0 +1,27 @@
+% probe: arxiv-2405.06394 unit 12 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\def\E{\mathbb{E}}
+\begin{document}
+\begin{figure}
+    \centering
+    \includegraphics[width=.7\linewidth]{img.png}
+    \caption{Wacs wact wacu. Wacv wacw $k_T$ wacx wacy wacz wada wadb wadc wadd wade $(x_t)_{t\leq T}$. Wadf wadg $v_T$ wadh wadi wadj wadk. Wadl wadm wadn, wado wadp wadq wadr wads wadt wadu wadv $x_{T+1}$. Wadw wadx $T$, wady wadz waea waeb waec waed waee $k_T$ waef waeg waeh waei $y_T$ waej $\mathbb{E}(v_T|k_T)$ waek wael waem waen waeo waep $(k_t,v_t)$, $t<T$. Waeq waer waes waet, waeu waev~$x_{T+1}$ waew waex, waey waez $v_T$ wafa wafb wafc, wafd wafe waff $(k_T,v_T)$ wafg wafh wafi wafj wafk.}
+    \label{fig:module}
+\end{figure}
+\end{document}

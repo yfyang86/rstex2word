@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "2577c79f9d7e85781cd13f9a1292163fc9f1c237680772ef085cce3803237716"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_tables.py::test_nested_table_renders_and_is_valid"
+]
+}

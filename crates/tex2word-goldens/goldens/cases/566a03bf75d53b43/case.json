@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}\\begin{table}\\usefont{OT1}{ptm}{m}{n}\\def\\bf{\\usefont{OT1}{ptm}{b}{n}}\\begin{tabular}{p{.4\\linewidth}!{\\color{white}~~}p{.3\\linewidth}}\\hfil\\bf Prompt & \\hfil\\bf Model \\\\ plain & text \\\\ \\end{tabular}\\end{table}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_usefont_becomes_bold_and_hfil_prints_nothing"
+]
+}

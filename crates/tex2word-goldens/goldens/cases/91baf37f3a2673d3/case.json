@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 40 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\def\\E{\\mathbb{E}}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:module}\\end{figure}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub B}\\label{fig:persistentmodule}\\end{figure}\n\\citet{knuth1984} wdwx wdwy Wdwz wdxa wdxb wdxc wdxd wdxe wdxf wdxg \\emph{wdxh wdxi} wdxj wdxk wdxl wdxm-wdxn wdxo wdxp wdxq wdxr wdxs wdxt wdxu wdxv wdxw wdxx wdxy wdxz.  \nWdya wdyb \\emph{wdyc wdyd wdye} (Wdyf~\\ref{fig:module}), wdyg wdyh wdyi \\emph{wdyj wdyk wdyl} (Wdym~\\ref{fig:persistentmodule} wdyn wdyo Wdyp) wdyq wdyr wdys wdyt wdyu wdyv wdyw wdyx wdyy $(k_i,v_i)_{i=1\\dots N_m}$ wdyz wdza wdzb wdzc wdzd wdze wdzf-wdzg. Wdzh wdzi wdzj wdzk wdzl wdzm wdzn wdzo wdzp wdzq wdzr wdzs wdzt wdzu wdzv wdzw wdzx wdzy wdzz weaa weab. Weac wead weae weaf~\\citeauthor{tk1991}, weag weah weai weaj weak weal weam wean weao weap weaq wear weas weat weau weav weaw weax weay-weaz weba-webb webc webd webe webf-webg webh webi. Webj, webk webl webm webn webo webp webq webr webs webt webu $y_t$ webv webw webx weby $\\E(V|K)$ webz weca wecb wecc wecd wece wecf wecg wech weci, wecj weck wecl wecm wecn weco wecp.\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "985bb2c0474e636b6b93cda62642af799581fac7e43e074bae781787c66d9faa",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-985bb2c047]"
+]
+}

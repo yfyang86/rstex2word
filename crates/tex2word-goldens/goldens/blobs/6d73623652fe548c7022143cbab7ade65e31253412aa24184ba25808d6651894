@@ -1,0 +1,244 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Theorem",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "KEEP132"
+              }
+            ]
+          },
+          {
+            "@type": "Heading",
+            "appendix": false,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wlm Wln"
+              }
+            ],
+            "label": "sec:related",
+            "level": 1,
+            "number_start": null,
+            "numbered": true,
+            "part": false
+          },
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wlo wlp wlq (e.g., "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "tk1991",
+                  "laibson1997",
+                  "knuth1984"
+                ],
+                "mode": "alp",
+                "prefix": null,
+                "rendered": "Tversky and Kahneman, 1991, Laibson, 1997, Knuth, 1984",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ") wlr wls wlt wlu wlv wlw wlx wly wlz wma wmb wmc wmd wme wmf. Wmg wmh wmi wmj, wmk wml (e.g., "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "tk1991",
+                  "laibson1997",
+                  "knuth1984"
+                ],
+                "mode": "alp",
+                "prefix": null,
+                "rendered": "Tversky and Kahneman, 1991, Laibson, 1997, Knuth, 1984",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ") wmm wmn wmo Wmp-wmq wmr wms wmt wmu wmv wmw wmx. Wmy wmz, wna wnb wnc wnd wne wnf wng wnh wni/wnj wnk wnl wnm wnn wno (wnp wnq wnr wns wnt wnu) wnv wnw wnx wny wnz woa wob woc wod woe wof wog woh woi woj wok wol wom won woo wop woq wor wos wot wou wov wow wox woy."
+              }
+            ]
+          },
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Woz wpa wpb wpc wpd, "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "tk1991"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Tversky and Kahneman, 1991]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": " wpe wpf wpg-wph wpi wpj wpk wpl wpm wpn wpo wpp wpq wpr wps wpt wpu. Wpv wpw wpx wpy wpz wqa wqb wqc wqd wqe, wqf wqg wqh wqi wqj wqk wql wqm wqn wqo wqp wqq-wqr wqs, wqt wqu wqv wqw wqx wqy wqz wra wrb wrc wrd wre wrf-wrg wrh."
+              }
+            ]
+          }
+        ],
+        "counter": "Definition",
+        "kind": "Definition",
+        "label": null,
+        "title": null,
+        "within": null
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "sec:related": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_related",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Wlm Wln",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "sec:related": {
+      "bookmark": "sec_related",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

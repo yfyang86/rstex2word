@@ -1,0 +1,226 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wfqb wfqc wfqd wfqe Wfqf Wfqg Wfqh wfqi wfqj wfqk wfql wfqm "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wfqn wfqo wfqp wfqq wfqr-wfqs wfqt wfqu wfqv wfqw wfqx wfqy wfqz wfra wfrb wfrc wfrd wfre wfrf wfrg 512-wfrh wfri wfrj wfrk. Wfrl Wfrm wfrn wfro wfrp wfrq 50 wfrr, wfrs wfrt wfru-wfrv wfrw wfrx."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 0.98,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:gpt_mm_ood",
+        "source": "",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wfry Wfrz wfsa wfsb wfsc "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wfsd"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " wfse-wfsf wfsg wfsh "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "tk1991"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Tversky and Kahneman, 1991]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": ". Wfsi "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wfsj"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " wfsk wfsl wfsm-wfsn wfso, Wfsp Wfsq wfsr wfss wfst wfsu wfsv wfsw wfsx wfsy wfsz wfta wftb wftc. Wftd wfte wftf wftg wfth wfti wftj wftk wftl wftm."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 1.0,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:icll_acc",
+        "source": "",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt_mm_ood": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt_mm_ood",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wfqb wfqc wfqd wfqe Wfqf Wfqg Wfqh wfqi wfqj wfqk wfql wfqm BabiStories. Wfqn wfqo wfqp wfqq wfqr-wfqs wfqt wfqu wfqv wfqw wfqx wfqy wfqz wfra wfrb wfrc wfrd wfre wfrf wfrg 512-wfrh wfri wfrj wfrk. Wfrl Wfrm wfrn wfro wfrp wfrq 50 wfrr, wfrs wfrt wfru-wfrv wfrw wfrx.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:icll_acc": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_icll_acc",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wfry Wfrz wfsa wfsb wfsc Wfsd wfse-wfsf wfsg wfsh . Wfsi Wfsj wfsk wfsl wfsm-wfsn wfso, Wfsp Wfsq wfsr wfss wfst wfsu wfsv wfsw wfsx wfsy wfsz wfta wftb wftc. Wftd wfte wftf wftg wfth wfti wftj wftk wftl wftm.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt_mm_ood": {
+      "bookmark": "fig_gpt_mm_ood",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "fig:icll_acc": {
+      "bookmark": "fig_icll_acc",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

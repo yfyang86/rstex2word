@@ -27,11 +27,54 @@ pub fn style_family(bibstyle: &str) -> String {
     .into()
 }
 
+/// How in-text citations are punctuated (natbib's `\bibpunct`).
+#[derive(Debug, Clone, PartialEq)]
+pub struct CitePunct {
+    pub open: String,
+    pub close: String,
+    /// between citations
+    pub sep: String,
+    /// between author and year
+    pub aysep: String,
+    /// between years of one author
+    pub yysep: String,
+    /// "Smith and Jones" ("&" for APA styles)
+    pub and_word: String,
+    /// natbib is loaded: a bare `\cite` is textual in author-year mode, and
+    /// `\citet` in numeric mode names the authors
+    pub natbib: bool,
+    /// brackets of a citation LaTeX itself prints (no natbib): "[1]"
+    pub plain_open: String,
+    pub plain_close: String,
+    pub plain_sep: String,
+    /// natbib's numbers/super option: numeric whatever the .bst says
+    pub numbers: bool,
+}
+
+impl Default for CitePunct {
+    fn default() -> Self {
+        CitePunct {
+            open: "(".into(),
+            close: ")".into(),
+            sep: "; ".into(),
+            aysep: ",".into(),
+            yysep: ",".into(),
+            and_word: "and".into(),
+            natbib: false,
+            plain_open: "[".into(),
+            plain_close: "]".into(),
+            plain_sep: ", ".into(),
+            numbers: false,
+        }
+    }
+}
+
 /// The resolved bibliography (`render.Bibliography`).
 #[derive(Debug, Clone, Default)]
 pub struct Biblio {
     pub entries: Vec<CSLItem>,
     pub style: String,
+    pub punct: CitePunct,
     /// citekey -> in-text label (e.g. "1" or "Smith, 2020")
     pub labels: Dict<String>,
     /// citekey -> 1-based position (numeric ordering)
@@ -49,7 +92,39 @@ fn names<'a>(item: &'a CSLItem, role: &str) -> &'a [Value] {
         .unwrap_or(&[])
 }
 
-pub(crate) fn year(item: &CSLItem) -> String {
+/// A non-empty (truthy) field as Python's `str()` prints it.
+fn field(item: &CSLItem, key: &str) -> Option<String> {
+    item.csl_fields
+        .get(key)
+        .filter(|v| v.py_truthy())
+        .map(Value::py_str)
+}
+
+fn year(item: &CSLItem) -> String {
+    let suffix = item
+        .csl_fields
+        .get("_suffix")
+        .map_or(String::new(), Value::py_str);
+    match field(item, "_year") {
+        // natbib label from the .bbl
+        Some(y) => y + &suffix,
+        None => bare_year(item) + &suffix,
+    }
+}
+
+/// The year without its a/b suffix.
+fn plain_year(item: &CSLItem) -> String {
+    let y = year(item);
+    let mut chars = y.chars().rev();
+    match (chars.next(), chars.next()) {
+        (Some(s), Some(d)) if s.is_ascii_lowercase() && pystr::is_decimal(d) => {
+            y[..y.len() - 1].to_string()
+        }
+        _ => y,
+    }
+}
+
+fn bare_year(item: &CSLItem) -> String {
     if let Some(issued) = item
         .csl_fields
         .get("issued")
@@ -86,14 +161,35 @@ fn initials(given: &str) -> String {
         .join(" ")
 }
 
-pub(crate) fn author_label(item: &CSLItem) -> String {
-    let ns = names(item, "author");
-    match ns.len() {
-        0 => item.id.clone(),
-        1 => family(&ns[0]),
-        2 => format!("{} & {}", family(&ns[0]), family(&ns[1])),
-        _ => format!("{} et al.", family(&ns[0])),
+/// The in-text author form: "Smith", "Smith and Jones", "Smith et al.".
+fn author_label(item: &CSLItem, and_word: &str, full: bool) -> String {
+    if let Some(short) = field(item, "_short") {
+        // natbib label from the .bbl: exactly what LaTeX prints
+        return match field(item, "_long") {
+            Some(long) if full => long,
+            _ => short,
+        };
     }
+    let mut ns = names(item, "author");
+    if ns.is_empty() {
+        ns = names(item, "editor");
+    }
+    if ns.is_empty() {
+        return item.id.clone();
+    }
+    let fams: Vec<String> = ns.iter().map(family).collect();
+    match fams.len() {
+        1 => fams[0].clone(),
+        2 => format!("{} {and_word} {}", fams[0], fams[1]),
+        n if full => format!("{}, {and_word} {}", fams[..n - 1].join(", "), fams[n - 1]),
+        _ => format!("{} et al.", fams[0]),
+    }
+}
+
+fn has_author(item: &CSLItem) -> bool {
+    field(item, "_short").is_some()
+        || !names(item, "author").is_empty()
+        || !names(item, "editor").is_empty()
 }
 
 fn format_authors(item: &CSLItem) -> String {
@@ -185,42 +281,110 @@ fn cite_one(key: &str, biblio: &Biblio) -> String {
         .unwrap_or_else(|| key.to_string())
 }
 
-/// Render an in-text marker for a `Cite` node against the bibliography.
-pub fn render_citation(cite: &Cite, biblio: &Biblio) -> String {
-    let index = |k: &str| biblio.entries.iter().rev().find(|e| e.id == k);
-    // author-/year-only modes are style-independent
-    match cite.mode.as_str() {
-        "author" => {
-            return cite
-                .keys
-                .iter()
-                .map(|k| index(k).map_or_else(|| k.clone(), author_label))
-                .collect::<Vec<_>>()
-                .join(", ")
+/// Years of one author: "1990, 1991"; the same year's a/b forms share it,
+/// "1990a,b" (natbib).
+fn year_runs(years: &[String], yysep: &str) -> String {
+    let mut out: Vec<String> = Vec::new();
+    let mut prev = String::new();
+    for y in years {
+        let mut chars = y.chars().rev();
+        let (base, suffix) = match (chars.next(), chars.next()) {
+            (Some(s), Some(d)) if pystr::is_alpha(s) && pystr::is_digit(d) => {
+                let cut = y.len() - s.len_utf8();
+                (y[..cut].to_string(), y[cut..].to_string())
+            }
+            _ => (y.clone(), String::new()),
+        };
+        match out.last_mut() {
+            Some(last) if !suffix.is_empty() && base == prev => {
+                last.push_str(yysep);
+                last.push_str(&suffix);
+            }
+            _ => out.push(y.clone()),
         }
-        "year" => {
-            return cite
-                .keys
-                .iter()
-                .map(|k| index(k).map_or_else(|| k.clone(), year))
-                .collect::<Vec<_>>()
-                .join(", ")
-        }
-        "num" => {
-            return cite
-                .keys
-                .iter()
-                .map(|k| {
-                    biblio
-                        .numbers
-                        .get(k)
-                        .map_or_else(|| "?".to_string(), i64::to_string)
-                })
-                .collect::<Vec<_>>()
-                .join(", ")
-        }
-        _ => {}
+        prev = base;
     }
+    out.join(&format!("{yysep} "))
+}
+
+fn lookup<'a>(biblio: &'a Biblio, key: &str) -> Option<&'a CSLItem> {
+    biblio.entries.iter().rev().find(|e| e.id == key)
+}
+
+/// `(author, [years])` per citation; consecutive works of the same authors
+/// share one entry, as natbib prints them.
+fn author_groups(cite: &Cite, biblio: &Biblio) -> Vec<(String, Vec<String>)> {
+    let mut groups: Vec<(String, Vec<String>)> = Vec::new();
+    for k in &cite.keys {
+        let Some(item) = lookup(biblio, k) else {
+            groups.push((k.clone(), Vec::new()));
+            continue;
+        };
+        let author = author_label(item, &biblio.punct.and_word, cite.full);
+        match groups.last_mut() {
+            Some((a, years)) if *a == author && !years.is_empty() => years.push(year(item)),
+            _ => groups.push((author, vec![year(item)])),
+        }
+    }
+    groups
+}
+
+/// Render an in-text marker for a `Cite` node against the bibliography,
+/// following natbib: `\citep` "(A, 1990; B, 1991)", `\citet` "A (1990)",
+/// `\citealp` "A, 1990", `\citealt` "A 1990", `\citeauthor` "A", `\citeyear`
+/// "1990", `\citeyearpar` "(1990)".
+pub fn render_citation(cite: &Cite, biblio: &Biblio) -> String {
+    let p = &biblio.punct;
+    let mut mode = cite.mode.as_str();
+    let numeric = biblio.style == "numeric";
+    if cite.bare && p.natbib && !numeric && mode == "paren" {
+        mode = "text"; // natbib: \cite is \citet in author-year mode
+    }
+
+    if mode == "author" {
+        return cite
+            .keys
+            .iter()
+            .map(|k| {
+                lookup(biblio, k)
+                    .map_or_else(|| k.clone(), |it| author_label(it, &p.and_word, cite.full))
+            })
+            .collect::<Vec<_>>()
+            .join(&p.sep);
+    }
+    if mode == "year" || mode == "yearpar" {
+        // natbib prints no a/b suffix on a year when it cites by number
+        let year_of = if numeric && p.natbib {
+            plain_year
+        } else {
+            year
+        };
+        let listed = cite
+            .keys
+            .iter()
+            .map(|k| lookup(biblio, k).map_or_else(|| k.clone(), year_of))
+            .collect::<Vec<_>>()
+            .join(&p.sep);
+        return if mode == "yearpar" {
+            format!("{}{listed}{}", p.open, p.close)
+        } else {
+            listed
+        };
+    }
+    if mode == "num" {
+        return cite
+            .keys
+            .iter()
+            .map(|k| {
+                biblio
+                    .numbers
+                    .get(k)
+                    .map_or_else(|| "?".to_string(), i64::to_string)
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+    }
+
     let pre = cite
         .prefix
         .as_deref()
@@ -231,24 +395,101 @@ pub fn render_citation(cite: &Cite, biblio: &Biblio) -> String {
         .as_deref()
         .filter(|s| !s.is_empty())
         .map_or(String::new(), |s| format!(", {s}"));
-    if biblio.style == "numeric" {
-        let inner: Vec<String> = cite.keys.iter().map(|k| cite_one(k, biblio)).collect();
-        return format!("[{pre}{}{post}]", inner.join(", "));
-    }
-    // author-year
-    if cite.mode == "text" {
-        let rendered: Vec<String> = cite
+
+    if numeric {
+        // natbib punctuates numbers like any citation; LaTeX itself uses "[1, 2]"
+        let (nopen, nclose, nsep) = if p.natbib {
+            (&p.open, &p.close, &p.sep)
+        } else {
+            (&p.plain_open, &p.plain_close, &p.plain_sep)
+        };
+        let inner = cite
             .keys
             .iter()
-            .map(|k| match index(k) {
-                None => k.clone(),
-                Some(item) => format!("{} ({}{post})", author_label(item), year(item)),
-            })
-            .collect();
-        return rendered.join(", ");
+            .map(|k| cite_one(k, biblio))
+            .collect::<Vec<_>>()
+            .join(nsep);
+        if (mode == "text" || mode == "alt") && p.natbib {
+            // natbib numbers: \citet names the authors, "Jones et al. [3]";
+            // works of the same authors share the name
+            let mut named: Vec<(Option<String>, Vec<&String>)> = Vec::new();
+            for k in &cite.keys {
+                let author = lookup(biblio, k)
+                    .filter(|it| has_author(it))
+                    .map(|it| author_label(it, &p.and_word, cite.full));
+                match named.last_mut() {
+                    Some((a, keys)) if *a == author => keys.push(k),
+                    _ => named.push((author, vec![k])),
+                }
+            }
+            let mut parts: Vec<String> = Vec::new();
+            for (n, (author, keys)) in named.iter().enumerate() {
+                let last = n == named.len() - 1;
+                let post = if last { post.as_str() } else { "" };
+                let nums = keys
+                    .iter()
+                    .map(|k| cite_one(k, biblio))
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                let num = if mode == "alt" {
+                    let pre = if n == 0 { pre.as_str() } else { "" };
+                    format!("{pre}{nums}{post}")
+                } else {
+                    format!("{nopen}{pre}{nums}{post}{nclose}")
+                };
+                parts.push(match author.as_deref().filter(|a| !a.is_empty()) {
+                    Some(a) => format!("{a} {num}"),
+                    None => num,
+                });
+            }
+            return parts.join(nsep);
+        }
+        if mode == "alp" || mode == "alt" {
+            return format!("{pre}{inner}{post}");
+        }
+        return format!("{nopen}{pre}{inner}{post}{nclose}");
     }
-    let inner: Vec<String> = cite.keys.iter().map(|k| cite_one(k, biblio)).collect();
-    format!("({pre}{}{post})", inner.join(", "))
+
+    // author-year
+    let groups = author_groups(cite, biblio);
+    if mode == "text" {
+        let mut textual: Vec<String> = Vec::new();
+        for (n, (author, years)) in groups.iter().enumerate() {
+            if years.is_empty() {
+                textual.push(author.clone());
+                continue;
+            }
+            let last = n == groups.len() - 1;
+            let post = if last { post.as_str() } else { "" };
+            textual.push(format!(
+                "{author} {}{pre}{}{post}{}",
+                p.open,
+                year_runs(years, &p.yysep),
+                p.close
+            ));
+        }
+        return textual.join(&p.sep);
+    }
+    let aysep = if mode == "alt" {
+        " ".to_string()
+    } else {
+        format!("{} ", p.aysep)
+    };
+    let inner = groups
+        .iter()
+        .map(|(author, years)| {
+            if years.is_empty() {
+                author.clone()
+            } else {
+                format!("{author}{aysep}{}", year_runs(years, &p.yysep))
+            }
+        })
+        .collect::<Vec<_>>()
+        .join(&p.sep);
+    if mode == "alp" || mode == "alt" {
+        return format!("{pre}{inner}{post}");
+    }
+    format!("{}{pre}{inner}{post}{}", p.open, p.close)
 }
 
 // --------------------------------------------------------------------------- //
@@ -258,18 +499,30 @@ pub fn render_citation(cite: &Cite, biblio: &Biblio) -> String {
 /// Build the bibliography for the cited keys in the chosen style. A `_order`
 /// (from a `.bbl`/`thebibliography`) fixes the order; a `_label` overrides
 /// the computed in-text label.
-pub fn build_bibliography(items: &Dict<CSLItem>, cited_keys: &[String], style: &str) -> Biblio {
+pub fn build_bibliography(
+    items: &Dict<CSLItem>,
+    cited_keys: &[String],
+    style: &str,
+    punct: CitePunct,
+) -> Biblio {
     let numeric = style == "numeric";
-    let known: Vec<&String> = cited_keys
+    let known: Vec<&str> = cited_keys
         .iter()
+        .map(String::as_str)
         .filter(|k| items.contains_key(k))
         .collect();
     let item = |k: &str| items.get(k).unwrap();
-    let has_order = known
+    // a typeset list (.bbl, thebibliography) prints every entry it holds, cited
+    // or not, and numbers them by position
+    let listed: Vec<&str> = items
         .iter()
-        .any(|k| item(k).csl_fields.contains_key("_order"));
-    let mut ordered: Vec<&String> = known.clone();
-    if has_order {
+        .filter(|(_, it)| it.csl_fields.contains_key("_order"))
+        .map(|(k, _)| k.as_str())
+        .collect();
+    let mut ordered: Vec<&str> = known.clone();
+    if !listed.is_empty() {
+        ordered = listed.clone();
+        ordered.extend(known.iter().filter(|k| !listed.contains(k)));
         let order_of = |k: &str| {
             item(k)
                 .csl_fields
@@ -283,25 +536,69 @@ pub fn build_bibliography(items: &Dict<CSLItem>, cited_keys: &[String], style: &
                 .unwrap_or(std::cmp::Ordering::Equal)
         });
     } else if !numeric {
-        ordered.sort_by_key(|k| (pystr::lower(&author_label(item(k))), year(item(k))));
+        ordered.sort_by_key(|k| {
+            (
+                pystr::lower(&author_label(item(k), "and", false)),
+                year(item(k)),
+            )
+        });
     }
     let mut biblio = Biblio {
         style: style.to_string(),
+        punct,
         ..Biblio::default()
     };
-    for (i, key) in ordered.iter().enumerate() {
-        let it = item(key);
+    let and_word = biblio.punct.and_word.clone();
+    let mut entries: Vec<CSLItem> = ordered.iter().map(|k| item(k).clone()).collect();
+    if !numeric {
+        disambiguate_years(&mut entries, &and_word);
+    }
+    for (i, (key, it)) in ordered.iter().zip(entries).enumerate() {
         let n = i as i64 + 1;
-        biblio.entries.push(it.clone());
-        biblio.numbers.insert(key.as_str(), n);
-        let label = match it.csl_fields.get("_label").filter(|v| v.py_truthy()) {
-            Some(explicit) => explicit.py_str(),
-            None if numeric => n.to_string(),
-            None => format!("{}, {}", author_label(it), year(it)),
+        biblio.numbers.insert(*key, n);
+        let explicit = field(&it, "_label");
+        let label = match explicit {
+            Some(e) if numeric && !biblio.punct.numbers => e,
+            _ if numeric => n.to_string(),
+            _ => format!(
+                "{}{} {}",
+                author_label(&it, &and_word, false),
+                biblio.punct.aysep,
+                year(&it)
+            ),
         };
-        biblio.labels.insert(key.as_str(), label);
+        biblio.entries.push(it);
+        biblio.labels.insert(*key, label);
     }
     biblio
+}
+
+/// Works of the same authors in the same year get a/b/c, as author-year .bst
+/// styles do ("Smith, 2020a"). Entries from a .bbl already carry theirs.
+fn disambiguate_years(entries: &mut [CSLItem], and_word: &str) {
+    let mut seen: Vec<((String, String), Vec<usize>)> = Vec::new();
+    for (i, item) in entries.iter_mut().enumerate() {
+        item.csl_fields.remove("_suffix");
+        if field(item, "_year").is_some() {
+            continue;
+        }
+        let key = (author_label(item, and_word, false), bare_year(item));
+        match seen.iter_mut().find(|(k, _)| *k == key) {
+            Some((_, group)) => group.push(i),
+            None => seen.push((key, vec![i])),
+        }
+    }
+    for (_, group) in seen {
+        if group.len() > 1 {
+            for (n, i) in group.into_iter().enumerate() {
+                if let Some(c) = char::from_u32('a' as u32 + n as u32) {
+                    entries[i]
+                        .csl_fields
+                        .insert("_suffix", Value::Str(c.to_string()));
+                }
+            }
+        }
+    }
 }
 
 /// Every `Cite` below the metadata and blocks, in reading order -- table
@@ -340,8 +637,16 @@ pub fn resolve_citations(
     report: &mut ConversionReport,
     csl_path: Option<&str>,
     nocite_keys: &[String],
+    mut punct: CitePunct,
 ) -> Biblio {
-    let style = style_family(bibstyle);
+    let mut style = style_family(bibstyle);
+    if punct.numbers {
+        style = "numeric".into();
+    }
+    let lowered = pystr::lower(bibstyle);
+    if lowered.contains("apa") && lowered != "apalike" {
+        punct.and_word = "&".into();
+    }
     let cites = collect_cites(doc);
 
     let mut cited_order: Vec<String> = Vec::new();
@@ -375,7 +680,7 @@ pub fn resolve_citations(
             "citeproc-py not installed; run `uv sync --extra csl`",
         );
     }
-    let biblio = build_bibliography(items, &cited_order, &style);
+    let biblio = build_bibliography(items, &cited_order, &style, punct);
     for_each_cite_mut(doc, |c| c.rendered = Some(render_citation(c, &biblio)));
     fill_biblio_block(doc, &biblio.entries, &style);
     biblio

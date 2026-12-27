@@ -1,0 +1,227 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "tab:gpt_mm_generation_1layer",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "label": "tab:gpt_mm_generation_18layers",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub C"
+          }
+        ],
+        "label": "sec:language",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Theorem",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "KEEP73"
+              }
+            ]
+          },
+          {
+            "@type": "Heading",
+            "appendix": false,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wilw wilx"
+              }
+            ],
+            "label": null,
+            "level": 2,
+            "number_start": null,
+            "numbered": true,
+            "part": false
+          },
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wily "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "tab_gpt_mm_generation_1layer",
+                "is_range": false,
+                "key": "tab:gpt_mm_generation_1layer",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wilz wima wimb wimc Wimd "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "tab_gpt_mm_generation_18layers",
+                "is_range": false,
+                "key": "tab:gpt_mm_generation_18layers",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wime Wimf "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "sec_language",
+                "is_range": false,
+                "key": "sec:language",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": ", wimg "
+              },
+              {
+                "@type": "Math",
+                "latex": "N_b=1"
+              },
+              {
+                "@type": "Text",
+                "value": "."
+              }
+            ]
+          }
+        ],
+        "counter": "Theorem",
+        "kind": "Theorem",
+        "label": null,
+        "title": null,
+        "within": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "sec:language": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_language",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub C",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "tab:gpt_mm_generation_18layers": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_gpt_mm_generation_18layers",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "tab:gpt_mm_generation_1layer": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_gpt_mm_generation_1layer",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "sec:language": {
+      "bookmark": "sec_language",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "tab:gpt_mm_generation_18layers": {
+      "bookmark": "tab_gpt_mm_generation_18layers",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "tab:gpt_mm_generation_1layer": {
+      "bookmark": "tab_gpt_mm_generation_1layer",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

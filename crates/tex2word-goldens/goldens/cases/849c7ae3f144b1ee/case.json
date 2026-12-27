@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "ad9d7e7b3d594315aeecd7fbda73abc61be7bb75a058dd5f0813ffc95a3a1e47"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_glossaries.py::test_acronyms_valid_and_warning_free"
+]
+}

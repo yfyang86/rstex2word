@@ -1,0 +1,392 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wrl wrm, wrn wro wrp wrq wrr wrs wrt wru wrv wrw-wrx wry wrz wsa wsb wsc wsd wse wsf. Wsg wsh wsi wsj wsk wsl wsm wsn wso wsp wsq wsr wss. Wst wsu wsv, wsw wsx wsy wsz wta wtb wtc wtd "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\mathbb{R}^d"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wte wtf wtg wth wti wtj wtk wtl wtm wtn wto wtp wtq wtr "
+          },
+          {
+            "@type": "Math",
+            "latex": "k"
+          },
+          {
+            "@type": "Text",
+            "value": " wts wtt wtu wtv wtw "
+          },
+          {
+            "@type": "Math",
+            "latex": "(k_1,v_1)\\dots(k_n,v_n)"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "displaymath",
+        "label": null,
+        "latex": "\\left\\{\\begin{array}{lcl} \n        \\mathbb{R}^d & \\rightarrow & \\mathbb{R}^d\\\\\n        k & \\mapsto & f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big)\n    \\end{array}\\right.",
+        "line_labels": [],
+        "line_tags": [],
+        "numbered": false
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wtx wty wtz wua wub wuc wud, wue wuf wug wuh wui-wuj wuk wul wum wun wuo wup wuq. Wur wus wut wuu wuv wuw wux wuy wuz wva wvb wvc wvd wve wvf wvg wvh. Wvi wvj wvk wvl wvm wvn wvo wvp wvq wvr wvs wvt wvu wvv wvw wvx wvy wvz wwa wwb wwc "
+          },
+          {
+            "@type": "Math",
+            "latex": "P(V|K)"
+          },
+          {
+            "@type": "Text",
+            "value": " wwd wwe wwf wwg wwh wwi "
+          },
+          {
+            "@type": "Math",
+            "latex": "(k_1,v_1)\\dots(k_n,v_n)"
+          },
+          {
+            "@type": "Text",
+            "value": " wwj wwk-wwl wwm. Wwn wwo wwp wwq wwr wws wwt wwu wwv www wwx wwy:"
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:regression",
+        "latex": "f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big) ~=~ \\mathbb{E}\\/(V\\:|\\:K=k)\\,.",
+        "line_labels": [
+          "eq:regression"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wwz wxa wxb wxc wxd wxe wxf wxg Wxh wxi wxj,"
+          },
+          {
+            "@type": "Footnote",
+            "blocks": [],
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wxk "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "eq_gaussian_smoothing_with_distance",
+                "is_range": false,
+                "key": "eq:gaussian-smoothing-with-distance",
+                "more": [],
+                "ref_kind": "equation",
+                "style": "eqref"
+              },
+              {
+                "@type": "Text",
+                "value": " wxl wxm wxn wxo Wxp-Wxq wxr "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "laibson1997",
+                  "knuth1984"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Laibson, 1997, Knuth, 1984]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ". Wxs wxt wxu wxv wxw wxx wxy wxz wya wyb "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\mathbb{E}(K|V)"
+              },
+              {
+                "@type": "Text",
+                "value": " wyc "
+              },
+              {
+                "@type": "Math",
+                "latex": "n\\rightarrow\\infty"
+              },
+              {
+                "@type": "Text",
+                "value": " wyd "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\beta=\\sqrt{n}"
+              },
+              {
+                "@type": "Text",
+                "value": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:gaussian-smoothing-with-distance",
+        "latex": "f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big) ~=~ {\\sum_{i=1}^{n} \\frac{1}{Z}}~e^{-\\beta \\| k-k_i\\| ^2} v_i ~\n    \\quad\\text{wye}\\quad Z={\\sum_{i=1}^{n}} e^{-\\beta\\| k-k_i \\| ^2}\\,.",
+        "line_labels": [
+          "eq:gaussian-smoothing-with-distance"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wyf wyg wyh wyi wyj Wyk wyl wym wyn wyo "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "tk1991"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Tversky and Kahneman, 1991]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": " wyp wyq wyr wys wyt wyu "
+          },
+          {
+            "@type": "Math",
+            "latex": "k_i"
+          },
+          {
+            "@type": "Text",
+            "value": " wyv wyw wyx wyy wyz wza wzb "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "eq_gaussian_smoothing_with_distance",
+            "is_range": false,
+            "key": "eq:gaussian-smoothing-with-distance",
+            "more": [],
+            "ref_kind": "equation",
+            "style": "eqref"
+          },
+          {
+            "@type": "Text",
+            "value": " wzc"
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:gaussian-smoothing-with-dp",
+        "latex": "f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big) ~=~ \n      \\sum_{i=1}^{n}\n      ~ \\frac{e^{\\,\\beta\\,k^{\\!\\top} k_i}}{\\sum_{j=1}^{n} e^{\\,\\beta\\,k^{\\!\\top} k_j} } \n      ~ v_i~.",
+        "line_labels": [
+          "eq:gaussian-smoothing-with-dp"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:gaussian-smoothing-with-distance": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_gaussian_smoothing_with_distance",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "eq:gaussian-smoothing-with-dp": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_gaussian_smoothing_with_dp",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "eq:regression": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_regression",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:gaussian-smoothing-with-distance": {
+      "bookmark": "eq_gaussian_smoothing_with_distance",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "eq:gaussian-smoothing-with-dp": {
+      "bookmark": "eq_gaussian_smoothing_with_dp",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "eq:regression": {
+      "bookmark": "eq_regression",
+      "counter": "Equation",
+      "kind": "equation"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

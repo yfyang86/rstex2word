@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "59491803fe0f498854947b1a949388585c9db5523b8cd05843ac132a30276145"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_glossaries.py::test_acronym_round_trips_as_text"
+]
+}

@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "df52f51e56880b6453aea6e0acca0ae8f6500b4fb96c76c66afa4c981e7a11ed"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_authors_keywords.py::test_keywords_render_and_round_trip"
+]
+}

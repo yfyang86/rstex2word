@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "f48aa92afdf203545222d87dd6356c88803d91033c19810e65dc3d35708b9f43"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_latex_writer.py::test_roundtrip_table_and_theorem"
+]
+}

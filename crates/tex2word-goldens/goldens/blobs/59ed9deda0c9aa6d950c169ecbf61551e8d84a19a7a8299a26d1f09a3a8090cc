@@ -1,0 +1,210 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:gpt2",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt2}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wevq wevr wevs wevt wevu wevv, wevw wevx wevy Wevz Wewa wewb wewc wewd wewe wewf wewg Wewh2-wewi wewj wewk "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "tk1991",
+                  "laibson1997"
+                ],
+                "mode": "paren",
+                "prefix": null,
+                "rendered": "[Tversky and Kahneman, 1991, Laibson, 1997]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ". Wewl wewm, wewn wewo-wewp-wewq wewr Wews "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "fig_gpt2",
+                "is_range": false,
+                "key": "fig:gpt2",
+                "more": [],
+                "ref_kind": "figure",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": ", wewt wewu wewv Weww2 wewx, wewy wewz wexa wexb ("
+              },
+              {
+                "@type": "Math",
+                "latex": "d=768"
+              },
+              {
+                "@type": "Text",
+                "value": "), wexc wexd wexe wexf wexg wexh ("
+              },
+              {
+                "@type": "Math",
+                "latex": "{N_h=N_c=N_p=12}"
+              },
+              {
+                "@type": "Text",
+                "value": "). Wexi wexj wexk wexl wexm wexn wexo wexp wexq wexr 512, wexs wext, wexu wexv wexw wexx wexy. KEEP1"
+              }
+            ]
+          }
+        ],
+        "border": "404040",
+        "shade": "F2F2F2",
+        "title": null,
+        "title_shade": null
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt2": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt2": {
+      "bookmark": "fig_gpt2",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

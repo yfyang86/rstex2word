@@ -1,0 +1,56 @@
+% probe: arxiv-2405.06394 unit 30 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{figure}
+    \centering
+    \begin{minipage}[c]{.33\linewidth}
+        \includegraphics[width=\linewidth]{img.png}
+    \end{minipage}
+    ~~~~~~~~~~
+    \hspace{-.05\linewidth}
+    \begin{minipage}[c]{.4\linewidth}
+    \small
+    \def\C{\mathbb{C}}
+    \def\stack{\mathop{\rm Stack}}
+    \begin{align*}
+    N_h &= 1 \text{~wctk~} 3\\
+    \stack_{h=1\dots N_h}\left[k_T^{(h)}\right] &= W_\varphi\,x_T &  W_\varphi&\in\C^{3\times3}\\
+    \stack_{h=1\dots N_h}\left[v_T^{(h)}\right] &= W_\psi\,x_{T+1}  &  W_\psi&\in\C^{3\times3}\\
+    y_t^{(h)} &= \frac{1}{Z_T}\, \sum_{t<T} e^{\beta \, k_T^{(h)}\boldsymbol{\cdot}k_t^{(h)}}v_t^{(h)} \\
+    z_t &= W_z\,\stack_{h=1\dots N_h}\left[y_T^{(h)}\right]  & W_z &\in\C^{3\times3}
+    \end{align*}
+    \end{minipage}
+    \caption{Wctl wctm wctn wcto wctp wctq wctr. 
+    Wcts wctt wctu-wctv wctw wctx wcty $N_h=1$ wctz $N_h=3$ wcua wcub wcuc wcud wcue wcuf wcug wcuh wcui $\mathbb{C}^3$ ($N_h=1$) wcuj $\mathbb{C}^1$ ($N_h=3$). Wcuk wcul wcum $3\times3\times2\times3=54$ wcun wcuo wcup wcuq wcur wcus wcut wcuu wcuv wcuw wcux wcuy wcuz wcva wcvb 6-wcvc wcvd wcve wcvf 2-wcvg wcvh.}
+    \label{fig:singlelayer}
+\end{figure}
+\begin{figure}[ht]
+\centering
+    \begin{tabular}{p{.485\linewidth}p{.465\linewidth}}
+      \includegraphics[width=\linewidth]{img.png}
+      & \includegraphics[width=0.97\linewidth]{img.png} \\
+      \caption{\label{fig:one-head-loss-all}
+        Wcvi wcvj wcvk wcvl wcvm wcvn wcvo wcvp.
+        Wcvq wcvr wcvs wcvt wcvu wcvv wcvw wcvx $\mathrm{lcm}(p_1,p_2,p_3)$ wcvy (wcvz wcwa wcwb), wcwc wcwd wcwe wcwf wcwg wcwh wcwi wcwj wcwk wcwl wcwm wcwn wcwo wcwp wcwq wcwr wcws wcwt wcwu wcwv wcww wcwx wcwy.} 
+      & \caption{\label{fig:3-head-loss-all}
+       Wcwz-wcxa wcxb wcxc wcxd wcxe wcxf wcxg.
+       Wcxh wcxi wcxj wcxk wcxl wcxm wcxn wcxo wcxp wcxq wcxr wcxs wcxt wcxu wcxv (wcxw wcxx wcxy), wcxz wcya wcyb wcyc wcyd wcye wcyf, wcyg wcyh wcyi wcyj wcyk wcyl wcym wcyn wcyo wcyp (wcyq wcyr wcys).}
+    \end{tabular}
+    \vspace*{-2\baselineskip}
+\end{figure}
+\end{document}

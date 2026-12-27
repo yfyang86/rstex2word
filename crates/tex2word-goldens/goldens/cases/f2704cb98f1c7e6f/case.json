@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\AtBeginDocument{KEEP1}\\AtEndDocument{TAIL}\\begin{document}Body\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_atbegindocument_text_is_printed"
+]
+}

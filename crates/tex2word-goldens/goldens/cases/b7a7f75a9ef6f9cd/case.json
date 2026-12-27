@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\title{My Paper\\thanks{Funded.}}\\author{A. B.}\\date{}\\makeatletter\\let\\zetitle=\\@title\\makeatother\\begin{document}\\maketitle Text.\\begin{center}{\\LARGE\\zetitle{} -- Appendix}\\end{center}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_saved_title_is_available_in_the_body"
+]
+}

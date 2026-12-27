@@ -1,0 +1,46 @@
+% probe: seed unit 76 inside itemize
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{tab:icll_iid_100}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub B}\label{fig:icll_acc}\end{figure}
+\begin{itemize}\item Wgec~\ref{fig:icll_acc} wged Wgee Wgef wgeg \textsc{Wgeh} wgei wgej wgek wgel wgem wgen \citeauthor{knuth1984}. Wgeo wgep wgeq wger wges wget wgeu wgev wgew wgex wgey wgez wgfa. Wgfb wgfc wgfd wgfe wgff wgfg wgfh wgfi wgfj wgfk wgfl wgfm wgfn wgfo wgfp Wgfq. Wgfr Wgfs wgft wgfu wgfv, wgfw wgfx wgfy, wgfz wgga wggb, wggc wggd-wgge wggf wggg wggh wggi wggj wggk wggl wggm wggn wggo.\footnote{Wggp wggq wggr wggs wggt wggu wggv wggw wggx (wggy.wggz. 100) wgha wghb wghc wghd \textsc{Wghe} wghf, wghg wghh wghi wghj wghk wghl wghm-wghn (wgho Wghp~\ref{tab:icll_iid_100} wghq wghr Wghs). Wght wghu wghv wghw wghx wghy wghz wgia wgib wgic wgid wgie wgif wgig wgih wgii wgij wgik wgil wgim.} KEEP149\end{itemize}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

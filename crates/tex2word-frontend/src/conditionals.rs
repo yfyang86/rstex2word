@@ -160,6 +160,13 @@ lazy_re!(
 );
 lazy_re!(TOKEN_RE, concat!(r"\\(", cs!(), ")"));
 lazy_re!(UNMASK_RE, r"\x00(\d+)\x00");
+// TeX skips the blanks and the line end after `\fi`
+lazy_re!(SKIP_EOL_RE, r"[ \t]*\n?");
+// \ifnum between two literal integers (\ifnum0=1, \ifnum 1 > 0)
+lazy_re!(
+    IFNUM_RE,
+    r"\s*(-?\d+)\s*([<=>])\s*(-?\d+)(?:[ \t]|\\relax\b)?"
+);
 lazy_re!(TAIL_CS_RE, r"\\[A-Za-z@]+$");
 lazy_re!(NEWIF_ARG_RE, concat!(r"\s*\\if(", cs!(), ")"));
 lazy_re!(IFDEFINED_ARG_RE, concat!(r"\s*\\(", cs!(), ")"));
@@ -466,6 +473,20 @@ impl<'a> Resolver<'a> {
             let m = IFDEFINED_ARG_RE.match_at(s, j)?;
             value = Some(self.is_defined(m.group_str(1)));
             cond_end = m.end();
+        } else if name == "if" {
+            let (v, end) = if_chars(s, j)?;
+            value = Some(v);
+            cond_end = end;
+        } else if name == "ifnum" {
+            let m = IFNUM_RE.match_at(s, j)?;
+            let a = pystr::parse_int(m.group_str(1))?;
+            let b = pystr::parse_int(m.group_str(3))?;
+            value = Some(match m.group_str(2) {
+                "<" => a < b,
+                ">" => a > b,
+                _ => a == b,
+            });
+            cond_end = m.end();
         } else if name == "ifcsname" {
             let m = IFCSNAME_ARG_RE.match_at(s, j)?;
             value = Some(self.is_defined(m.group_str(1)));
@@ -474,7 +495,7 @@ impl<'a> Resolver<'a> {
             value = None;
         }
         let switches: HashSet<&str> = self.switches.keys().map(String::as_str).collect();
-        let (else_at, fi_start, fi_end) = match_fi(s, cond_end, &switches)?;
+        let (else_at, fi_start, mut fi_end) = match_fi(s, cond_end, &switches)?;
         let Some(value) = value else {
             // undecidable: keep the whole block, but resolve what is inside it
             let head = &s[j - name.len() - 1..cond_end];
@@ -492,6 +513,11 @@ impl<'a> Resolver<'a> {
                 None => "",
             }
         };
+        if pystr::strip(chosen).is_empty() {
+            // keeping them would turn the two line ends around a skipped block
+            // into a \par
+            fi_end = SKIP_EOL_RE.match_at(s, fi_end).map_or(fi_end, |m| m.end());
+        }
         Some((self.scan(chosen), fi_end))
     }
 
@@ -537,6 +563,27 @@ impl<'a> Resolver<'a> {
         }
         false
     }
+}
+
+/// `\if` on two literal character tokens: `\if00` is true, `\if01` false, and
+/// so is the comment-out idiom `\if0` + newline (0 against a space) or
+/// `\if0\command`. `None` when the tokens are not literal.
+fn if_chars(s: &str, mut j: usize) -> Option<(bool, usize)> {
+    while s[j..].starts_with([' ', '\t']) {
+        j += 1;
+    }
+    let first = s[j..].chars().next().filter(|&c| pystr::is_alnum(c))?;
+    let after = j + first.len_utf8();
+    let next = s[after..].chars().next().unwrap_or('\n');
+    if pystr::is_alnum(next) {
+        return Some((first == next, after + next.len_utf8()));
+    }
+    // a space token is never equal to a letter or digit; `\if0\begin{...}`
+    // compares with a control sequence
+    if matches!(next, ' ' | '\t' | '\n') || (next == '\\' && pystr::is_digit(first)) {
+        return Some((false, after));
+    }
+    None
 }
 
 fn loaded(src: &str, cmds: &str) -> HashSet<String> {
@@ -658,8 +705,8 @@ mod tests {
     fn iftrue_iffalse_and_nesting() {
         assert_eq!(rc(r"\iftrue A\else B\fi"), r" A");
         assert_eq!(rc(r"\iffalse A\else B\fi"), r" B");
-        assert_eq!(rc(r"x \iffalse dropped \section{y} \fi z"), r"x  z");
-        assert_eq!(rc(r"\iffalse $a \iff b$ \fi kept"), r" kept");
+        assert_eq!(rc(r"x \iffalse dropped \section{y} \fi z"), r"x z");
+        assert_eq!(rc(r"\iffalse $a \iff b$ \fi kept"), r"kept");
         assert_eq!(
             rc(r"\newif\ifa\atrue \ifa X \iffalse no \else yes \fi Y\else Z\fi"),
             r" X  yes  Y"
@@ -748,7 +795,7 @@ mod tests {
         );
         assert_eq!(
             rc(r"\begin{comment}\iftrue\end{comment}\iffalse A\fi B"),
-            r"\begin{comment}\iftrue\end{comment} B"
+            r"\begin{comment}\iftrue\end{comment}B"
         );
     }
 

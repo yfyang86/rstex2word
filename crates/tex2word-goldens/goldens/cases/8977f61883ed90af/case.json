@@ -1,0 +1,14 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "be3f739d11ef64c4e10c0ddf6290a202ad9d9d4459b9a4142f57b7636fdbf3d9"
+},
+"reconcile": true
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_latex_writer.py::test_to_latex_cli"
+]
+}

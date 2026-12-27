@@ -1,0 +1,41 @@
+% probe: arxiv-2405.06394 unit 25 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\begin{document}
+\section{Stub A}\label{sec:3moons}
+\begin{equation}a_{n} = b\label{eq:unrolling}\end{equation}
+\begin{itemize}[leftmargin=.2in]
+\item 
+Wbul wbum wbun wbuo wbup wbuq wbur wbus wbut wbuu wbuv wbuw wbux wbuy~$\psi$. Wbuz wbva wbvb wbvc wbvd wbve wbvf wbvg wbvh wbvi wbvj wbvk wbvl wbvm wbvn wbvo wbvp wbvq wbvr wbvs wbvt $\varphi$, wbvu wbvv, wbvw wbvx wbvy wbvz wbwa wbwb wbwc wbwd wbwe $(x_T,x_{T-1},x_{T-2}\dots)$ wbwf wbwg wbwh wbwi~$(x_{t},x_{t-1},x_{t-2}\dots)$ wbwj~${t<T}$. 
+
+Wbwk wbwl wbwm wbwn (wbwo wbwp) wbwq wbwr wbws wbwt wbwu wbwv wbww wbwx-wbwy wbwz wbxa wbxb (\eg., \citealp{laibson1997}). Wbxc wbxd, wbxe wbxf wbxg wbxh wbxi wbxj wbxk wbxl wbxm wbxn wbxo wbxp, wbxq wbxr wbxs wbxt wbxu wbxv wbxw wbxx wbxy wbxz wbya wbyb wbyc wbyd. Wbye wbyf wbyg wbyh wbyi wbyj wbyk wbyl, wbym wbyn, wbyo wbyp $\beta$ wbyq wbyr~\eqref{eq:unrolling}.
+
+
+\item
+\CHANGE{
+Wbys wbyt wbyu wbyv wbyw wbyx, wbyy wbyz wbza  wbzb wbzc \emph{wbzd} wbze wbzf wbzg wbzh wbzi wbzj wbzk wbzl wbzm. Wbzn wbzo wbzp wbzq wbzr wbzs wbzt wbzu wbzv wbzw wbzx wbzy wbzz wcaa wcab wcac, wcad wcae wcaf wcag wcah wcai wcaj wcak wcal wcam wcan wcao $\psi$ wcap wcaq wcar $v_T$ wcas wcat wcau wcav wcaw wcax wcay wcaz wcba.
+
+Wcbb wcbc wcbd wcbe wcbf wcbg wcbh wcbi wcbj, wcbk wcbl wcbm wcbn wcbo wcbp wcbq wcbr wcbs \emph{wcbt wcbu wcbv wcbw wcbx-wcby wcbz wcca wccb wccc wccd wcce wccf}. Wccg wcch, wcci wccj-wcck wccl wccm wccn wcco wccp wccq wccr wccs wcct wccu wccv wccw wccx wccy wccz wcda wcdb wcdc wcdd wcde wcdf wcdg wcdh wcdi wcdj wcdk wcdl wcdm wcdn wcdo wcdp wcdq.
+Wcdr wcds wcdt wcdu wcdv wcdw wcdx wcdy wcdz wcea wceb wcec wced wcee wcef wceg wceh wcei wcej wcek, wcel wcem wcen wceo wcep wceq wcer, wces wcet wceu Wcev~\ref{sec:3moons}.
+}
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "a3899d4703a1f20523753a4bb5cf53bdbb68f89c256d485573586e8e46dc68ef"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_wrapfloat.py::test_valid"
+]
+}

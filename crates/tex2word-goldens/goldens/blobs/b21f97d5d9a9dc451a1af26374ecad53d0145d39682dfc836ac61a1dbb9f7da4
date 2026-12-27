@@ -1,0 +1,221 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "fig:gpt2_mm_comparison",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "ItemList",
+        "description": false,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "a"
+                  }
+                ]
+              },
+              {
+                "@type": "ItemList",
+                "description": false,
+                "items": [
+                  {
+                    "@type": "ListItem",
+                    "blocks": [
+                      {
+                        "@type": "Paragraph",
+                        "align": null,
+                        "inlines": [
+                          {
+                            "@type": "Text",
+                            "value": "b"
+                          }
+                        ]
+                      },
+                      {
+                        "@type": "ItemList",
+                        "description": false,
+                        "items": [
+                          {
+                            "@type": "ListItem",
+                            "blocks": [
+                              {
+                                "@type": "Paragraph",
+                                "align": null,
+                                "inlines": [
+                                  {
+                                    "@type": "Text",
+                                    "value": "KEEP155"
+                                  }
+                                ]
+                              },
+                              {
+                                "@type": "Figure",
+                                "blocks": [],
+                                "caption": [
+                                  {
+                                    "@type": "Text",
+                                    "value": "Wiba wibb wibc wibd wibe wibf wibg wibh wibi Wibj Wibk wibl wibm wibn "
+                                  },
+                                  {
+                                    "@type": "Emphasis",
+                                    "inlines": [
+                                      {
+                                        "@type": "Text",
+                                        "value": "BabiStories"
+                                      }
+                                    ],
+                                    "kind_": "smallcaps"
+                                  },
+                                  {
+                                    "@type": "Text",
+                                    "value": " wibo wibp wibq wibr wibs Wibt "
+                                  },
+                                  {
+                                    "@type": "Ref",
+                                    "bookmark": "fig_gpt2_mm_comparison",
+                                    "is_range": false,
+                                    "key": "fig:gpt2_mm_comparison",
+                                    "more": [],
+                                    "ref_kind": "section",
+                                    "style": "plain"
+                                  },
+                                  {
+                                    "@type": "Text",
+                                    "value": "."
+                                  }
+                                ],
+                                "caption_numbered": true,
+                                "image": {
+                                  "@type": "Image",
+                                  "alt": "img.png",
+                                  "angle": null,
+                                  "clip": false,
+                                  "height": null,
+                                  "keep_aspect": false,
+                                  "original_format": "png",
+                                  "path": "img.png",
+                                  "rel_height": null,
+                                  "rel_width": 1.0,
+                                  "scale": null,
+                                  "trim": null,
+                                  "width": null
+                                },
+                                "label": "fig:gpt2_mm_comparison_appendix",
+                                "source": "\\begin{figure}[h]\n    \\centering\n    \\includegraphics[width=\\linewidth]{img.png}\n    \\caption{\\begingroup Wiba wibb wibc wibd wibe wibf wibg wibh wibi Wibj Wibk wibl wibm wibn {\\textsc{BabiStories}} wibo wibp wibq wibr wibs Wibt~\\ref{fig:gpt2_mm_comparison}.\\endgroup}\n    \\label{fig:gpt2_mm_comparison_appendix}\n\\end{figure}",
+                                "spanning": false,
+                                "subfigures": []
+                              }
+                            ],
+                            "label": null,
+                            "term": null
+                          }
+                        ],
+                        "ordered": true,
+                        "start": 1
+                      }
+                    ],
+                    "label": null,
+                    "term": null
+                  }
+                ],
+                "ordered": true,
+                "start": 1
+              }
+            ],
+            "label": null,
+            "term": null
+          }
+        ],
+        "ordered": true,
+        "start": 1
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt2_mm_comparison": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2_mm_comparison",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:gpt2_mm_comparison_appendix": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2_mm_comparison_appendix",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wiba wibb wibc wibd wibe wibf wibg wibh wibi Wibj Wibk wibl wibm wibn BabiStories wibo wibp wibq wibr wibs Wibt .",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt2_mm_comparison": {
+      "bookmark": "fig_gpt2_mm_comparison",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "fig:gpt2_mm_comparison_appendix": {
+      "bookmark": "fig_gpt2_mm_comparison_appendix",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

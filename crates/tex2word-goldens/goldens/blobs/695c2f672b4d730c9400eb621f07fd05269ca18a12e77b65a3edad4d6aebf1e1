@@ -1,0 +1,54 @@
+% probe: seed unit 81 inside pcol-cell
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\begin{tabular}{p{4cm}l} KEEP22
+
+\CHANGE{
+
+\section{Wlm Wln}
+\label{sec:related}
+
+Wlo wlp wlq (\eg., \citealp{tk1991,laibson1997,knuth1984}) wlr wls wlt wlu wlv wlw wlx wly wlz wma wmb wmc wmd wme wmf. Wmg wmh wmi wmj, wmk wml (\eg., \citealp{tk1991,laibson1997,knuth1984}) wmm wmn wmo Wmp-wmq wmr wms wmt wmu wmv wmw wmx. Wmy wmz, wna wnb wnc wnd wne wnf wng wnh wni/wnj wnk wnl wnm wnn wno (wnp wnq wnr wns wnt wnu) wnv wnw wnx wny wnz woa wob woc wod woe wof wog woh woi woj wok wol wom won woo wop woq wor wos wot wou wov wow wox woy.
+
+Woz wpa wpb wpc wpd, \citep{tk1991} wpe wpf wpg-wph wpi wpj wpk wpl wpm wpn wpo wpp wpq wpr wps wpt wpu. Wpv wpw wpx wpy wpz wqa wqb wqc wqd wqe, wqf wqg wqh wqi wqj wqk wql wqm wqn wqo wqp wqq-wqr wqs, wqt wqu wqv wqw wqx wqy wqz wra wrb wrc wrd wre wrf-wrg wrh.
+} & y\\\end{tabular}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

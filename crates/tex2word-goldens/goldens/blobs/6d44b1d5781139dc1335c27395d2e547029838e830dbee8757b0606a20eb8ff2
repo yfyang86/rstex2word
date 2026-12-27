@@ -1,0 +1,81 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Body"
+              }
+            ]
+          }
+        ],
+        "border": "404040",
+        "shade": "F2F2F2",
+        "title": [
+          {
+            "@type": "Colored",
+            "bg": null,
+            "fg": "FFFFFF",
+            "inlines": [
+              {
+                "@type": "Emphasis",
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wdda"
+                  }
+                ],
+                "kind_": "bold"
+              },
+              {
+                "@type": "Text",
+                "value": " KEEP74"
+              }
+            ]
+          }
+        ],
+        "title_shade": "404040"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

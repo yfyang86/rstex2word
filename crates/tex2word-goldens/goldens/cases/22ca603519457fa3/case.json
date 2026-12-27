@@ -1,0 +1,14 @@
+{
+"api": "read_docx",
+"args": {
+"docx_bytes": {
+"@blob": "b1deb783999f4dab4716e56a9b14fe3393cdd07a6c61eb14b4684eb616e7f395"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_docx_reader.py::test_reader_recovers_algorithm_box",
+"tests/test_docx_reader.py::test_recovered_algorithm_lines_keep_relative_indent"
+]
+}

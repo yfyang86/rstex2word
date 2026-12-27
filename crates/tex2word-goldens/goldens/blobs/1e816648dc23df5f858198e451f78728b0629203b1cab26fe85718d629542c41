@@ -1,0 +1,325 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "sec:3moons",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:unrolling",
+        "latex": "a_{n} = b",
+        "line_labels": [
+          "eq:unrolling"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "ItemList",
+        "description": false,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wbul wbum wbun wbuo wbup wbuq wbur wbus wbut wbuu wbuv wbuw wbux wbuy "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\psi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ". Wbuz wbva wbvb wbvc wbvd wbve wbvf wbvg wbvh wbvi wbvj wbvk wbvl wbvm wbvn wbvo wbvp wbvq wbvr wbvs wbvt "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\varphi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ", wbvu wbvv, wbvw wbvx wbvy wbvz wbwa wbwb wbwc wbwd wbwe "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "(x_T,x_{T-1},x_{T-2}\\dots)"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbwf wbwg wbwh wbwi "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "(x_{t},x_{t-1},x_{t-2}\\dots)"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbwj "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "{t<T}"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "."
+                  }
+                ]
+              },
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wbwk wbwl wbwm wbwn (wbwo wbwp) wbwq wbwr wbws wbwt wbwu wbwv wbww wbwx-wbwy wbwz wbxa wbxb (e.g., "
+                  },
+                  {
+                    "@type": "Cite",
+                    "bare": false,
+                    "full": false,
+                    "keys": [
+                      "laibson1997"
+                    ],
+                    "mode": "alp",
+                    "prefix": null,
+                    "rendered": "Laibson, 1997",
+                    "suffix": null
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "). Wbxc wbxd, wbxe wbxf wbxg wbxh wbxi wbxj wbxk wbxl wbxm wbxn wbxo wbxp, wbxq wbxr wbxs wbxt wbxu wbxv wbxw wbxx wbxy wbxz wbya wbyb wbyc wbyd. Wbye wbyf wbyg wbyh wbyi wbyj wbyk wbyl, wbym wbyn, wbyo wbyp "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\beta"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbyq wbyr "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "eq_unrolling",
+                    "is_range": false,
+                    "key": "eq:unrolling",
+                    "more": [],
+                    "ref_kind": "equation",
+                    "style": "eqref"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          },
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wbys wbyt wbyu wbyv wbyw wbyx, wbyy wbyz wbza wbzb wbzc "
+                  },
+                  {
+                    "@type": "Emphasis",
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "wbzd"
+                      }
+                    ],
+                    "kind_": "italic"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbze wbzf wbzg wbzh wbzi wbzj wbzk wbzl wbzm. Wbzn wbzo wbzp wbzq wbzr wbzs wbzt wbzu wbzv wbzw wbzx wbzy wbzz wcaa wcab wcac, wcad wcae wcaf wcag wcah wcai wcaj wcak wcal wcam wcan wcao "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\psi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wcap wcaq wcar "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "v_T"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wcas wcat wcau wcav wcaw wcax wcay wcaz wcba."
+                  }
+                ]
+              },
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wcbb wcbc wcbd wcbe wcbf wcbg wcbh wcbi wcbj, wcbk wcbl wcbm wcbn wcbo wcbp wcbq wcbr wcbs "
+                  },
+                  {
+                    "@type": "Emphasis",
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "wcbt wcbu wcbv wcbw wcbx-wcby wcbz wcca wccb wccc wccd wcce wccf"
+                      }
+                    ],
+                    "kind_": "italic"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ". Wccg wcch, wcci wccj-wcck wccl wccm wccn wcco wccp wccq wccr wccs wcct wccu wccv wccw wccx wccy wccz wcda wcdb wcdc wcdd wcde wcdf wcdg wcdh wcdi wcdj wcdk wcdl wcdm wcdn wcdo wcdp wcdq. Wcdr wcds wcdt wcdu wcdv wcdw wcdx wcdy wcdz wcea wceb wcec wced wcee wcef wceg wceh wcei wcej wcek, wcel wcem wcen wceo wcep wceq wcer, wces wcet wceu Wcev "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "sec_3moons",
+                    "is_range": false,
+                    "key": "sec:3moons",
+                    "more": [],
+                    "ref_kind": "section",
+                    "style": "plain"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          }
+        ],
+        "ordered": false,
+        "start": 1
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Laibson",
+                  "given": "David"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1997
+                  ]
+                ]
+              },
+              "title": "Golden Eggs and Hyperbolic Discounting",
+              "volume": "112"
+            },
+            "id": "laibson1997",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:unrolling": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_unrolling",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "sec:3moons": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_3moons",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:unrolling": {
+      "bookmark": "eq_unrolling",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "sec:3moons": {
+      "bookmark": "sec_3moons",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

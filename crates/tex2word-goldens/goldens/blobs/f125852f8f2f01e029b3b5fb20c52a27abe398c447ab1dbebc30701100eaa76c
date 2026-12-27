@@ -1,0 +1,44 @@
+% probe: seed unit 55 inside subcaption
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\begin{figure}[h]\centering\begin{subfigure}{0.45\textwidth}\centering\includegraphics[width=2cm]{img.png}\caption{Wcs wct wcu wcv wcw wcx wcy, \emph{Wcz Wda}, wdb wdc wdd wde wdf wdg wdh wdi wdj wdk wdl wdm wdn wdo wdp wdq. Wdr wds wdt wdu wdv wdw wdx wdy \citep{tk1991,laibson1997} wdz wea web \citep{knuth1984} wec wed wee. Wef weg, Weh Wei wej wek wel wem wen weo wep weq wer wes wet weu wev wew wex \citep{tk1991}. Wey wez wfa wfb wfc wfd wfe wff wfg \citep{laibson1997,knuth1984}, Wfh Wfi wfj wfk wfl wfm wfn wfo wfp. KEEP184}\end{subfigure}\hfill\begin{subfigure}{0.45\textwidth}\centering\includegraphics[width=2cm]{img.png}\caption{Other}\end{subfigure}\caption{Main}\end{figure}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

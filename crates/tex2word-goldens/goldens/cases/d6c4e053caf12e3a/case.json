@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "efb3f6db06634017af10280d200101b5bd74017a783b5c38249d1f1a2d124c4e"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_validate.py::test_detects_missing_required_part"
+]
+}

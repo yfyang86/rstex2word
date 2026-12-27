@@ -1,0 +1,94 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub section"
+          }
+        ],
+        "label": null,
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Theorem",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "KEEP130"
+              }
+            ]
+          },
+          {
+            "@type": "Heading",
+            "appendix": false,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wimh wimi Wimj wimk wiml wimm wimn wimo "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\lambda_{\\varphi}"
+              }
+            ],
+            "label": null,
+            "level": 2,
+            "number_start": null,
+            "numbered": true,
+            "part": false
+          }
+        ],
+        "counter": null,
+        "kind": "Proof",
+        "label": null,
+        "title": null,
+        "within": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

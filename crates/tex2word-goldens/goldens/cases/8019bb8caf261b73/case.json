@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "1ba662c6b932d72fb103da9baa0afc59ec9f26c2fdbaddc7b314f728b3031658"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_boxes_verbatim.py::test_rule_and_font_macros_are_silent"
+]
+}

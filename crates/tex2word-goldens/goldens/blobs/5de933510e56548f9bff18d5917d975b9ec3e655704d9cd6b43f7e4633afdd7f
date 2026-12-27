@@ -1,0 +1,171 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "eq:gaussian-smoothing-with-dp",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Algorithm",
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Alg"
+          }
+        ],
+        "label": null,
+        "line_numbers": 0,
+        "lines": [
+          {
+            "@type": "AlgLine",
+            "indent": 0,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Whvr whvs whvt whvu whvv whvw whvx whvy whvz whwa whwb whwc "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\varphi(x_T,x_{T-1},\\dots)"
+              },
+              {
+                "@type": "Text",
+                "value": " whwd whwe whwf whwg whwh "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "eq_gaussian_smoothing_with_dp",
+                "is_range": false,
+                "key": "eq:gaussian-smoothing-with-dp",
+                "more": [],
+                "ref_kind": "equation",
+                "style": "eqref"
+              },
+              {
+                "@type": "Text",
+                "value": " whwi whwj whwk whwl. Whwm whwn whwo, whwp "
+              },
+              {
+                "@type": "Cite",
+                "bare": false,
+                "full": false,
+                "keys": [
+                  "knuth1984"
+                ],
+                "mode": "text",
+                "prefix": null,
+                "rendered": "Knuth [1984]",
+                "suffix": null
+              },
+              {
+                "@type": "Text",
+                "value": ", whwq whwr whws whwt whwu whwv whww/whwx whwy whwz whxa whxb whxc whxd whxe whxf whxg whxh whxi whxj whxk whxl whxm. Whxn whxo whxp whxq/whxr whxs whxt whxu whxv whxw whxx whxy, whxz whya whyb whyc whyd whye whyf whyg whyh "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\psi(x_{T+1},x_T,\\dots)"
+              },
+              {
+                "@type": "Text",
+                "value": " KEEP31"
+              }
+            ],
+            "number": true
+          }
+        ],
+        "numbered": true
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:gaussian-smoothing-with-dp": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_gaussian_smoothing_with_dp",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:gaussian-smoothing-with-dp": {
+      "bookmark": "eq_gaussian_smoothing_with_dp",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

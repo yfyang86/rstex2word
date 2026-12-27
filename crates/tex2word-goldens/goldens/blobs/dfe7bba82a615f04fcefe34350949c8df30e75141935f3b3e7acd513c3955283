@@ -1,0 +1,49 @@
+% probe: seed unit 80 inside caption-algorithm
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{sec:language}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub B}\label{fig:storygen}\end{figure}
+\begin{table}\centering\caption{Stub C}\label{tab:alternative_tinystories_statistic}\begin{tabular}{ll}a & b\\ \end{tabular}\end{table}
+\begin{algorithm}\caption{Whlt whlu whlv Whlw~\ref{sec:language} whlx whly whlz whma whmb whmc whmd whme whmf whmg whmh whmi whmj whmk \textsc{Whml-8whmm7Whmn} whmo whmp whmq whmr whms whmt whmu whmv whmw. Whmx whmy whmz whna \babistories. 
+Whnb whnc whnd whne whnf whng whnh whni whnj whnk whnl whnm \citeauthor{tk1991}. 
+Whnn \ref{tab:alternative_tinystories_statistic} whno whnp whnq whnr whns whnt whnu \babistories whnv, whnw whnx whny whnz whoa whob \textsc{Whoc} whod whoe \citet{laibson1997}. Whof whog whoh whoi whoj whok whol whom whon whoo whop whoq whor whos whot whou whov whow whox whoy whoz whpa whpb whpc whpd whpe, whpf whpg whph whpi whpj whpk whpl whpm whpn whpo \citeauthor{knuth1984} (Whpp~\ref{fig:storygen}). Whpq whpr whps whpt whpu whpv whpw whpx Whpy. KEEP75}\begin{algorithmic}\State $x \gets 1$\end{algorithmic}\end{algorithm}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

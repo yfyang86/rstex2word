@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 6 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\begin{document}\n\\CHANGE{\n\n\\section{Wlm Wln}\n\\label{sec:related}\n\nWlo wlp wlq (\\eg., \\citealp{tk1991,laibson1997,knuth1984}) wlr wls wlt wlu wlv wlw wlx wly wlz wma wmb wmc wmd wme wmf. Wmg wmh wmi wmj, wmk wml (\\eg., \\citealp{tk1991,laibson1997,knuth1984}) wmm wmn wmo Wmp-wmq wmr wms wmt wmu wmv wmw wmx. Wmy wmz, wna wnb wnc wnd wne wnf wng wnh wni/wnj wnk wnl wnm wnn wno (wnp wnq wnr wns wnt wnu) wnv wnw wnx wny wnz woa wob woc wod woe wof wog woh woi woj wok wol wom won woo wop woq wor wos wot wou wov wow wox woy.\n\nWoz wpa wpb wpc wpd, \\citep{tk1991} wpe wpf wpg-wph wpi wpj wpk wpl wpm wpn wpo wpp wpq wpr wps wpt wpu. Wpv wpw wpx wpy wpz wqa wqb wqc wqd wqe, wqf wqg wqh wqi wqj wqk wql wqm wqn wqo wqp wqq-wqr wqs, wqt wqu wqv wqw wqx wqy wqz wra wrb wrc wrd wre wrf-wrg wrh.\n}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "647ab9de5cc446256eb0d66c6f2123383ab5aea1f8f50c47b5e1a1a0647131d8",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-647ab9de5c]"
+]
+}

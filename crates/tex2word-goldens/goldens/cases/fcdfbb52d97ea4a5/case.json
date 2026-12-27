@@ -1,0 +1,13 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{myconf}\\title{T}\\author{A}\\begin{document}\\maketitle Body\\end{document}"
+},
+"base_dir": "base",
+"files": {
+"base/myconf.sty": "cb09c55efc487a516763cd1260ec2ad181bb8c1b137a8d530b7efc6248a9a13d"
+},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_conference_style_prints_no_date"
+]
+}

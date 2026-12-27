@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "62b24caa70e0b2e50d95d7b645419fd096b601abd32365b84b7c603fbb64cd0f"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_tables.py::test_resizebox_table_renders_valid_docx"
+]
+}

@@ -207,12 +207,15 @@ pub(crate) const OPAQUE_ENVS: &[&str] = &[
 
 pub(crate) fn cite_mode(name: &str) -> Option<&'static str> {
     Some(match name {
-        "cite" | "citep" | "Citep" | "parencite" | "citealp" | "smartcite" | "autocite"
-        | "Autocite" | "Parencite" | "Cite" => "paren",
+        "cite" | "citep" | "Citep" | "parencite" | "smartcite" | "autocite" | "Autocite"
+        | "Parencite" | "Cite" => "paren",
+        "citealp" | "Citealp" => "alp",
         "footcite" => "foot",
-        "citet" | "Citet" | "textcite" | "citealt" | "Textcite" => "text",
+        "citet" | "Citet" | "textcite" | "Textcite" => "text",
+        "citealt" | "Citealt" => "alt",
         "citeauthor" | "Citeauthor" => "author",
-        "citeyear" | "citeyearpar" => "year",
+        "citeyear" => "year",
+        "citeyearpar" => "yearpar",
         "citenum" | "citenumber" => "num",
         _ => return None,
     })
@@ -231,13 +234,24 @@ pub(crate) fn ref_kind(name: &str) -> Option<&'static str> {
     })
 }
 
-/// cleveref-style commands carry a type prefix; \ref/\eqref/\pageref stay bare.
+/// cleveref-style commands carry a type name; \ref/\pageref stay bare and
+/// \eqref/\labelcref put an equation number in parentheses.
 pub(crate) fn ref_style(name: &str) -> &'static str {
     match name {
-        "autoref" | "Cref" | "vref" | "Crefrange" => "full",
-        "cref" | "crefrange" => "abbrev",
+        "eqref" | "labelcref" => "eqref",
+        "autoref" => "auto",
+        "cref" | "crefrange" | "cpageref" => "abbrev",
+        "Cref" | "vref" | "Crefrange" | "Cpageref" => "full",
         _ => "plain",
     }
+}
+
+/// Commands that take a comma-separated list of labels.
+pub(crate) fn is_ref_list(name: &str) -> bool {
+    matches!(
+        name,
+        "cref" | "Cref" | "cpageref" | "Cpageref" | "labelcref" | "vref"
+    )
 }
 
 pub(crate) static TEXT_SYMBOLS: LazyLock<HashMap<&'static str, &'static str>> =
@@ -372,6 +386,7 @@ pub(crate) static TEXT_SYMBOLS: LazyLock<HashMap<&'static str, &'static str>> =
             ("quad", "\u{2003}"),
             ("qquad", "\u{2003}\u{2003}"),
             ("hfill", " "),
+            ("hfil", " "),
             ("newline", "\n"),
             // \xspace re-inserts the space pylatexenc gobbles after a control word
             ("xspace", " "),
@@ -585,6 +600,11 @@ pub(crate) fn is_ignore_macro(name: &str) -> bool {
             | "settowidth"
             | "sf"
             | "sffamily"
+            | "hss"
+            | "vss"
+            | "hfilneg"
+            | "vfil"
+            | "vfilneg"
             | "sloppy"
             | "small"
             | "smallskip"
@@ -1128,8 +1148,25 @@ pub(crate) fn strip_math_delims(verbatim: &str, _env: &str) -> String {
 
 lazy_re!(
     LABEL_TAG_RE,
-    r"\\(?:label|tag|nonumber|notag)\b\s*(?:\{[^{}]*\})?"
+    r"\\(?:label|tag|nonumber|notag)\b\*?\s*(?:\{[^{}]*\})?"
 );
+lazy_re!(TAG_RE, r"\\tag(\*?)\s*\{([^{}]*)\}");
+lazy_re!(NOTAG_RE, r"\\(?:nonumber|notag)\b");
+
+/// What replaces a display line's number: `None` (numbered as usual), `""`
+/// (`\notag`/`\nonumber`), "(A)" for `\tag{A}`, "A" for `\tag*{A}`.
+pub(crate) fn line_tag(segment: &str) -> Option<String> {
+    if let Some(m) = TAG_RE.search(segment) {
+        let text = pystr::strip(m.group_str(2));
+        return Some(if m.group_str(1).is_empty() {
+            format!("({text})")
+        } else {
+            text.to_string()
+        });
+    }
+    NOTAG_RE.is_match(segment).then(String::new)
+}
+
 lazy_re!(EXTRACT_LABEL_RE, r"\\label\{([^}]*)\}");
 
 pub(crate) fn extract_label(latex: &str) -> Option<String> {
@@ -1214,17 +1251,24 @@ pub(crate) fn braced_group(spec: &str, start: usize) -> (&str, usize) {
 }
 
 /// Parse a column spec into (alignments, per-column EMU widths or `None`).
-pub(crate) fn parse_colspec(spec: &str) -> (Vec<String>, Vec<Option<f64>>) {
-    let mut aligns: Vec<String> = Vec::new();
-    let mut widths: Vec<Option<f64>> = Vec::new();
+/// The columns of a tabular spec as `(type, alignment, EMU width or None)`.
+///
+/// `type` is the column letter (`l`, `p`, `X`, `S`, ...). `@{..}`, `!{..}`,
+/// `<{..}` and option brackets are skipped (their contents are not columns),
+/// and `*{n}{spec}` repeats `spec`.
+fn colspec_columns(spec: &str, depth: usize) -> Vec<(char, String, Option<f64>)> {
+    let mut out: Vec<(char, String, Option<f64>)> = Vec::new();
     let mut pending_align: Option<&'static str> = None; // set by >{...}
-    let b = spec.as_bytes();
+    let brace_at = |i: usize| spec.as_bytes().get(i) == Some(&b'{');
     let mut i = 0;
     while i < spec.len() {
-        let c = char_at(spec, i).unwrap();
-        let next_brace = b.get(i + c.len_utf8()) == Some(&b'{');
+        let Some(c) = char_at(spec, i) else {
+            break;
+        };
+        let next = i + c.len_utf8();
+        let next_brace = brace_at(next);
         if c == '>' && next_brace {
-            let (body, j) = braced_group(spec, i + 1);
+            let (body, j) = braced_group(spec, next);
             for (key, al) in [
                 ("centering", "center"),
                 ("raggedright", "left"),
@@ -1237,51 +1281,98 @@ pub(crate) fn parse_colspec(spec: &str) -> (Vec<String>, Vec<Option<f64>>) {
             i = j + 1;
             continue;
         }
+        if matches!(c, '@' | '!' | '<') && next_brace {
+            let (_, j) = braced_group(spec, next);
+            i = j + 1;
+            continue;
+        }
+        if c == '*' && next_brace {
+            let (count, mut j) = braced_group(spec, next);
+            if brace_at(j + 1) {
+                let (inner, k) = braced_group(spec, j + 1);
+                j = k;
+                // nesting and repeat counts are bounded so a hostile spec
+                // cannot exhaust memory
+                if depth < 8 {
+                    let cols = colspec_columns(inner, depth + 1);
+                    for _ in 0..int_or_default(count, 1).clamp(0, 1000) {
+                        if out.len() + cols.len() > 10_000 {
+                            break;
+                        }
+                        out.extend(cols.iter().cloned());
+                    }
+                }
+            }
+            i = j + 1;
+            continue;
+        }
+        if c == '[' {
+            // options of the previous column (S[...], X[...])
+            i = spec[i..].find(']').map_or(spec.len(), |k| i + k + 1);
+            continue;
+        }
+        let mut column = |al: &str, width: Option<f64>| {
+            out.push((c, pending_align.take().unwrap_or(al).to_string(), width));
+        };
         match c {
-            'l' | 'c' | 'r' => {
-                let al = match c {
-                    'l' => "left",
-                    'c' => "center",
-                    _ => "right",
-                };
-                aligns.push(pending_align.unwrap_or(al).into());
-                widths.push(None);
-                pending_align = None;
-            }
+            'l' => column("left", None),
+            'c' => column("center", None),
+            'r' => column("right", None),
             // tabularx flexible column
-            'X' => {
-                aligns.push(pending_align.unwrap_or("left").into());
-                widths.push(None);
-                pending_align = None;
-            }
+            'X' => column("left", None),
             // tabulary auto-width columns
-            'L' | 'C' | 'R' | 'J' => {
-                let al = match c {
-                    'C' => "center",
-                    'R' => "right",
-                    _ => "left",
-                };
-                aligns.push(pending_align.unwrap_or(al).into());
-                widths.push(None);
-                pending_align = None;
+            'L' | 'J' => column("left", None),
+            'C' => column("center", None),
+            'R' => column("right", None),
+            // siunitx number column (aligned on the decimal marker)
+            'S' => column("center", None),
+            // dcolumn: D{sep}{out}{places}
+            'D' if next_brace => {
+                for _ in 0..3 {
+                    if brace_at(i + 1) {
+                        i = braced_group(spec, i + 1).1;
+                    }
+                }
+                column("center", None);
             }
             'p' | 'm' | 'b' if next_brace => {
-                aligns.push(pending_align.unwrap_or("left").into());
-                pending_align = None;
-                let (body, j) = braced_group(spec, i + 1);
-                widths.push(length_to_emu(body));
+                let (body, j) = braced_group(spec, next);
+                column("left", length_to_emu(body));
                 i = j;
             }
-            // ignore |, @{...}, etc.
+            // ignore |, spaces, unknown letters
             _ => {}
         }
-        i += if i < spec.len() {
-            char_at(spec, i).map_or(1, char::len_utf8)
-        } else {
-            1
-        };
+        i += char_at(spec, i).map_or(1, char::len_utf8);
     }
-    (aligns, widths)
+    out
+}
+
+/// Parse a column spec into (alignments, per-column EMU widths or None).
+pub(crate) fn parse_colspec(spec: &str) -> (Vec<String>, Vec<Option<f64>>) {
+    colspec_columns(spec, 0)
+        .into_iter()
+        .map(|(_, a, w)| (a, w))
+        .unzip()
+}
+
+/// Indices of siunitx `S` columns (their numbers are formatted).
+pub(crate) fn numeric_columns(spec: &str) -> std::collections::HashSet<usize> {
+    colspec_columns(spec, 0)
+        .iter()
+        .enumerate()
+        .filter(|(_, (t, _, _))| *t == 'S')
+        .map(|(i, _)| i)
+        .collect()
+}
+
+/// A float child that is (or wraps) the table itself, not caption material.
+pub(crate) fn is_table_body(node: &Node) -> bool {
+    node.is_environment()
+        || matches!(
+            node.macroname(),
+            Some("resizebox" | "scalebox" | "adjustbox" | "rotatebox" | "input" | "include")
+        )
 }
 
 /// LaTeX length units -> EMU (914400 per inch).

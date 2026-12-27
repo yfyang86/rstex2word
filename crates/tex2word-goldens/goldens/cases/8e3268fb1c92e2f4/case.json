@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{siunitx}\\begin{document}\\num{12345} \\num{1234} \\num{0.123456} \\num[group-digits=false]{12345} \\SI{1234567}{\\metre}\\begin{tabular}{lS[table-format=5.1]}a & {Value}\\\\ b & 12345.5\\\\\\end{tabular}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_siunitx_groups_digits_like_siunitx"
+]
+}

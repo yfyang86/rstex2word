@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 82 inside resizebox-table\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\section{Stub A}\\label{fig:singlelayer}\n\\section{Stub B}\\label{eq:gaussian-smoothing-with-dp}\n\\begin{table}[h]\\centering\\caption{T}\\resizebox{\\textwidth}{!}{\\begin{tabular}{ll} x & Wcyu wcyv wcyw, wcyx wcyy $x_t$ wcyz wcza wczb wczc wczd $e^{i\\theta_k}$ wcze wczf wczg wczh wczi $\\theta_k$ wczj wczk wczl wczm wczn wczo wczp wczq wczr. Wczs wczt wczu wczv wczw wczx (Wczy~\\ref{fig:singlelayer}) wczz wdaa $N_h=1$ wdab $N_h=3$ wdac wdad wdae wdaf wdag wdah wdai wdaj wdak. Wdal wdam wdan wdao wdap wdaq wdar wdas wdat wdau wdav  wdaw wdax wday ${3\\times3}$ wdaz wdba $W_\\varphi$ wdbb $W_\\psi$. Wdbc wdbd wdbe wdbf wdbg~\\eqref{eq:gaussian-smoothing-with-dp} wdbh wdbi wdbj wdbk $\\beta=50$. Wdbl wdbm ${3\\times3}$ wdbn wdbo $W_z$ wdbp wdbq wdbr wdbs wdbt wdbu wdbv wdbw $z_T$ wdbx wdby wdbz $x_{T+1}$. Wdca wdcb wdcc wdcd wdce wdcf wdcg: wdch wdci wdcj wdck $W_\\varphi$, $W_\\psi$, wdcl $W_z$ wdcm wdcn wdco wdcp wdcq wdcr wdcs wdct wdcu wdcv wdcw wdcx wdcy wdcz. KEEP16\\\\\\end{tabular}}\\end{table}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "a09e4babdab45a04723544fd03017eaa05f4080a445096abb3ee01cb4915b5e2",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-a09e4babda]"
+]
+}

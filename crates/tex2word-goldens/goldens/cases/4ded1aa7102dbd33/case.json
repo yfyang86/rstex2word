@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{xcolor}\\definecolor{brand}{RGB}{10,20,30}\\begin{document}$\\textcolor{brand}{x}+y$\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_document_defined_colour_reaches_math"
+]
+}

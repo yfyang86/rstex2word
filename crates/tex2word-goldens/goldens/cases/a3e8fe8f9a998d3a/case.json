@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{myconf}\\begin{document}\\citep{b04a,b04b} \\cite{b13}\\bibliographystyle{myconf}\\bibliography{refs}\\end{document}"
+},
+"base_dir": "base",
+"files": {
+"base/main.bbl": "18b1cd51c798fccaa9e902b3604664056ef240f717e7299ec9e1269a51b88c82",
+"base/myconf.sty": "05a871cc89bf6d4382adf1e8b56f5fd07eef2f0ff1a5d34fd47101d352bc91d1",
+"base/refs.bib": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_style_file_sets_the_citation_style"
+]
+}

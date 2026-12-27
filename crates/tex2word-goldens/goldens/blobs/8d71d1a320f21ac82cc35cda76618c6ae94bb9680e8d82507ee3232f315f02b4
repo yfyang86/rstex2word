@@ -1,0 +1,29 @@
+% probe: arxiv-2405.06394 unit 54 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\babistories{\textsc{BabiStories}}
+\begin{document}
+\section{Stub A}\label{app:figseven}
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{img.png}
+    \caption{Wfgk wfgl wfgm wfgn wfgo wfgp wfgq wfgr Wfgs Wfgt wfgu wfgv wfgw {\babistories} wfgx wfgy wfgz wfha. Wfhb wfhc wfhd wfhe wfhf wfhg wfhh wfhi wfhj. Wfhk wfhl-wfhm wfhn wfho wfhp wfhq wfhr wfhs wfht wfhu wfhv wfhw wfhx wfhy Wfhz Wfia wfib.  Wfic Wfid Wfie wfif wfig wfih wfii wfij wfik wfil wfim, wfin wfio wfip wfiq wfir wfis wfit wfiu. \CHANGE{Wfiv wfiw wfix wfiy wfiz Wfja~\ref{app:figseven}.}}
+    \label{fig:gpt2_mm_comparison}
+\end{figure}
+Wfjb~\ref{fig:gpt2_mm_comparison} wfjc wfjd wfje wfjf wfjg wfjh wfji wfjj wfjk wfjl Wfjm Wfjn wfjo wfjp wfjq wfjr wfjs \babistories. Wfjt Wfju Wfjv wfjw wfjx wfjy wfjz wfka wfkb wfkc wfkd,\footnote{Wfke wfkf wfkg wfkh wfki Wfkj Wfkk wfkl wfkm wfkn wfko wfkp wfkq wfkr wfks wfkt, wfku wfkv wfkw wfkx wfky wfkz wfla wflb wflc wfld.} wfle wflf wflg wflh wfli wflj wflk wfll wflm wfln wflo wflp wflq wflr wfls wflt wflu. \CHANGE{Wflv wflw wflx wfly wflz Wfma~\ref{app:figseven}.}
+\end{document}

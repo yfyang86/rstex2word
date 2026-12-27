@@ -289,6 +289,7 @@ impl Mapper<'_> {
             env: "equation".into(),
             label: label_of(e),
             line_labels: Vec::new(),
+            line_tags: Vec::new(),
         })
     }
 

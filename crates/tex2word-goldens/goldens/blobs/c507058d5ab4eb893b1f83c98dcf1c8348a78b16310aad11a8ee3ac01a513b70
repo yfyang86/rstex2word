@@ -1,0 +1,39 @@
+% probe: arxiv-2405.06394 unit 82 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{table}[h]
+    \centering
+    \caption{Whto whtp whtq Whtr2 whts whtt $N_b=12$. ``whtu'', whtv whtw, whtx whty whtz whua whub, whuc whud whue (whuf whug whuh), whui Whuj whuk. }
+    \par
+    \begin{tabular}{ccccc|c|c}
+    \toprule
+         whul whum & whun & Whuo2 whup whuq & whur-whus whut & whuu whuv & whuw whux & whuy whuz   \\
+         \midrule
+         5whva-3          & 0.05         & 0.1          & 2000              & 80000                      & 1.336      &\textbf{1.494}         \\
+         \midrule
+          \cellcolor{red!25}1whvb-3          & 0.05         & 0.1          & 2000              & 80000    &   1.350     &  1.524      \\
+         5whvc-3          & \cellcolor{red!25}  0            & 0.1          & 2000              & 80000  & 1.281      &1.556         \\
+         5whvd-3          & 0.05         & \cellcolor{red!25} 0.01          & 2000              & 80000    & 1.322      & 1.516        \\
+         5whve-3          & 0.05         & 0.1          &  \cellcolor{red!25}200              & 80000    &  whvf     &   whvg      \\
+         5whvh-3          & 0.05         & 0.1          & 2000              & \cellcolor{red!25}40000    & 1.325      &1.532         \\
+         5whvi-3          & 0.05         & 0.1          & 2000              & \cellcolor{red!25}160000    & 1.314      &1.497         \\
+    \toprule
+    \end{tabular}
+    \label{tab:gpt2_baseline_hyperparameters}
+\end{table}
+\end{document}

@@ -1,0 +1,399 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:regression",
+        "latex": "a_{n} = b",
+        "line_labels": [
+          "eq:regression"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:unrolling",
+        "latex": "a_{n} = b",
+        "line_labels": [
+          "eq:unrolling"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wavh wavi wavj wavk wavl wavm wavn wavo wavp wavq wavr wavs wavt wavu wavv wavw wavx-wavy wavz wawa wawb (e.g., "
+          },
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "knuth1984"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "[Knuth, 1984]",
+            "suffix": null
+          },
+          {
+            "@type": "Text",
+            "value": "). Wawc, Wawd Wawe wawf wawg wawh wawi wawj wawk wawl wawm wawn wawo wawp wawq wawr waws wawt wawu wawv waww wawx "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_t)"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wawy wawz waxa waxb waxc waxd"
+          }
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "description": false,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Waxe waxf waxg waxh waxi waxj waxk waxl waxm waxn "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "y_T"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " waxo waxp waxq waxr waxs waxt waxu "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "eq_regression",
+                    "is_range": false,
+                    "key": "eq:regression",
+                    "more": [],
+                    "ref_kind": "equation",
+                    "style": "eqref"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " waxv waxw waxx waxy waxz waya wayb ("
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "v_T"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ") wayc wayd waye wayf wayg wayh wayi wayj wayk wayl waym wayn ("
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "k_T"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": "). Wayo wayp wayq wayr ways wayt wayu ("
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\psi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ") wayv wayw wayx wayy wayz waza wazb wazc wazd waze wazf wazg wazh ("
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "\\varphi"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ") wazi wazj wazk wazl wazm."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          },
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wazn "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "eq_unrolling",
+                    "is_range": false,
+                    "key": "eq:unrolling",
+                    "more": [],
+                    "ref_kind": "equation",
+                    "style": "eqref"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wazo wazp wazq wazr wazs wazt wazu wazv wazw wazx wazy wazz wbaa "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "v_T"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ". Wbab wbac wbad, wbae wbaf, "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "v_T"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbag wbah wbai wbaj wbak wbal wbam wban. Wbao wbap wbaq wbar wbas wbat wbau wbav wbaw. Wbax wbay wbaz wbba wbbb wbbc wbbd wbbe wbbf wbbg wbbh, wbbi wbbj "
+                  },
+                  {
+                    "@type": "Math",
+                    "latex": "{T{-}1}"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbbk wbbl wbbm wbbn wbbo."
+                  },
+                  {
+                    "@type": "Footnote",
+                    "blocks": [],
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "Wbbp wbbq wbbr wbbs wbbt wbbu wbbv wbbw wbbx wbby wbbz "
+                      },
+                      {
+                        "@type": "Math",
+                        "latex": "v_T"
+                      },
+                      {
+                        "@type": "Text",
+                        "value": " wbca wbcb wbcc wbcd wbce wbcf wbcg."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          },
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wbch wbci wbcj wbck wbcl wbcm wbcn wbco, wbcp wbcq wbcr wbcs wbct wbcu wbcv wbcw wbcx wbcy wbcz wbda wbdb wbdc wbdd "
+                  },
+                  {
+                    "@type": "Cite",
+                    "bare": false,
+                    "full": false,
+                    "keys": [
+                      "tk1991"
+                    ],
+                    "mode": "text",
+                    "prefix": null,
+                    "rendered": "Tversky and Kahneman [1991]",
+                    "suffix": null
+                  },
+                  {
+                    "@type": "Text",
+                    "value": ". Wbde wbdf, wbdg wbdh wbdi wbdj wbdk wbdl wbdm wbdn-wbdo wbdp wbdq wbdr wbds wbdt."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          },
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "Wbdu "
+                  },
+                  {
+                    "@type": "Ref",
+                    "bookmark": "eq_unrolling",
+                    "is_range": false,
+                    "key": "eq:unrolling",
+                    "more": [],
+                    "ref_kind": "equation",
+                    "style": "eqref"
+                  },
+                  {
+                    "@type": "Text",
+                    "value": " wbdv wbdw wbdx wbdy wbdz wbea wbeb wbec wbed wbee wbef wbeg wbeh wbei. Wbej wbek wbel, wbem wben wbeo wbep wbeq wber wbes wbet wbeu wbev wbew wbex wbey wbez wbfa wbfb wbfc wbfd wbfe wbff wbfg wbfh wbfi wbfj."
+                  }
+                ]
+              }
+            ],
+            "label": null,
+            "term": null
+          }
+        ],
+        "ordered": false,
+        "start": 1
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Knuth",
+                  "given": "Donald E."
+                }
+              ],
+              "issued": {
+                "date-parts": [
+                  [
+                    1984
+                  ]
+                ]
+              },
+              "publisher": "Addison-Wesley",
+              "title": "The book"
+            },
+            "id": "knuth1984",
+            "type": "book"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "author": [
+                {
+                  "family": "Tversky",
+                  "given": "Amos"
+                },
+                {
+                  "family": "Kahneman",
+                  "given": "Daniel"
+                }
+              ],
+              "container-title": "Quarterly Journal of Economics",
+              "issued": {
+                "date-parts": [
+                  [
+                    1991
+                  ]
+                ]
+              },
+              "page": "1039–1061",
+              "title": "Loss Aversion in Riskless Choice",
+              "volume": "106"
+            },
+            "id": "tk1991",
+            "type": "article-journal"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:regression": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_regression",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "eq:unrolling": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_unrolling",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:regression": {
+      "bookmark": "eq_regression",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "eq:unrolling": {
+      "bookmark": "eq_unrolling",
+      "counter": "Equation",
+      "kind": "equation"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

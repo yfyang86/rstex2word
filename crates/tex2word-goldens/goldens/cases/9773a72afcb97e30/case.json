@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "d071fe19f8b54ec4bd8b56dfea0b30e9b396d3046d7ac1b9c43c3d1fdb7898ee"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_cjk.py::test_fonts_round_trip_to_latex"
+]
+}

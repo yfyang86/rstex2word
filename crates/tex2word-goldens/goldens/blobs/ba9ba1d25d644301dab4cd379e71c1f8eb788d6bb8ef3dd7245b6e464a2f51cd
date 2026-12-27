@@ -1,0 +1,152 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:betterfeatures",
+        "latex": "a_{n} = b",
+        "line_labels": [
+          "eq:betterfeatures"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wixu wixv wixw wixx wixy wixz "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\lambda_{\\varphi}"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wiya "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\lambda_{\\varphi}"
+          },
+          {
+            "@type": "Text",
+            "value": " wiyb, "
+          },
+          {
+            "@type": "Math",
+            "latex": "k_t"
+          },
+          {
+            "@type": "Text",
+            "value": " wiyc Wiyd "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "eq_betterfeatures",
+            "is_range": false,
+            "key": "eq:betterfeatures",
+            "more": [],
+            "ref_kind": "equation",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " wiye wiyf wiyg wiyh wiyi wiyj wiyk wiyl, wiym wiyn wiyo wiyp wiyq wiyr wiys wiyt wiyu wiyv wiyw wiyx."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 1.0,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:mm_attn_details",
+        "source": "\\begin{figure}\n    \\centering\n    \\includegraphics[width=\\textwidth]{img.png}\n    \\caption{Wixu wixv wixw wixx wixy wixz $\\lambda_{\\varphi}$. Wiya $\\lambda_{\\varphi}$ wiyb, $k_t$ wiyc Wiyd \\ref{eq:betterfeatures} wiye wiyf wiyg wiyh wiyi wiyj wiyk wiyl, wiym wiyn wiyo wiyp wiyq wiyr wiys wiyt wiyu wiyv wiyw wiyx.}\n    \\label{fig:mm_attn_details}\n\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:betterfeatures": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_betterfeatures",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:mm_attn_details": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_mm_attn_details",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wixu wixv wixw wixx wixy wixz . Wiya  wiyb,  wiyc Wiyd  wiye wiyf wiyg wiyh wiyi wiyj wiyk wiyl, wiym wiyn wiyo wiyp wiyq wiyr wiys wiyt wiyu wiyv wiyw wiyx.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:betterfeatures": {
+      "bookmark": "eq_betterfeatures",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "fig:mm_attn_details": {
+      "bookmark": "fig_mm_attn_details",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

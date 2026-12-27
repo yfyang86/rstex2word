@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 96 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{figure}\n    \\centering\n    \\includegraphics[height=0.25\\textwidth]{img.png}\\\\\n    \\includegraphics[width=0.45\\textwidth]{img.png}\n    \\includegraphics[width=0.45\\textwidth]{img.png}\n    \\caption{Wiwm wiwn wiwo wiwp wiwq wiwr wiws wiwt ($3\\times512$ wiwu). Wiwv wiww wiwx wiwy wiwz wixa 512 wixb wixc wixd wixe. Wixf wixg Wixh2 wixi wixj wixk wixl wixm wixn, wixo wixp wixq \\textsc{Wixr}~\\citep{tk1991} wixs \\textsc{Wixt}~\\citep{laibson1997}.}\n    \\label{fig:gpt2_mm_attn_long}\n\\end{figure}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "cda4ae6c903c03bda9424b75508b5675d1bd309e60d14519bd4cf4a51d01b86b",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-cda4ae6c90]"
+]
+}

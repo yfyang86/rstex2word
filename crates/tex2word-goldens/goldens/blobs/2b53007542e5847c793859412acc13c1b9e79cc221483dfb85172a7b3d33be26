@@ -1,0 +1,49 @@
+% probe: seed unit 40 inside quote
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{tab:gpt2_baseline_hyperparameters}
+\begin{quote}KEEP102
+
+\section{Whsa2 whsb whsc whsd}
+\label{sec:gpt2_baseline_hyperparameters}
+Whse \ref{tab:gpt2_baseline_hyperparameters} whsf whsg whsh-whsi whsj whsk whsl Whsm2 whsn whso whsp whsq {\babistories} whsr, whss whst whsu Whsv whsw \cite{laibson1997}, whsx-whsy 512, whsz-whta 512, whtb whtc whtd whte whtf whtg whth whti whtj whtk $1e-4$ whtl whtm whtn.\end{quote}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

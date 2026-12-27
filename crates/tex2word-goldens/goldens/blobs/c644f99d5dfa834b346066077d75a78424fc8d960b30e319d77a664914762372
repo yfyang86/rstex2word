@@ -1,0 +1,138 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "ItemList",
+        "description": false,
+        "items": [
+          {
+            "@type": "ListItem",
+            "blocks": [
+              {
+                "@type": "Paragraph",
+                "align": null,
+                "inlines": [
+                  {
+                    "@type": "Text",
+                    "value": "KEEP7"
+                  }
+                ]
+              },
+              {
+                "@type": "Figure",
+                "blocks": [],
+                "caption": null,
+                "caption_numbered": true,
+                "image": {
+                  "@type": "Image",
+                  "alt": "img.png",
+                  "angle": null,
+                  "clip": false,
+                  "height": null,
+                  "keep_aspect": false,
+                  "original_format": "png",
+                  "path": "img.png",
+                  "rel_height": null,
+                  "rel_width": 0.4,
+                  "scale": null,
+                  "trim": null,
+                  "width": null
+                },
+                "label": null,
+                "source": "",
+                "spanning": false,
+                "subfigures": []
+              },
+              {
+                "@type": "Figure",
+                "blocks": [],
+                "caption": [
+                  {
+                    "@type": "Text",
+                    "value": "Wium wiun wiuo wiup wiuq wiur wius wiut wiuu wiuv (wiuw wiux wiuy wiuz-wiva wivb wivc). Wivd wive wivf wivg wivh wivi wivj wivk wivl wivm wivn wivo wivp wivq Wivr Wivs wivt wivu wivv. Wivw wivx wivy wivz wiwa wiwb wiwc wiwd wiwe. Wiwf wiwg wiwh wiwi wiwj wiwk wiwl 512. "
+                  }
+                ],
+                "caption_numbered": true,
+                "image": {
+                  "@type": "Image",
+                  "alt": "img.png",
+                  "angle": null,
+                  "clip": false,
+                  "height": null,
+                  "keep_aspect": false,
+                  "original_format": "png",
+                  "path": "img.png",
+                  "rel_height": null,
+                  "rel_width": 0.4,
+                  "scale": null,
+                  "trim": null,
+                  "width": null
+                },
+                "label": "fig:gpt2_mm_attn",
+                "source": "",
+                "spanning": false,
+                "subfigures": []
+              }
+            ],
+            "label": null,
+            "term": null
+          }
+        ],
+        "ordered": false,
+        "start": 1
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt2_mm_attn": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2_mm_attn",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wium wiun wiuo wiup wiuq wiur wius wiut wiuu wiuv (wiuw wiux wiuy wiuz-wiva wivb wivc). Wivd wive wivf wivg wivh wivi wivj wivk wivl wivm wivn wivo wivp wivq Wivr Wivs wivt wivu wivv. Wivw wivx wivy wivz wiwa wiwb wiwc wiwd wiwe. Wiwf wiwg wiwh wiwi wiwj wiwk wiwl 512.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt2_mm_attn": {
+      "bookmark": "fig_gpt2_mm_attn",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

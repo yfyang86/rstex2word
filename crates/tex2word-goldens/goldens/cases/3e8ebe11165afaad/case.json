@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 30 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{figure}\n    \\centering\n    \\begin{minipage}[c]{.33\\linewidth}\n        \\includegraphics[width=\\linewidth]{img.png}\n    \\end{minipage}\n    ~~~~~~~~~~\n    \\hspace{-.05\\linewidth}\n    \\begin{minipage}[c]{.4\\linewidth}\n    \\small\n    \\def\\C{\\mathbb{C}}\n    \\def\\stack{\\mathop{\\rm Stack}}\n    \\begin{align*}\n    N_h &= 1 \\text{~wctk~} 3\\\\\n    \\stack_{h=1\\dots N_h}\\left[k_T^{(h)}\\right] &= W_\\varphi\\,x_T &  W_\\varphi&\\in\\C^{3\\times3}\\\\\n    \\stack_{h=1\\dots N_h}\\left[v_T^{(h)}\\right] &= W_\\psi\\,x_{T+1}  &  W_\\psi&\\in\\C^{3\\times3}\\\\\n    y_t^{(h)} &= \\frac{1}{Z_T}\\, \\sum_{t<T} e^{\\beta \\, k_T^{(h)}\\boldsymbol{\\cdot}k_t^{(h)}}v_t^{(h)} \\\\\n    z_t &= W_z\\,\\stack_{h=1\\dots N_h}\\left[y_T^{(h)}\\right]  & W_z &\\in\\C^{3\\times3}\n    \\end{align*}\n    \\end{minipage}\n    \\caption{Wctl wctm wctn wcto wctp wctq wctr. \n    Wcts wctt wctu-wctv wctw wctx wcty $N_h=1$ wctz $N_h=3$ wcua wcub wcuc wcud wcue wcuf wcug wcuh wcui $\\mathbb{C}^3$ ($N_h=1$) wcuj $\\mathbb{C}^1$ ($N_h=3$). Wcuk wcul wcum $3\\times3\\times2\\times3=54$ wcun wcuo wcup wcuq wcur wcus wcut wcuu wcuv wcuw wcux wcuy wcuz wcva wcvb 6-wcvc wcvd wcve wcvf 2-wcvg wcvh.}\n    \\label{fig:singlelayer}\n\\end{figure}\n\\begin{figure}[ht]\n\\centering\n    \\begin{tabular}{p{.485\\linewidth}p{.465\\linewidth}}\n      \\includegraphics[width=\\linewidth]{img.png}\n      & \\includegraphics[width=0.97\\linewidth]{img.png} \\\\\n      \\caption{\\label{fig:one-head-loss-all}\n        Wcvi wcvj wcvk wcvl wcvm wcvn wcvo wcvp.\n        Wcvq wcvr wcvs wcvt wcvu wcvv wcvw wcvx $\\mathrm{lcm}(p_1,p_2,p_3)$ wcvy (wcvz wcwa wcwb), wcwc wcwd wcwe wcwf wcwg wcwh wcwi wcwj wcwk wcwl wcwm wcwn wcwo wcwp wcwq wcwr wcws wcwt wcwu wcwv wcww wcwx wcwy.} \n      & \\caption{\\label{fig:3-head-loss-all}\n       Wcwz-wcxa wcxb wcxc wcxd wcxe wcxf wcxg.\n       Wcxh wcxi wcxj wcxk wcxl wcxm wcxn wcxo wcxp wcxq wcxr wcxs wcxt wcxu wcxv (wcxw wcxx wcxy), wcxz wcya wcyb wcyc wcyd wcye wcyf, wcyg wcyh wcyi wcyj wcyk wcyl wcym wcyn wcyo wcyp (wcyq wcyr wcys).}\n    \\end{tabular}\n    \\vspace*{-2\\baselineskip}\n\\end{figure}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "8176b5b4433520d18ab4e0a8d32618fab34c68ec81fe928d9b53890ede69d3e2",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-8176b5b443]"
+]
+}

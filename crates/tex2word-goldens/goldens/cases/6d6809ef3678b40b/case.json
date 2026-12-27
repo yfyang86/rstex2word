@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "ae86d6e65054b966cfd0fd4a46219f89bada1c8093c6b13eaa1f08e98809d0cc"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_ensuremath_texor.py::test_all_valid"
+]
+}

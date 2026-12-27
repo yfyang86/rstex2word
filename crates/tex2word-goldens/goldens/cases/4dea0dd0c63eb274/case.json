@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "10f4fab0499d02ea40acae8c3921eef213b9616eae45c5b1187016b7a70c158e"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_validate.py::test_detects_malformed_xml"
+]
+}

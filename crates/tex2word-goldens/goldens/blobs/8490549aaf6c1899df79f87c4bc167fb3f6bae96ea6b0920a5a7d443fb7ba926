@@ -1,0 +1,210 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "app:figseven",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wfgk wfgl wfgm wfgn wfgo wfgp wfgq wfgr Wfgs Wfgt wfgu wfgv wfgw "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " wfgx wfgy wfgz wfha. Wfhb wfhc wfhd wfhe wfhf wfhg wfhh wfhi wfhj. Wfhk wfhl-wfhm wfhn wfho wfhp wfhq wfhr wfhs wfht wfhu wfhv wfhw wfhx wfhy Wfhz Wfia wfib. Wfic Wfid Wfie wfif wfig wfih wfii wfij wfik wfil wfim, wfin wfio wfip wfiq wfir wfis wfit wfiu. Wfiv wfiw wfix wfiy wfiz Wfja "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "app_figseven",
+            "is_range": false,
+            "key": "app:figseven",
+            "more": [],
+            "ref_kind": "section",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 1.0,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:gpt2_mm_comparison",
+        "source": "\\begin{figure}[ht]\n    \\centering\n    \\includegraphics[width=\\linewidth]{img.png}\n    \\caption{Wfgk wfgl wfgm wfgn wfgo wfgp wfgq wfgr Wfgs Wfgt wfgu wfgv wfgw {\\textsc{BabiStories}} wfgx wfgy wfgz wfha. Wfhb wfhc wfhd wfhe wfhf wfhg wfhh wfhi wfhj. Wfhk wfhl-wfhm wfhn wfho wfhp wfhq wfhr wfhs wfht wfhu wfhv wfhw wfhx wfhy Wfhz Wfia wfib.  Wfic Wfid Wfie wfif wfig wfih wfii wfij wfik wfil wfim, wfin wfio wfip wfiq wfir wfis wfit wfiu. \\begingroup Wfiv wfiw wfix wfiy wfiz Wfja~\\ref{app:figseven}.\\endgroup}\n    \\label{fig:gpt2_mm_comparison}\n\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wfjb "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_gpt2_mm_comparison",
+            "is_range": false,
+            "key": "fig:gpt2_mm_comparison",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " wfjc wfjd wfje wfjf wfjg wfjh wfji wfjj wfjk wfjl Wfjm Wfjn wfjo wfjp wfjq wfjr wfjs "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "BabiStories"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wfjt Wfju Wfjv wfjw wfjx wfjy wfjz wfka wfkb wfkc wfkd,"
+          },
+          {
+            "@type": "Footnote",
+            "blocks": [],
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wfke wfkf wfkg wfkh wfki Wfkj Wfkk wfkl wfkm wfkn wfko wfkp wfkq wfkr wfks wfkt, wfku wfkv wfkw wfkx wfky wfkz wfla wflb wflc wfld."
+              }
+            ]
+          },
+          {
+            "@type": "Text",
+            "value": " wfle wflf wflg wflh wfli wflj wflk wfll wflm wfln wflo wflp wflq wflr wfls wflt wflu. Wflv wflw wflx wfly wflz Wfma "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "app_figseven",
+            "is_range": false,
+            "key": "app:figseven",
+            "more": [],
+            "ref_kind": "section",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "app:figseven": {
+        "@type": "LabelInfo",
+        "bookmark": "app_figseven",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:gpt2_mm_comparison": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2_mm_comparison",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wfgk wfgl wfgm wfgn wfgo wfgp wfgq wfgr Wfgs Wfgt wfgu wfgv wfgw BabiStories wfgx wfgy wfgz wfha. Wfhb wfhc wfhd wfhe wfhf wfhg wfhh wfhi wfhj. Wfhk wfhl-wfhm wfhn wfho wfhp wfhq wfhr wfhs wfht wfhu wfhv wfhw wfhx wfhy Wfhz Wfia wfib. Wfic Wfid Wfie wfif wfig wfih wfii wfij wfik wfil wfim, wfin wfio wfip wfiq wfir wfis wfit wfiu. Wfiv wfiw wfix wfiy wfiz Wfja .",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "app:figseven": {
+      "bookmark": "app_figseven",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "fig:gpt2_mm_comparison": {
+      "bookmark": "fig_gpt2_mm_comparison",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

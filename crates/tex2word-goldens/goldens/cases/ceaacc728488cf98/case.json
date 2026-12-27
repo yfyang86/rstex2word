@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 58 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\def\\babistories{\\textsc{BabiStories}}\n\\begin{document}\n\\begin{figure}\n    \\centering\n     \\begin{tabular}{p{.45\\linewidth}p{.48\\linewidth}}\n      \\includegraphics[width=.98\\linewidth]{img.png}\n      & \\includegraphics[width=1\\linewidth]{img.png} \\\\\n      \\caption{\\label{fig:gpt_mm_ood}\n      Wfqb wfqc wfqd wfqe Wfqf Wfqg Wfqh wfqi wfqj wfqk wfql wfqm {\\babistories}. Wfqn wfqo wfqp wfqq wfqr-wfqs wfqt wfqu wfqv wfqw wfqx wfqy wfqz wfra wfrb wfrc wfrd wfre wfrf wfrg 512-wfrh wfri wfrj wfrk. Wfrl Wfrm wfrn wfro wfrp wfrq 50~wfrr, wfrs wfrt wfru-wfrv wfrw wfrx.} \n      & \\caption{\\label{fig:icll_acc}\n        Wfry Wfrz wfsa wfsb wfsc \\textsc{Wfsd} wfse-wfsf wfsg wfsh \\citep{tk1991}. Wfsi \\textsc{Wfsj} wfsk wfsl wfsm-wfsn wfso, Wfsp Wfsq wfsr wfss wfst wfsu wfsv wfsw wfsx wfsy wfsz wfta wftb wftc. Wftd wfte wftf wftg wfth wfti wftj wftk wftl wftm.}\n    \\end{tabular}\n    \\vspace*{-2\\baselineskip}\n\\end{figure}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "dda9a5c7b869049e45a17abeded75a7fde180707cb7fce40bf819360ab0d5b32",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-dda9a5c7b8]"
+]
+}

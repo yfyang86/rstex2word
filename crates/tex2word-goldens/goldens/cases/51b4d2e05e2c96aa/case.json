@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "e98a14354bd1302edcadecda9fc453e5ccac7901a5b34945d6ec10e4e38f8c34"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_orcid.py::test_orcid_renders_and_round_trips"
+]
+}

@@ -1,0 +1,367 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:module",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:module}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wafl wafm wafn wafo (Wafp "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_module",
+            "is_range": false,
+            "key": "fig:module",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ") wafq wafr wafs waft wafu wafv wafw wafx wafy wafz waga wagb wagc wagd wage wagf wagg wagh wagi. Wagj wagk "
+          },
+          {
+            "@type": "Math",
+            "latex": "k_T"
+          },
+          {
+            "@type": "Text",
+            "value": " wagl wagm wagn wago wagp wagq wagr wags wagt "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_t)_{t\\leq T}"
+          },
+          {
+            "@type": "Text",
+            "value": " wagu wagv wagw "
+          },
+          {
+            "@type": "Math",
+            "latex": "{\\mathbf{w}}"
+          },
+          {
+            "@type": "Text",
+            "value": ","
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:varphi",
+        "latex": "k_T = \\varphi(x_T,x_{T-1},\\dots; {\\mathbf{w}})\\,.",
+        "line_labels": [
+          "eq:varphi"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wagx wagy, wagz waha "
+          },
+          {
+            "@type": "Math",
+            "latex": "v_T"
+          },
+          {
+            "@type": "Text",
+            "value": " wahb wahc wahd wahe wahf wahg wahh wahi wahj wahk wahl wahm wahn waho wahp wahq wahr. Wahs waht, wahu wahv wahw wahx wahy wahz waia waib waic waid waie waif waig waih waii "
+          },
+          {
+            "@type": "Math",
+            "latex": "x_{T+1}"
+          },
+          {
+            "@type": "Text",
+            "value": ","
+          }
+        ]
+      },
+      {
+        "@type": "MathBlock",
+        "env": "equation",
+        "label": "eq:psi",
+        "latex": "v_T = \\psi(\\textcolor[HTML]{BF0040}{\\mathbf{x_{T+1}}},x_T,x_{T-1},\\dots; {\\mathbf{w}})\\,.",
+        "line_labels": [
+          "eq:psi"
+        ],
+        "line_tags": [],
+        "numbered": true
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Waij waik wail waim "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "wain"
+              }
+            ],
+            "kind_": "italic"
+          },
+          {
+            "@type": "Text",
+            "value": " waio "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "waip waiq"
+              }
+            ],
+            "kind_": "italic"
+          },
+          {
+            "@type": "Text",
+            "value": ". Wair wais wait waiu waiv waiw waix waiy waiz waja. Wajb wajc wajd "
+          },
+          {
+            "@type": "Math",
+            "latex": "T"
+          },
+          {
+            "@type": "Text",
+            "value": ", waje wajf wajg wajh waji wajj "
+          },
+          {
+            "@type": "Math",
+            "latex": "k_T"
+          },
+          {
+            "@type": "Text",
+            "value": " wajk wajl wajm wajn wajo "
+          },
+          {
+            "@type": "Math",
+            "latex": "(x_T, x_{T-1}, \\dots)"
+          },
+          {
+            "@type": "Text",
+            "value": " wajp wajq wajr wajs "
+          },
+          {
+            "@type": "Math",
+            "latex": "y_t"
+          },
+          {
+            "@type": "Text",
+            "value": " wajt waju wajv wajw wajx wajy wajz waka/wakb wakc. Wakd wake "
+          },
+          {
+            "@type": "Math",
+            "latex": "v_T"
+          },
+          {
+            "@type": "Text",
+            "value": " wakf wakg wakh waki wakj wakk wakl wakm wakn wako "
+          },
+          {
+            "@type": "Math",
+            "latex": "x_{T+1}"
+          },
+          {
+            "@type": "Text",
+            "value": " wakp wakq wakr waks wakt "
+          },
+          {
+            "@type": "Math",
+            "latex": "(k_T,v_T)"
+          },
+          {
+            "@type": "Text",
+            "value": " waku wakv wakw wakx waky."
+          }
+        ]
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wakz wala walb "
+          },
+          {
+            "@type": "Math",
+            "latex": "v_T"
+          },
+          {
+            "@type": "Text",
+            "value": " walc wald wale walf walg, walh wali "
+          },
+          {
+            "@type": "Math",
+            "latex": "y_T"
+          },
+          {
+            "@type": "Text",
+            "value": " walj walk wall walm "
+          },
+          {
+            "@type": "Math",
+            "latex": "v_T"
+          },
+          {
+            "@type": "Text",
+            "value": " waln walo walp walq walr wals walt/walu walv walw walx "
+          },
+          {
+            "@type": "Math",
+            "latex": "v_T"
+          },
+          {
+            "@type": "Text",
+            "value": ". Waly walz wama wamb wamc wamd wame wamf: wamg wamh wami wamj wamk waml wamm wamn wamo wamp wamq wamr wams wamt (wamu wamv "
+          },
+          {
+            "@type": "Math",
+            "latex": "v_T"
+          },
+          {
+            "@type": "Text",
+            "value": ") wamw wamx wamy wamz wana wanb (wanc wand "
+          },
+          {
+            "@type": "Math",
+            "latex": "k_T"
+          },
+          {
+            "@type": "Text",
+            "value": ") wane wanf wang wanh/wani wanj."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:psi": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_psi",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "eq:varphi": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_varphi",
+        "counter_name": "Equation",
+        "kind": "equation",
+        "name": null,
+        "number": null,
+        "ref_type": "equation",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:module": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_module",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:psi": {
+      "bookmark": "eq_psi",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "eq:varphi": {
+      "bookmark": "eq_varphi",
+      "counter": "Equation",
+      "kind": "equation"
+    },
+    "fig:module": {
+      "bookmark": "fig_module",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

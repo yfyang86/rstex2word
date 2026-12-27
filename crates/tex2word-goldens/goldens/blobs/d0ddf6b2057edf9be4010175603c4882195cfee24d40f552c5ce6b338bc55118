@@ -1,0 +1,78 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Math",
+            "latex": "a \\iff b"
+          },
+          {
+            "@type": "Text",
+            "value": " and "
+          },
+          {
+            "@type": "RawInline",
+            "latex": "\\ifx",
+            "reason": "unsupported macro \\ifx"
+          },
+          {
+            "@type": "RawInline",
+            "latex": "\\a",
+            "reason": "unsupported macro \\a"
+          },
+          {
+            "@type": "RawInline",
+            "latex": "\\b x",
+            "reason": "unsupported macro \\b"
+          },
+          {
+            "@type": "RawInline",
+            "latex": "\\fi ",
+            "reason": "unsupported macro \\fi"
+          },
+          {
+            "@type": "Text",
+            "value": "done"
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": null,
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

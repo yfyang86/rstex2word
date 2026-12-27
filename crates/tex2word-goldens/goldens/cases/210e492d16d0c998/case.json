@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "24cb50b7ae744a0b18b9ee533ef4c5df0d5c6d197a28eaa1bac7473114846617"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_cjk_context.py::test_rich_cjk_document_is_valid"
+]
+}

@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "c95c339a12bcb3758bae8af509f3c25e3808f6e2153516592c8a8dfc1aada4ae"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_zotero.py::test_zotero_output_valid"
+]
+}

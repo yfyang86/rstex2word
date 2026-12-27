@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 25 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\begin{document}\n\\section{Stub A}\\label{sec:3moons}\n\\begin{equation}a_{n} = b\\label{eq:unrolling}\\end{equation}\n\\begin{itemize}[leftmargin=.2in]\n\\item \nWbul wbum wbun wbuo wbup wbuq wbur wbus wbut wbuu wbuv wbuw wbux wbuy~$\\psi$. Wbuz wbva wbvb wbvc wbvd wbve wbvf wbvg wbvh wbvi wbvj wbvk wbvl wbvm wbvn wbvo wbvp wbvq wbvr wbvs wbvt $\\varphi$, wbvu wbvv, wbvw wbvx wbvy wbvz wbwa wbwb wbwc wbwd wbwe $(x_T,x_{T-1},x_{T-2}\\dots)$ wbwf wbwg wbwh wbwi~$(x_{t},x_{t-1},x_{t-2}\\dots)$ wbwj~${t<T}$. \n\nWbwk wbwl wbwm wbwn (wbwo wbwp) wbwq wbwr wbws wbwt wbwu wbwv wbww wbwx-wbwy wbwz wbxa wbxb (\\eg., \\citealp{laibson1997}). Wbxc wbxd, wbxe wbxf wbxg wbxh wbxi wbxj wbxk wbxl wbxm wbxn wbxo wbxp, wbxq wbxr wbxs wbxt wbxu wbxv wbxw wbxx wbxy wbxz wbya wbyb wbyc wbyd. Wbye wbyf wbyg wbyh wbyi wbyj wbyk wbyl, wbym wbyn, wbyo wbyp $\\beta$ wbyq wbyr~\\eqref{eq:unrolling}.\n\n\n\\item\n\\CHANGE{\nWbys wbyt wbyu wbyv wbyw wbyx, wbyy wbyz wbza  wbzb wbzc \\emph{wbzd} wbze wbzf wbzg wbzh wbzi wbzj wbzk wbzl wbzm. Wbzn wbzo wbzp wbzq wbzr wbzs wbzt wbzu wbzv wbzw wbzx wbzy wbzz wcaa wcab wcac, wcad wcae wcaf wcag wcah wcai wcaj wcak wcal wcam wcan wcao $\\psi$ wcap wcaq wcar $v_T$ wcas wcat wcau wcav wcaw wcax wcay wcaz wcba.\n\nWcbb wcbc wcbd wcbe wcbf wcbg wcbh wcbi wcbj, wcbk wcbl wcbm wcbn wcbo wcbp wcbq wcbr wcbs \\emph{wcbt wcbu wcbv wcbw wcbx-wcby wcbz wcca wccb wccc wccd wcce wccf}. Wccg wcch, wcci wccj-wcck wccl wccm wccn wcco wccp wccq wccr wccs wcct wccu wccv wccw wccx wccy wccz wcda wcdb wcdc wcdd wcde wcdf wcdg wcdh wcdi wcdj wcdk wcdl wcdm wcdn wcdo wcdp wcdq.\nWcdr wcds wcdt wcdu wcdv wcdw wcdx wcdy wcdz wcea wceb wcec wced wcee wcef wceg wceh wcei wcej wcek, wcel wcem wcen wceo wcep wceq wcer, wces wcet wceu Wcev~\\ref{sec:3moons}.\n}\n\\end{itemize}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "54584894fc182213cda7c69ff7e52149ad1f68333faf2aed291f26e875b2b2b3",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-54584894fc]"
+]
+}

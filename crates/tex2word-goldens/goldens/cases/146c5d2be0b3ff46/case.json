@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "972a6bcb35765bf243e524db134028157b3c4bc5347e01d533c435fb930e8c63"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_font_reset.py::test_valid"
+]
+}

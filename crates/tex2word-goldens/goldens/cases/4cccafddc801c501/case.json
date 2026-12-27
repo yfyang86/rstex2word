@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "907e08d30509c496be06ee0c06f60d417b45c8cf495a2d13ca99f6cb3e34f44c"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_lstinputlisting.py::test_lstinputlisting_embeds_file"
+]
+}

@@ -6,6 +6,7 @@
 
 use std::fmt;
 
+use tex2word_ir::colors::ColorTable;
 use tex2word_ir::pystr;
 
 use crate::symbols as S;
@@ -55,6 +56,8 @@ pub struct Lit {
     pub bold: bool,
     /// OMML `m:scr`: script/double-struck/fraktur/...
     pub script: Option<String>,
+    /// RRGGBB (`\textcolor` / `\color` inside math)
+    pub color: Option<String>,
 }
 
 impl Lit {
@@ -903,33 +906,31 @@ impl Parser {
             // text inside math: a `-` there is a hyphen, not a minus sign
             let mut row = self.parse_group()?;
             text_hyphens(&mut row.0);
-            return Ok(styled(row, true, name == "textbf", None));
+            return Ok(styled(row, Style::font(true, name == "textbf", None)));
         }
         if matches!(
             name,
             "mathrm" | "operatorname" | "operatorname*" | "mathsf" | "mathtt"
         ) {
-            return Ok(styled(self.parse_group()?, true, false, None));
+            return Ok(styled(self.parse_group()?, Style::font(true, false, None)));
         }
         if matches!(name, "textit" | "textsl" | "emph") {
             return Ok(MNode::Group(self.parse_group()?));
         }
         if matches!(name, "mathbf" | "boldsymbol" | "bm") {
-            return Ok(styled(self.parse_group()?, false, true, None));
+            return Ok(styled(self.parse_group()?, Style::font(false, true, None)));
         }
         if name == "mathbb" {
-            return Ok(styled(
-                self.parse_group()?,
-                true,
-                false,
-                Some("double-struck"),
-            ));
+            let style = Style::font(true, false, Some("double-struck"));
+            return Ok(styled(self.parse_group()?, style));
         }
         if name == "mathcal" || name == "mathscr" {
-            return Ok(styled(self.parse_group()?, false, false, Some("script")));
+            let style = Style::font(false, false, Some("script"));
+            return Ok(styled(self.parse_group()?, style));
         }
         if name == "mathfrak" {
-            return Ok(styled(self.parse_group()?, false, false, Some("fraktur")));
+            let style = Style::font(false, false, Some("fraktur"));
+            return Ok(styled(self.parse_group()?, style));
         }
         if name == "mathit" {
             return Ok(MNode::Group(self.parse_group()?));
@@ -1004,6 +1005,47 @@ impl Parser {
         }
         if matches!(
             name,
+            "/" | "normalcolor" | "allowbreak" | "nobreak" | "relax"
+        ) {
+            // italic correction, break hints: nothing to print
+            return Ok(MNode::Lit(Lit::new("")));
+        }
+        if matches!(name, "textcolor" | "mathcolor" | "color") {
+            let model = if self.peek() == Tok::Char('[') {
+                Some(row_text(&self.parse_optional()?))
+            } else {
+                None
+            };
+            let hex = resolve_color(&row_text(&self.parse_group()?), model.as_deref());
+            // \textcolor{c}{body}; \color{c} colours the rest of its group
+            let body = if name == "color" {
+                self.parse_row(STOP_NONE)?
+            } else {
+                self.parse_group()?
+            };
+            return Ok(match hex {
+                Some(hex) => styled(
+                    body,
+                    Style {
+                        color: Some(&hex),
+                        ..Style::default()
+                    },
+                ),
+                None => MNode::Group(body),
+            });
+        }
+        if name == "colorbox" || name == "fcolorbox" {
+            // box backgrounds have no OMML form
+            for _ in 0..if name == "fcolorbox" { 2 } else { 1 } {
+                if self.peek() == Tok::Char('[') {
+                    self.parse_optional()?;
+                }
+                self.parse_group()?;
+            }
+            return Ok(MNode::Group(self.parse_group()?));
+        }
+        if matches!(
+            name,
             "hline" | "toprule" | "midrule" | "bottomrule" | "hdashline"
         ) {
             return Ok(MNode::Lit(Lit::new(""))); // array rules: no OMML equivalent
@@ -1021,7 +1063,7 @@ impl Parser {
         if let Some((upright, bold, script)) = math_style_decl(name) {
             // declaration form {\rm ...}: style the rest of the current group
             let row = self.parse_row(STOP_NONE)?;
-            return Ok(styled(row, upright, bold, script));
+            return Ok(styled(row, Style::font(upright, bold, script)));
         }
         Err(MathError::unsupported(format!("\\{name}"), ""))
     }
@@ -1249,15 +1291,44 @@ fn char_atom(c: char) -> MNode {
     } else if c == '-' {
         // TeX typesets `-` in math as the minus sign, not a hyphen
         MNode::Lit(Lit::upright(MINUS))
+    } else if c == '~' {
+        MNode::Lit(Lit::upright(" ")) // a tie is a space, in math too
     } else {
         MNode::Lit(Lit::upright(c.to_string()))
     }
 }
 
+/// What a font or colour command sets on the leaves below it.
+#[derive(Clone, Copy, Default)]
+struct Style<'a> {
+    upright: bool,
+    bold: bool,
+    script: Option<&'a str>,
+    color: Option<&'a str>,
+}
+
+impl<'a> Style<'a> {
+    fn font(upright: bool, bold: bool, script: Option<&'a str>) -> Self {
+        Style {
+            upright,
+            bold,
+            script,
+            color: None,
+        }
+    }
+}
+
+/// An xcolor specification -> RRGGBB (base names, `!` mixes, models).
+/// Colours a document defines itself arrive as `[HTML]{RRGGBB}`: the
+/// front-end rewrites them before the math reaches this module.
+fn resolve_color(spec: &str, model: Option<&str>) -> Option<String> {
+    ColorTable::new().resolve(&spec.replace(MINUS, "-"), model)
+}
+
 /// Apply styling to every Lit leaf of a parsed group.
-fn styled(mut row: Row, upright: bool, bold: bool, script: Option<&str>) -> MNode {
+fn styled(mut row: Row, style: Style) -> MNode {
     for item in row.0.iter_mut() {
-        apply_style(item, upright, bold, script);
+        apply_style(item, style);
     }
     MNode::Group(merge_lits(row))
 }
@@ -1271,6 +1342,7 @@ fn merge_lits(row: Row) -> Row {
             if prev.upright == cur.upright
                 && prev.bold == cur.bold
                 && prev.script == cur.script
+                && prev.color == cur.color
                 && !prev.text.is_empty()
             {
                 prev.text.push_str(&cur.text);
@@ -1295,25 +1367,59 @@ fn text_hyphens(items: &mut [MNode]) {
     }
 }
 
-fn apply_style(node: &mut MNode, upright: bool, bold: bool, script: Option<&str>) {
+/// Style every leaf below `node`: a font or colour command reaches the
+/// letters in sub/superscripts, fractions, roots and delimiters too
+/// (`\mathbf{x_{T+1}}` is bold throughout).
+fn apply_style(node: &mut MNode, style: Style) {
+    let rows = |rows: &mut [MNode]| rows.iter_mut().for_each(|n| apply_style(n, style));
     match node {
         MNode::Lit(l) => {
-            if upright {
-                l.upright = true;
-            }
-            if bold {
-                l.bold = true;
-            }
-            if let Some(s) = script.filter(|s| !s.is_empty()) {
+            l.upright |= style.upright;
+            l.bold |= style.bold;
+            if let Some(s) = style.script.filter(|s| !s.is_empty()) {
                 l.script = Some(s.to_string());
             }
-        }
-        MNode::Group(r) | MNode::Row(r) => {
-            for item in r.0.iter_mut() {
-                apply_style(item, upright, bold, script);
+            if l.color.is_none() {
+                // an inner \textcolor wins
+                l.color = style.color.map(str::to_string);
             }
         }
-        _ => {}
+        MNode::Row(r)
+        | MNode::Group(r)
+        | MNode::Sqrt(r)
+        | MNode::BorderBox(r)
+        | MNode::Accent(r, _)
+        | MNode::Fenced(_, _, r)
+        | MNode::GroupChr(r, _, _) => rows(&mut r.0),
+        MNode::Frac(a, b) | MNode::Root(a, b) => {
+            rows(&mut a.0);
+            rows(&mut b.0);
+        }
+        MNode::Sup(a, b) | MNode::Sub(a, b) | MNode::LimLow(a, b) | MNode::LimUpp(a, b) => {
+            apply_style(a, style);
+            apply_style(b, style);
+        }
+        MNode::SubSup(a, b, c) => {
+            apply_style(a, style);
+            apply_style(b, style);
+            apply_style(c, style);
+        }
+        MNode::SPre(a, b, c) => {
+            apply_style(a, style);
+            for n in [b, c].into_iter().flatten() {
+                apply_style(n, style);
+            }
+        }
+        MNode::Nary(n) => {
+            for part in [&mut n.body, &mut n.sub, &mut n.sup].into_iter().flatten() {
+                apply_style(part, style);
+            }
+        }
+        MNode::Matrix(cells, _) => {
+            for cell in cells.iter_mut().flatten() {
+                rows(&mut cell.0);
+            }
+        }
     }
 }
 
@@ -1437,38 +1543,45 @@ fn attach_nary_bodies(row: &mut Row) {
     let mut out: Vec<MNode> = Vec::with_capacity(items.len());
     let mut iter = items.into_iter().peekable();
     while let Some(mut node) = iter.next() {
-        if let MNode::Nary(n) = &mut node {
-            if n.body.is_none() {
-                let mut body: Vec<MNode> = Vec::new();
-                // bare brackets are separate leaves: only break outside them,
-                // and never swallow a closer that belongs to an outer group
-                let mut depth = 0i32;
-                while let Some(next) = iter.peek() {
-                    match bracket_delta(next) {
-                        1 => depth += 1,
-                        -1 if depth == 0 => break,
-                        -1 => depth -= 1,
-                        _ if depth == 0 && ends_operand(next) => break,
-                        _ => {}
-                    }
-                    body.push(iter.next().unwrap());
+        attach_in_children(&mut node);
+        // `{\sum_{i}} e_i`: the braces end at the operator, its operand follows
+        if let Some(target) = trailing_nary(&mut node) {
+            let mut body: Vec<MNode> = Vec::new();
+            // bare brackets are separate leaves: only break outside them,
+            // and never swallow a closer that belongs to an outer group
+            let mut depth = 0i32;
+            while let Some(next) = iter.peek() {
+                match bracket_delta(next) {
+                    1 => depth += 1,
+                    -1 if depth == 0 => break,
+                    -1 => depth -= 1,
+                    _ if depth == 0 && ends_operand(next) => break,
+                    _ => {}
                 }
-                // leading thin spaces belong to the layout, not the operand
-                while matches!(body.first(), Some(MNode::Lit(l)) if pystr::strip(&l.text).is_empty())
-                {
-                    out.push(body.remove(0));
-                }
-                if !body.is_empty() {
-                    let mut inner = Row(body);
-                    attach_nary_bodies(&mut inner); // nested sums
-                    n.body = Some(Box::new(MNode::Row(inner)));
-                }
+                body.push(iter.next().unwrap());
+            }
+            // leading thin spaces belong to the layout, not the operand
+            while matches!(body.first(), Some(MNode::Lit(l)) if pystr::strip(&l.text).is_empty()) {
+                out.push(body.remove(0));
+            }
+            if !body.is_empty() {
+                let mut inner = Row(body);
+                attach_nary_bodies(&mut inner); // nested sums
+                target.body = Some(Box::new(MNode::Row(inner)));
             }
         }
-        attach_in_children(&mut node);
         out.push(node);
     }
     row.0 = out;
+}
+
+/// The operand-less n-ary operator `node` is, or ends with.
+fn trailing_nary(node: &mut MNode) -> Option<&mut Nary> {
+    match node {
+        MNode::Group(r) => trailing_nary(r.0.last_mut()?),
+        MNode::Nary(n) if n.body.is_none() => Some(n),
+        _ => None,
+    }
 }
 
 fn attach_in_children(node: &mut MNode) {

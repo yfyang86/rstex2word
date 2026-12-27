@@ -125,10 +125,36 @@ fn info(kind: &str, counter_name: &str, bookmark: String, name: Option<String>) 
         number: None,
         name,
         sub: None,
+        ref_type: None,
+        type_name: None,
     }
 }
 
-fn register(block: &Block, labels: &mut Dict<LabelInfo>) {
+/// The counter type cleveref/hyperref name a target by (`_ref_type`).
+fn ref_type(block: &Block, book: bool) -> &'static str {
+    match block {
+        Block::Heading(h) => {
+            if h.part {
+                "part"
+            } else if h.appendix {
+                "appendix"
+            } else {
+                match if book { h.level - 1 } else { h.level } {
+                    0 => "chapter",
+                    1 => "section",
+                    2 => "subsection",
+                    _ => "subsubsection",
+                }
+            }
+        }
+        Block::Theorem(_) => "theorem",
+        Block::Algorithm(_) => "algorithm",
+        Block::CodeBlock(_) => "listing",
+        _ => label_kind(block),
+    }
+}
+
+fn register(block: &Block, labels: &mut Dict<LabelInfo>, book: bool) {
     if let Some(label) = block.label().filter(|l| !l.is_empty()) {
         let kind = label_kind(block);
         let counter_name = match block {
@@ -139,24 +165,26 @@ fn register(block: &Block, labels: &mut Dict<LabelInfo>) {
                 .unwrap_or_else(|| "Item".into()),
             _ => counter_for(kind).to_string(),
         };
-        labels.insert(
-            label,
-            info(
-                kind,
-                &counter_name,
-                sanitize_bookmark(label),
-                label_name(block),
-            ),
+        let mut li = info(
+            kind,
+            &counter_name,
+            sanitize_bookmark(label),
+            label_name(block),
         );
+        li.ref_type = Some(ref_type(block, book).into());
+        li.type_name = match block {
+            Block::Theorem(t) => Some(t.kind.clone()),
+            _ => None,
+        };
+        labels.insert(label, li);
     }
     // every numbered line of an align/eqnarray that carries a \label is its
     // own referenceable equation (not just the first line).
     if let Block::MathBlock(m) = block {
         for lab in m.line_labels.iter().flatten().filter(|l| !l.is_empty()) {
-            labels.insert(
-                lab.clone(),
-                info("equation", "Equation", sanitize_bookmark(lab), None),
-            );
+            let mut li = info("equation", "Equation", sanitize_bookmark(lab), None);
+            li.ref_type = Some("equation".into());
+            labels.insert(lab.clone(), li);
         }
     }
     // sub-figure labels resolve to the parent figure's number.
@@ -164,12 +192,15 @@ fn register(block: &Block, labels: &mut Dict<LabelInfo>) {
         if !f.subfigures.is_empty() {
             if let Some(bookmark) = figure_bookmark(f) {
                 if let Some(label) = f.label.as_deref().filter(|l| !l.is_empty()) {
-                    labels.insert(label, info("figure", "Figure", bookmark.clone(), None));
+                    let mut li = info("figure", "Figure", bookmark.clone(), None);
+                    li.ref_type = Some("figure".into());
+                    labels.insert(label, li);
                 }
                 for (i, sub) in f.subfigures.iter().enumerate() {
                     if let Some(label) = sub.label.as_deref().filter(|l| !l.is_empty()) {
                         let mut li = info("figure", "Figure", bookmark.clone(), None);
                         li.sub = char::from_u32('a' as u32 + i as u32).map(|c| c.to_string());
+                        li.ref_type = Some("figure".into());
                         labels.insert(label, li);
                     }
                 }
@@ -180,16 +211,15 @@ fn register(block: &Block, labels: &mut Dict<LabelInfo>) {
 
 /// Register every labelled target in one node (table cells, captions,
 /// theorem and figure bodies, list items included).
-fn collect_node(node: NodeRef<'_>, labels: &mut Dict<LabelInfo>) {
+fn collect_node(node: NodeRef<'_>, labels: &mut Dict<LabelInfo>, book: bool) {
     match node {
         NodeRef::ListItem(item) => {
             if let Some(label) = item.label.as_deref().filter(|l| !l.is_empty()) {
                 // \item\label{} -> the item's (Word auto-numbered) list number;
                 // the back-end references it with a REF \r field.
-                labels.insert(
-                    label,
-                    info("listitem", "Item", sanitize_bookmark(label), None),
-                );
+                let mut li = info("listitem", "Item", sanitize_bookmark(label), None);
+                li.ref_type = Some("enumi".into());
+                labels.insert(label, li);
             }
         }
         NodeRef::Block(
@@ -200,7 +230,7 @@ fn collect_node(node: NodeRef<'_>, labels: &mut Dict<LabelInfo>) {
             | Block::Theorem(_)
             | Block::Algorithm(_)
             | Block::CodeBlock(_)),
-        ) => register(b, labels),
+        ) => register(b, labels, book),
         _ => {} // a SubFigure is registered with its parent figure
     }
 }
@@ -216,6 +246,11 @@ fn rewrite_list(
     for (i, node) in inlines.iter_mut().enumerate() {
         match &mut *node {
             Inline::Ref(r) => {
+                for extra in &r.more {
+                    if !labels.contains_key(extra) {
+                        report.warn("\\ref", format!("unresolved reference to '{extra}'"));
+                    }
+                }
                 let Some(info) = labels.get(&r.key) else {
                     report.warn("\\ref", format!("unresolved reference to '{}'", r.key));
                     continue;
@@ -230,7 +265,7 @@ fn rewrite_list(
                     continue;
                 }
                 if let Some(sub) = info.sub.as_ref().filter(|s| !s.is_empty()) {
-                    if r.ref_kind == "generic" || r.ref_kind == "figure" {
+                    if matches!(r.ref_kind.as_str(), "generic" | "figure" | "table") {
                         letters.push((i, sub.clone())); // \ref to a panel -> "1a"
                     }
                 }
@@ -274,13 +309,25 @@ fn rewrite_list(
 /// Populate `doc.labels` and wire `Ref` nodes to bookmarks (in place).
 pub fn resolve_crossrefs(doc: &mut Document, report: &mut ConversionReport) {
     let mut labels = Dict::new();
-    for_each_node(&doc.blocks, |n| collect_node(n, &mut labels));
-    meta_for_each_node(&doc.meta, |n| collect_node(n, &mut labels));
+    let book = doc.book;
+    for_each_node(&doc.blocks, |n| collect_node(n, &mut labels, book));
+    meta_for_each_node(&doc.meta, |n| collect_node(n, &mut labels, book));
     // a target's extra \label{}s share the kept label's bookmark
     for (alias, kept) in doc.label_aliases.iter() {
         if !labels.contains_key(alias) {
             if let Some(info) = labels.get(kept).cloned() {
                 labels.insert(alias.clone(), info);
+            }
+        }
+    }
+    // a subtable panel: the overall table's number plus the panel's letter
+    for (sub_label, target) in doc.sub_labels.iter() {
+        if let [kept, letter] = target.as_slice() {
+            if !labels.contains_key(sub_label) {
+                if let Some(mut info) = labels.get(kept).cloned() {
+                    info.sub = Some(letter.clone());
+                    labels.insert(sub_label.clone(), info);
+                }
             }
         }
     }

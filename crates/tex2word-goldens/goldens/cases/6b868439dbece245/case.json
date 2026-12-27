@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "ec09e00225c697e41c5893c4710dc2821e6bc50aa56ca7d3c6d22afac2279aa2"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_cref_multi.py::test_valid"
+]
+}

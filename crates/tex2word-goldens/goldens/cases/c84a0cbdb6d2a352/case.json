@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "54fd313120393bf77c8ba594eaeb5920169e32f30762d2e7659f761cbd37b455"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_reconcile.py::test_default_is_manifest_faithful"
+]
+}

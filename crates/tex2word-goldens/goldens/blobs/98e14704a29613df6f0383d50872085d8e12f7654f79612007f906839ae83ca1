@@ -1,0 +1,27 @@
+% probe: arxiv-2405.06394 unit 5 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\section{Stub A}\label{sec:related}
+\section{Stub B}\label{sec:memories}
+\section{Stub C}\label{sec-disentangle}
+\section{Stub D}\label{sec:3moons}
+\section{Stub E}\label{sec:layered_memories}
+\section{Stub F}\label{sec:language}
+Win~\ref{sec:related} wio wip wiq. Wir~\ref{sec:memories} wis wit wiu wiv wiw wix wiy wiz wja wjb wjc wjd wje. Wjf~\ref{sec-disentangle} wjg wjh wji wjj wjk wjl wjm wjn wjo wjp wjq wjr wjs-wjt. 
+Wju~\ref{sec:3moons} wjv wjw ``wjx wjy'' wjz wka wkb wkc wkd 54 wke, wkf wkg wkh wki wkj wkk wkl wkm wkn wko wkp wkq wkr wks wkt wku. Wkv~\ref{sec:layered_memories} wkw wkx wky wkz wla wlb wlc wld. Wle~\ref{sec:language} wlf wlg wlh-wli wlj wlk wll.
+\end{document}

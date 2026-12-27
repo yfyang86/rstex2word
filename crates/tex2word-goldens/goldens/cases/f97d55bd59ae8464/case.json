@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "965209fc2f6d1ead8b46a830e085b4c0113c001359fe68e29f2897a96e5447e2"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_inline_extras.py::test_text_spans_roundtrip"
+]
+}

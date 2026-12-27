@@ -1,0 +1,10 @@
+\begin{thebibliography}{3}
+\bibitem[Aky{\"u}rek et~al.(2024)Aky{\"u}rek, Wang, and Kim]{a24}
+Ekin Aky{\"u}rek. \newblock Title one. \newblock \emph{Venue}, 2024.
+\bibitem[Bach \& Jordan(2004{\natexlab{a}})Bach and Jordan]{b04a}
+Francis Bach. \newblock Title two. 2004{\natexlab{a}}.
+\bibitem[Bach \& Jordan(2004{\natexlab{b}})Bach and Jordan]{b04b}
+Francis Bach. \newblock Title three. 2004{\natexlab{b}}.
+\bibitem[Bengio(2013)]{b13}
+Yoshua Bengio. \newblock Title four. 2013.
+\end{thebibliography}

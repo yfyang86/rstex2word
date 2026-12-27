@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "4dddc5433adc2c7743b2e6b1e1f33df21d4bb458676b9c8728da60d9514157ce"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_section_numbering.py::test_output_valid_in_both_modes"
+]
+}

@@ -1,0 +1,47 @@
+% probe: seed unit 69 inside pcol-cell
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{sec:memories}
+\section{Stub B}\label{sec:language}
+\section{Stub C}\label{tab:gpt_mm_generation_18layers}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub D}\label{fig:gpt_mm_ood}\end{figure}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub E}\label{fig:gpt2_mm_attn_long}\end{figure}
+\begin{tabular}{p{4cm}l} Wgla wglb wglc wgld wgle wglf wglg wglh wgli wglj wglk wgll, wglm wgln wglo wglp-wglq wglr wgls. Wglt wglu wglv wglw wglx wgly wglz wgma (Wgmb~\ref{sec:memories}) wgmc wgmd wgme wgmf wgmg wgmh wgmi wgmj wgmk wgml wgmm wgmn wgmo wgmp wgmq wgmr wgms wgmt wgmu (Wgmv~\ref{sec:language}). Wgmw wgmx wgmy wgmz wgna wgnb wgnc wgnd wgne wgnf wgng wgnh wgni, Wgnj Wgnk wgnl wgnm wgnn wgno wgnp wgnq wgnr (Wgns~\ref{tab:gpt_mm_generation_18layers}), wgnt wgnu wgnv wgnw wgnx wgny wgnz (Wgoa~\ref{fig:gpt_mm_ood} wgob \ref{fig:gpt2_mm_attn_long}). KEEP10 & y\\\end{tabular}
+\end{document}

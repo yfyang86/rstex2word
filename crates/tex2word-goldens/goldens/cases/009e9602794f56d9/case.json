@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "d0c385b114210c8ac32c9428fbb25fb99bd44a5ccd2b5be814d3ad855c784a55"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_tabular_variants.py::test_variants_valid"
+]
+}

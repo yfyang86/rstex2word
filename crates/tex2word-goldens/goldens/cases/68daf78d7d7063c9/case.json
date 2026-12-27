@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "ab5a05e6993ba27f185f0c1750bfa80eff04b9bee780c4e947780a35a6b1157f"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_validate.py::test_real_output_passes_content_model"
+]
+}

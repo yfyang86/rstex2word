@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 15 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{equation}a_{n} = b\\label{eq:gaussian-smoothing-with-dp}\\end{equation}\n\\vspace{-1ex}\n\\begin{equation}\n\\label{eq:betterfeatures}\n \\begin{aligned}\n k_T &= \\mathrm{Norm}\\big(\\textcolor{purple}{\\Bar{k}_T}\\big) &\\text{waqw}  \\quad \\overbrace{\\textcolor{purple}{\\Bar{k}_T} = \\textcolor{blue}{\\tilde{k}_T} + \\lambda_{\\varphi}\\textcolor{purple}{\\Bar{k}_{T-1}} \\quad\\quad \\textcolor{blue}{\\tilde{k}_T} = W_\\varphi\\,x_T  }^{\\text{waqx waqy waqz wara = Warb, {Warc-1}\\dots, 1}}  \\\\\n   v_T &= \\mathrm{Norm}\\big(\\textcolor{purple}{\\Bar{v}_T}\\big) & \\text{ward}  \\quad   \\underbrace{\\textcolor{purple}{\\Bar{v}_T} = \\textcolor{blue}{\\tilde{v}_T} + \\lambda_{\\psi}\\textcolor{blue}{\\tilde{v}_{T+1}} \\quad\\quad \\textcolor{blue}{\\tilde{v}_T} = W_\\psi\\,x_T\n }_{\\text{ware warf warg=Warh wari Warj+1}}\n \\end{aligned}\n\\end{equation}\nWark warl warm warn waro warp warq warr ({\\small $\\mathrm{Norm}(x)=x/\\|x\\|$}), wars wart waru warv warw warx wary warz wasa wasb $\\beta$ wasc wasd \\eqref{eq:gaussian-smoothing-with-dp}.\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "9e00fb0d8922f5140842d6ffc889bf8b06c21bca7b419d802e8896e0aae2dd6e",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-9e00fb0d89]"
+]
+}

@@ -1,0 +1,113 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Cite",
+            "bare": false,
+            "full": false,
+            "keys": [
+              "a24",
+              "b13"
+            ],
+            "mode": "paren",
+            "prefix": null,
+            "rendered": "<Akyürek et al.: 2024/ Bengio: 2013>",
+            "suffix": null
+          }
+        ]
+      },
+      {
+        "@type": "Bibliography",
+        "entries": [
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "_long": "Akyürek, Wang, and Kim",
+              "_order": 1,
+              "_short": "Akyürek et al.",
+              "_year": "2024",
+              "note": "Ekin Akyürek. Title one. Venue, 2024."
+            },
+            "id": "a24",
+            "type": "document"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "_long": "Bach and Jordan",
+              "_order": 2,
+              "_short": "Bach & Jordan",
+              "_year": "2004a",
+              "note": "Francis Bach. Title two. 2004a."
+            },
+            "id": "b04a",
+            "type": "document"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "_long": "Bach and Jordan",
+              "_order": 3,
+              "_short": "Bach & Jordan",
+              "_year": "2004b",
+              "note": "Francis Bach. Title three. 2004b."
+            },
+            "id": "b04b",
+            "type": "document"
+          },
+          {
+            "@type": "CSLItem",
+            "csl_fields": {
+              "_long": "",
+              "_order": 4,
+              "_short": "Bengio",
+              "_year": "2013",
+              "note": "Yoshua Bengio. Title four. 2013."
+            },
+            "id": "b13",
+            "type": "document"
+          }
+        ],
+        "style": "author-year"
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {},
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": null,
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {},
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

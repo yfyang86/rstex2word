@@ -506,6 +506,18 @@ pub static ACCENTS: &[(&str, &str)] = &[
     ("overleftrightarrow", "\u{20e1}"),
     ("widearc", "\u{20d0}"),
     ("overparen", "\u{20d4}"),
+    ("Hat", "\u{302}"),
+    ("Tilde", "\u{303}"),
+    ("Bar", "\u{304}"),
+    ("Vec", "\u{20d7}"),
+    ("Dot", "\u{307}"),
+    ("Ddot", "\u{308}"),
+    ("Acute", "\u{301}"),
+    ("Grave", "\u{300}"),
+    ("Check", "\u{30c}"),
+    ("Breve", "\u{306}"),
+    ("dddot", "\u{20db}"),
+    ("ddddot", "\u{20dc}"),
 ];
 
 /// Upright multi-letter function names.

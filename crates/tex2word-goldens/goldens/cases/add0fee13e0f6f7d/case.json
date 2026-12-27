@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "8b9c4f56536b871a95ac25047cc96a9e620a2157cf6f5c19c4d5065c811ee984"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_siunitx.py::test_siunitx_round_trips_as_text"
+]
+}

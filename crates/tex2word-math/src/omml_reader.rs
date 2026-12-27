@@ -206,6 +206,7 @@ fn parse_run(e: &Element) -> Lit {
         upright,
         bold,
         script,
+        color: None,
     }
 }
 
@@ -401,6 +402,7 @@ mod tests {
             upright,
             bold,
             script: None,
+            color: None,
         }
     }
 

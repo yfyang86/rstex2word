@@ -1,0 +1,49 @@
+% probe: seed unit 59 inside flushright
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{sec:related}
+\section{Stub B}\label{sec:memories}
+\section{Stub C}\label{sec-disentangle}
+\section{Stub D}\label{sec:3moons}
+\section{Stub E}\label{sec:layered_memories}
+\section{Stub F}\label{sec:language}
+\begin{flushright}Win~\ref{sec:related} wio wip wiq. Wir~\ref{sec:memories} wis wit wiu wiv wiw wix wiy wiz wja wjb wjc wjd wje. Wjf~\ref{sec-disentangle} wjg wjh wji wjj wjk wjl wjm wjn wjo wjp wjq wjr wjs-wjt. 
+Wju~\ref{sec:3moons} wjv wjw ``wjx wjy'' wjz wka wkb wkc wkd 54 wke, wkf wkg wkh wki wkj wkk wkl wkm wkn wko wkp wkq wkr wks wkt wku. Wkv~\ref{sec:layered_memories} wkw wkx wky wkz wla wlb wlc wld. Wle~\ref{sec:language} wlf wlg wlh-wli wlj wlk wll. KEEP197\end{flushright}
+\end{document}

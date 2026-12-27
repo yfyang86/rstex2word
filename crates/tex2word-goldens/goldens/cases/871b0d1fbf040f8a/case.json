@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 63 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt2}\\end{figure}\nWgbx \\textsc{Wgby} wgbz wgca wgcb-wgcc wgcd, wgce wgcf wgcg Wgch Wgci wgcj wgck Wgcl~\\ref{fig:gpt2} wgcm wgcn wgco wgcp wgcq wgcr wgcs, wgct wgcu wgcv wgcw wgcx Wgcy Wgcz wgda wgdb wgdc wgdd wgde wgdf wgdg wgdh wgdi wgdj-wgdk. Wgdl wgdm wgdn wgdo \\mbox{$N_b\\in\\{2,4,8\\}$}, wgdp wgdq wgdr \\mbox{$N_h{=}N_c{=}N_p\\in\\{2,4,8\\}$}, wgds wgdt wgdu \\mbox{$d\\in\\{64,128,256\\}$}, wgdv wgdw wgdx $\\{10^{-2}, 10^{-1}\\}$, wgdy wgdz wgea wgeb $\\{1,2,\\dots200\\}$.\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "b8a7ea181c502abb71c8fc10fa1a9329d4abdf3c6d2ec12d21a3a5ee6693e975",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-b8a7ea181c]"
+]
+}

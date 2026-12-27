@@ -1,0 +1,44 @@
+% probe: seed unit 62 inside minipage
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{sec:3moons}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub B}\label{fig:steamroller}\end{figure}
+\begin{minipage}{0.5\textwidth}Wejb wejc wejd weje wejf, wejg wejh weji wejj wejk wejl wejm wejn wejo wejp wejq wejr wejs wejt weju wejv. Wejw wejx, wejy wejz weka Wekb~\ref{fig:steamroller} wekc wekd weke wekf wekg wekh weki wekj wekk wekl wekm wekn weko wekp wekq. Wekr weks wekt weku wekv wekw wekx weky wekz wela welb welc weld wele welf welg welh weli welj welk Well~\ref{sec:3moons}, welm weln welo welp welq welr wels welt welu welv welw welx wely welz wema wemb wemc wemd weme wemf wemg. KEEP5\end{minipage}
+\end{document}

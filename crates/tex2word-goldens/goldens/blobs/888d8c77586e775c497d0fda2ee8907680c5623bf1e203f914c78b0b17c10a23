@@ -1,0 +1,53 @@
+% probe: seed unit 66 inside landscape
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\begin{landscape}KEEP3
+
+\begin{figure}
+    \centering
+    \includegraphics[height=0.25\textwidth]{img.png}\\
+    \includegraphics[width=0.45\textwidth]{img.png}
+    \includegraphics[width=0.45\textwidth]{img.png}
+    \caption{Wiwm wiwn wiwo wiwp wiwq wiwr wiws wiwt ($3\times512$ wiwu). Wiwv wiww wiwx wiwy wiwz wixa 512 wixb wixc wixd wixe. Wixf wixg Wixh2 wixi wixj wixk wixl wixm wixn, wixo wixp wixq \textsc{Wixr}~\citep{tk1991} wixs \textsc{Wixt}~\citep{laibson1997}.}
+    \label{fig:gpt2_mm_attn_long}
+\end{figure}\end{landscape}
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

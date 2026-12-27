@@ -1,0 +1,96 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Wbpa wbpb wbpc wbpd wbpe wbpf wbpg wbph wbpi wbpj wbpk "
+          },
+          {
+            "@type": "Math",
+            "latex": "t\\in\\{1\\dots D\\}"
+          },
+          {
+            "@type": "Text",
+            "value": " wbpl wbpm wbpn wbpo. Wbpp wbpq wbpr —wbps wbpt wbpu wbpv wbpw— wbpx wbpy wbpz wbqa wbqb wbqc wbqd wbqe wbqf wbqg wbqh."
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": 0.6,
+          "scale": null,
+          "trim": null,
+          "width": null
+        },
+        "label": "fig:steamroller",
+        "source": "\\begin{figure}[t]\n\\centering\n\\hspace{.06\\linewidth}\n\\vspace{-1ex}\n\\includegraphics[width=.6\\linewidth]{img.png}\n\\caption{Wbpa wbpb wbpc wbpd wbpe wbpf wbpg wbph wbpi wbpj wbpk~$t\\in\\{1\\dots D\\}$ wbpl wbpm wbpn wbpo. Wbpp wbpq wbpr ---wbps wbpt wbpu wbpv wbpw--- wbpx wbpy wbpz wbqa wbqb wbqc wbqd wbqe wbqf wbqg wbqh.}\n\\label{fig:steamroller}\n\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:steamroller": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_steamroller",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wbpa wbpb wbpc wbpd wbpe wbpf wbpg wbph wbpi wbpj wbpk  wbpl wbpm wbpn wbpo. Wbpp wbpq wbpr —wbps wbpt wbpu wbpv wbpw— wbpx wbpy wbpz wbqa wbqb wbqc wbqd wbqe wbqf wbqg wbqh.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:steamroller": {
+      "bookmark": "fig_steamroller",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

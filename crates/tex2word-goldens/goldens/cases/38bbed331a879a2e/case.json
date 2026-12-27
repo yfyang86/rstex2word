@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "d058986bded7b4863774ef84efc54a2ea992d618e67f33eddf7e1c795dad374a"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_newtheorem.py::test_custom_theorem_body_and_valid"
+]
+}

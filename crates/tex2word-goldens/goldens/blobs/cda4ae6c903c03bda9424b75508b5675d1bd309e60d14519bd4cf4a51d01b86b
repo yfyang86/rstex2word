@@ -1,0 +1,30 @@
+% probe: arxiv-2405.06394 unit 96 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{figure}
+    \centering
+    \includegraphics[height=0.25\textwidth]{img.png}\\
+    \includegraphics[width=0.45\textwidth]{img.png}
+    \includegraphics[width=0.45\textwidth]{img.png}
+    \caption{Wiwm wiwn wiwo wiwp wiwq wiwr wiws wiwt ($3\times512$ wiwu). Wiwv wiww wiwx wiwy wiwz wixa 512 wixb wixc wixd wixe. Wixf wixg Wixh2 wixi wixj wixk wixl wixm wixn, wixo wixp wixq \textsc{Wixr}~\citep{tk1991} wixs \textsc{Wixt}~\citep{laibson1997}.}
+    \label{fig:gpt2_mm_attn_long}
+\end{figure}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

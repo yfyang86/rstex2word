@@ -8,7 +8,8 @@
 
 mod builder;
 mod frontmatter;
-mod helpers;
+pub(crate) mod helpers;
+mod preamble;
 
 use std::io;
 use std::sync::Arc;
@@ -57,15 +58,17 @@ const CONTEXT_MACROS: &[(&str, &str)] = &[
     ("hyperref", "[{"),
     ("multicolumn", "{{{"),
     ("multirow", "{{{"),
-    ("citep", "[[{"),
-    ("citet", "[[{"),
-    ("Citep", "[[{"),
-    ("Citet", "[[{"),
-    ("citealp", "[[{"),
-    ("citealt", "[[{"),
-    ("citeauthor", "[[{"),
-    ("Citeauthor", "[[{"),
+    ("citep", "*[[{"),
+    ("citet", "*[[{"),
+    ("Citep", "*[[{"),
+    ("Citet", "*[[{"),
+    ("citealp", "*[[{"),
+    ("citealt", "*[[{"),
+    ("citeauthor", "*[[{"),
+    ("Citeauthor", "*[[{"),
     ("citeyear", "[[{"),
+    ("Citealp", "*[[{"),
+    ("Citealt", "*[[{"),
     ("citeyearpar", "[[{"),
     ("citenum", "[[{"),
     ("smartcite", "[[{"),
@@ -360,8 +363,10 @@ const CONTEXT_ENVS: &[(&str, &str)] = &[
     ("algorithmicx", "["),
     ("algpseudocode", "["),
     ("algpseudocodex", "["),
-    ("tabularx", "{{"),
-    ("tabulary", "{{"),
+    ("tabularx", "{[{"),
+    ("tabulary", "{[{"),
+    ("tabular", "[{"),
+    ("tabular*", "{[{"),
     ("supertabular", "{"),
     ("xtabular", "{"),
     ("mpsupertabular", "{"),
@@ -610,7 +615,7 @@ fn detect_bib_style(preamble: &str, builder: &mut Builder) {
 }
 
 /// Find and parse a single `.bbl` in `base_dir` (if exactly one).
-fn load_bbl(base_dir: &str) -> io::Result<Dict<CSLItem>> {
+fn load_bbl(base_dir: &str, harvard_and: &str) -> io::Result<Dict<CSLItem>> {
     // glob(join(base_dir, "*.bbl")): hidden files don't match
     let dir = if base_dir.is_empty() { "." } else { base_dir };
     let mut bbls: Vec<String> = Vec::new();
@@ -628,7 +633,7 @@ fn load_bbl(base_dir: &str) -> io::Result<Dict<CSLItem>> {
     match std::fs::read(&bbls[0]) {
         Ok(bytes) => {
             let text = pyos::universal_newlines(&pyos::decode_utf8(&bytes, Errors::Strict)?);
-            Ok(tex2word_bib::bbl::parse_bbl(&text))
+            Ok(tex2word_bib::bbl::parse_bbl(&text, harvard_and))
         }
         Err(_) => Ok(Dict::new()), // OSError -> no .bbl
     }
@@ -644,16 +649,22 @@ fn resolve_bibliography(
     let nocite = builder.nocite_keys.clone();
 
     // A .bbl (BibTeX's formatted .bst output) is authoritative
+    let mut punct = builder.cite_punct.clone();
     let mut bbl_items = if builder.bib_files.is_empty() {
         Dict::new()
     } else {
-        load_bbl(base_dir)?
+        load_bbl(base_dir, &punct.and_word)?
     };
     if !bbl_items.is_empty() {
         for (k, v) in builder.thebib_items.iter() {
             bbl_items.insert(k.clone(), v.clone());
         }
+        if punct.natbib {
+            tex2word_bib::bbl::natbib_reads_labels(&mut bbl_items);
+        }
         let bstyle = tex2word_bib::bbl::bbl_style(&bbl_items);
+        // natbib's own labels in the .bbl mean natbib formats the citations
+        punct.natbib |= bstyle == "author-year";
         tex2word_bib::render::resolve_citations(
             doc,
             &bbl_items,
@@ -661,6 +672,7 @@ fn resolve_bibliography(
             &mut builder.report,
             csl_path,
             &nocite,
+            punct,
         );
         builder
             .report
@@ -702,6 +714,14 @@ fn resolve_bibliography(
         || !builder.thebib_items.is_empty()
         || !nocite.is_empty()
     {
+        let mut style = style;
+        if items
+            .values()
+            .any(|it| it.csl_fields.contains_key("_short"))
+        {
+            style = "author-year".into(); // natbib \bibitem labels
+            punct.natbib = true;
+        }
         tex2word_bib::render::resolve_citations(
             doc,
             &items,
@@ -709,6 +729,7 @@ fn resolve_bibliography(
             &mut builder.report,
             csl_path,
             &nocite,
+            punct,
         );
     }
     Ok(())
@@ -735,6 +756,8 @@ const KNOWN_COMMANDS: &[&str] = &[
     "Checkmark",
     "CheckmarkBold",
     "Cite",
+    "Citealp",
+    "Citealt",
     "Citeauthor",
     "Citep",
     "Citet",
@@ -872,10 +895,13 @@ const KNOWN_COMMANDS: &[&str] = &[
     "guillemotleft",
     "guillemotright",
     "height",
+    "hfil",
     "hfill",
+    "hfilneg",
     "hl",
     "href",
     "hspace",
+    "hss",
     "huge",
     "hypersetup",
     "hyphenation",
@@ -1076,10 +1102,13 @@ const KNOWN_COMMANDS: &[&str] = &[
     "url",
     "usepackage",
     "uuline",
+    "vfil",
     "vfill",
+    "vfilneg",
     "vpageref",
     "vref",
     "vspace",
+    "vss",
     "width",
     "xout",
     "xspace",
@@ -1110,7 +1139,9 @@ pub fn parse_document(
     let expanded = crate::counters::resolve_counters(&expanded);
     // after expansion, so macro-generated \vskip/\faX are cleaned up too
     let expanded = normalize_spacing_and_icons(&expanded);
+    let expanded = preamble::hoist_caption_labels(&expanded);
     let (body, preamble) = split_document(&expanded);
+    let body = preamble::saved_front_matter(&body, &preamble);
     // \newtheorem declarations may live in a \usepackage'd local .sty
     let theorem_src = format!("{expanded}\n{}", local_package_sources(source, base_dir));
     let (custom_theorems, unnumbered_theorems, shared_counters) = collect_newtheorems(&theorem_src);
@@ -1121,7 +1152,7 @@ pub fn parse_document(
         .map(|(n, e)| (n.clone(), tcb_argspec(e)))
         .collect();
     let ctx = Arc::new(build_context(&theorem_names, &tcb_specs));
-    let walker = LatexWalker::new(body, ctx.clone());
+    let walker = LatexWalker::new(body.as_str(), ctx.clone());
     let (nodes, _, _) = walker
         .get_latex_nodes(0, &Stop::default(), &ParsingState::default())
         .map_err(|e| io::Error::new(io::ErrorKind::InvalidData, format!("{e:?}")))?;
@@ -1140,6 +1171,8 @@ pub fn parse_document(
     builder.box_styles = collect_mdframed_envs(&theorem_src); // \newmdenv callouts
     let styled: Vec<String> = builder.box_styles.keys().cloned().collect();
     builder.box_envs.extend(styled);
+    builder.si = preamble::sisetup(&expanded); // number format for \num/\SI/S columns
+    (builder.alg_noend, builder.alg2e_numbered) = preamble::algorithm_options(&expanded);
     builder.book_mode = is_book_class(&expanded);
     builder.doc_class = DOCCLASS_RE.search(&expanded).map_or_else(
         || "article".to_string(),
@@ -1177,9 +1210,14 @@ pub fn parse_document(
     // (Python fills `doc.meta`, which is `builder.meta`: fill it in place)
     fill_meta_from_preamble(&preamble, &ctx, &mut builder);
     // \maketitle defaults an omitted \date to \today when a title is present
-    if builder.meta.date.is_none()
+    if preamble::NO_DATE_CLASSES.contains(&builder.doc_class.as_str())
+        || preamble::style_prints_no_date(&expanded, base_dir)?
+    {
+        builder.meta.date = None; // their \maketitle never prints \date
+    } else if builder.meta.date.is_none()
         && builder.meta.title.as_ref().is_some_and(|t| !t.is_empty())
         && builder.doc_class != "moderncv"
+        && !preamble::NO_DEFAULT_DATE_CLASSES.contains(&builder.doc_class.as_str())
     {
         builder.meta.date = Some(default_date(source, &mut builder));
     }
@@ -1187,16 +1225,23 @@ pub fn parse_document(
         blocks,
         meta: std::mem::take(&mut builder.meta),
         book: builder.book_mode,
+        cref: preamble::cleveref_setup(&preamble),
         ..Document::default()
     };
     // labels and \footnotemark contents set after their nodes were built
     builder.resolve_slots(&mut doc.blocks, &mut doc.meta);
     doc.label_aliases = builder.label_aliases.clone();
+    doc.sub_labels = builder.sub_labels.clone();
+    preamble::resolve_math_colours(&mut doc, &builder.colors);
     collect_bib_resources(&preamble, &mut builder); // biblatex \addbibresource
     detect_bib_style(&preamble, &mut builder); // biblatex/natbib author-year option
+                                               // natbib options, \bibpunct
+    builder.cite_punct = preamble::natbib_setup(&expanded, base_dir)?;
     if doc.meta.language.is_none() {
         doc.meta.language = detect_language(&preamble); // babel/polyglossia
     }
+    (doc.meta.abstract_name, doc.meta.abstract_form) =
+        preamble::abstract_heading(&builder.doc_class, source, doc.meta.language.as_deref());
     // fontspec/xeCJK \setmainfont / \setCJK*font
     if let Some(f) = font_cmd(&preamble, "setmainfont") {
         doc.meta.main_font = Some(f);

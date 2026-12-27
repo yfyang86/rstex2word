@@ -1,0 +1,277 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "fig:singlelayer",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "label": "eq:gaussian-smoothing-with-dp",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wcyu wcyv wcyw, wcyx wcyy "
+              },
+              {
+                "@type": "Math",
+                "latex": "x_t"
+              },
+              {
+                "@type": "Text",
+                "value": " wcyz wcza wczb wczc wczd "
+              },
+              {
+                "@type": "Math",
+                "latex": "e^{i\\theta_k}"
+              },
+              {
+                "@type": "Text",
+                "value": " wcze wczf wczg wczh wczi "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\theta_k"
+              },
+              {
+                "@type": "Text",
+                "value": " wczj wczk wczl wczm wczn wczo wczp wczq wczr. Wczs wczt wczu wczv wczw wczx (Wczy "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "fig_singlelayer",
+                "is_range": false,
+                "key": "fig:singlelayer",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": ") wczz wdaa "
+              },
+              {
+                "@type": "Math",
+                "latex": "N_h=1"
+              },
+              {
+                "@type": "Text",
+                "value": " wdab "
+              },
+              {
+                "@type": "Math",
+                "latex": "N_h=3"
+              },
+              {
+                "@type": "Text",
+                "value": " wdac wdad wdae wdaf wdag wdah wdai wdaj wdak. Wdal wdam wdan wdao wdap wdaq wdar wdas wdat wdau wdav wdaw wdax wday "
+              },
+              {
+                "@type": "Math",
+                "latex": "{3\\times3}"
+              },
+              {
+                "@type": "Text",
+                "value": " wdaz wdba "
+              },
+              {
+                "@type": "Math",
+                "latex": "W_\\varphi"
+              },
+              {
+                "@type": "Text",
+                "value": " wdbb "
+              },
+              {
+                "@type": "Math",
+                "latex": "W_\\psi"
+              },
+              {
+                "@type": "Text",
+                "value": ". Wdbc wdbd wdbe wdbf wdbg "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "eq_gaussian_smoothing_with_dp",
+                "is_range": false,
+                "key": "eq:gaussian-smoothing-with-dp",
+                "more": [],
+                "ref_kind": "equation",
+                "style": "eqref"
+              },
+              {
+                "@type": "Text",
+                "value": " wdbh wdbi wdbj wdbk "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\beta=50"
+              },
+              {
+                "@type": "Text",
+                "value": ". Wdbl wdbm "
+              },
+              {
+                "@type": "Math",
+                "latex": "{3\\times3}"
+              },
+              {
+                "@type": "Text",
+                "value": " wdbn wdbo "
+              },
+              {
+                "@type": "Math",
+                "latex": "W_z"
+              },
+              {
+                "@type": "Text",
+                "value": " wdbp wdbq wdbr wdbs wdbt wdbu wdbv wdbw "
+              },
+              {
+                "@type": "Math",
+                "latex": "z_T"
+              },
+              {
+                "@type": "Text",
+                "value": " wdbx wdby wdbz "
+              },
+              {
+                "@type": "Math",
+                "latex": "x_{T+1}"
+              },
+              {
+                "@type": "Text",
+                "value": ". Wdca wdcb wdcc wdcd wdce wdcf wdcg: wdch wdci wdcj wdck "
+              },
+              {
+                "@type": "Math",
+                "latex": "W_\\varphi"
+              },
+              {
+                "@type": "Text",
+                "value": ", "
+              },
+              {
+                "@type": "Math",
+                "latex": "W_\\psi"
+              },
+              {
+                "@type": "Text",
+                "value": ", wdcl "
+              },
+              {
+                "@type": "Math",
+                "latex": "W_z"
+              },
+              {
+                "@type": "Text",
+                "value": " wdcm wdcn wdco wdcp wdcq wdcr wdcs wdct wdcu wdcv wdcw wdcx wdcy wdcz. KEEP146"
+              }
+            ]
+          }
+        ],
+        "border": null,
+        "shade": null,
+        "title": null,
+        "title_shade": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "eq:gaussian-smoothing-with-dp": {
+        "@type": "LabelInfo",
+        "bookmark": "eq_gaussian_smoothing_with_dp",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:singlelayer": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_singlelayer",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "eq:gaussian-smoothing-with-dp": {
+      "bookmark": "eq_gaussian_smoothing_with_dp",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "fig:singlelayer": {
+      "bookmark": "fig_singlelayer",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

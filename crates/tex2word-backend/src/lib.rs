@@ -9,6 +9,7 @@ pub mod images;
 pub mod package;
 pub mod raster;
 pub mod reference;
+mod refs;
 pub mod runninghead;
 pub mod templates;
 pub mod tikz;

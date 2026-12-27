@@ -1,0 +1,211 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "KEEP175"
+              }
+            ]
+          },
+          {
+            "@type": "Figure",
+            "blocks": [],
+            "caption": [
+              {
+                "@type": "Text",
+                "value": "Wacs wact wacu. Wacv wacw "
+              },
+              {
+                "@type": "Math",
+                "latex": "k_T"
+              },
+              {
+                "@type": "Text",
+                "value": " wacx wacy wacz wada wadb wadc wadd wade "
+              },
+              {
+                "@type": "Math",
+                "latex": "(x_t)_{t\\leq T}"
+              },
+              {
+                "@type": "Text",
+                "value": ". Wadf wadg "
+              },
+              {
+                "@type": "Math",
+                "latex": "v_T"
+              },
+              {
+                "@type": "Text",
+                "value": " wadh wadi wadj wadk. Wadl wadm wadn, wado wadp wadq wadr wads wadt wadu wadv "
+              },
+              {
+                "@type": "Math",
+                "latex": "x_{T+1}"
+              },
+              {
+                "@type": "Text",
+                "value": ". Wadw wadx "
+              },
+              {
+                "@type": "Math",
+                "latex": "T"
+              },
+              {
+                "@type": "Text",
+                "value": ", wady wadz waea waeb waec waed waee "
+              },
+              {
+                "@type": "Math",
+                "latex": "k_T"
+              },
+              {
+                "@type": "Text",
+                "value": " waef waeg waeh waei "
+              },
+              {
+                "@type": "Math",
+                "latex": "y_T"
+              },
+              {
+                "@type": "Text",
+                "value": " waej "
+              },
+              {
+                "@type": "Math",
+                "latex": "\\mathbb{E}(v_T|k_T)"
+              },
+              {
+                "@type": "Text",
+                "value": " waek wael waem waen waeo waep "
+              },
+              {
+                "@type": "Math",
+                "latex": "(k_t,v_t)"
+              },
+              {
+                "@type": "Text",
+                "value": ", "
+              },
+              {
+                "@type": "Math",
+                "latex": "t<T"
+              },
+              {
+                "@type": "Text",
+                "value": ". Waeq waer waes waet, waeu waev "
+              },
+              {
+                "@type": "Math",
+                "latex": "x_{T+1}"
+              },
+              {
+                "@type": "Text",
+                "value": " waew waex, waey waez "
+              },
+              {
+                "@type": "Math",
+                "latex": "v_T"
+              },
+              {
+                "@type": "Text",
+                "value": " wafa wafb wafc, wafd wafe waff "
+              },
+              {
+                "@type": "Math",
+                "latex": "(k_T,v_T)"
+              },
+              {
+                "@type": "Text",
+                "value": " wafg wafh wafi wafj wafk."
+              }
+            ],
+            "caption_numbered": true,
+            "image": {
+              "@type": "Image",
+              "alt": "img.png",
+              "angle": null,
+              "clip": false,
+              "height": null,
+              "keep_aspect": false,
+              "original_format": "png",
+              "path": "img.png",
+              "rel_height": null,
+              "rel_width": 0.7,
+              "scale": null,
+              "trim": null,
+              "width": null
+            },
+            "label": "fig:module",
+            "source": "\\begin{figure}\n    \\centering\n    \\includegraphics[width=.7\\linewidth]{img.png}\n    \\caption{Wacs wact wacu. Wacv wacw $k_T$ wacx wacy wacz wada wadb wadc wadd wade $(x_t)_{t\\leq T}$. Wadf wadg $v_T$ wadh wadi wadj wadk. Wadl wadm wadn, wado wadp wadq wadr wads wadt wadu wadv $x_{T+1}$. Wadw wadx $T$, wady wadz waea waeb waec waed waee $k_T$ waef waeg waeh waei $y_T$ waej $\\mathbb{E}(v_T|k_T)$ waek wael waem waen waeo waep $(k_t,v_t)$, $t<T$. Waeq waer waes waet, waeu waev~$x_{T+1}$ waew waex, waey waez $v_T$ wafa wafb wafc, wafd wafe waff $(k_T,v_T)$ wafg wafh wafi wafj wafk.}\n    \\label{fig:module}\n\\end{figure}",
+            "spanning": false,
+            "subfigures": []
+          }
+        ],
+        "border": null,
+        "shade": null,
+        "title": null,
+        "title_shade": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:module": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_module",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Wacs wact wacu. Wacv wacw  wacx wacy wacz wada wadb wadc wadd wade . Wadf wadg  wadh wadi wadj wadk. Wadl wadm wadn, wado wadp wadq wadr wads wadt wadu wadv . Wadw wadx , wady wadz waea waeb waec waed waee  waef waeg waeh waei  waej  waek wael waem waen waeo waep , . Waeq waer waes waet, waeu waev  waew waex, waey waez  wafa wafb wafc, wafd wafe waff  wafg wafh wafi wafj wafk.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:module": {
+      "bookmark": "fig_module",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

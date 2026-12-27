@@ -1,0 +1,165 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "caption_numbered": true,
+        "image": {
+          "@type": "Image",
+          "alt": "img.png",
+          "angle": null,
+          "clip": false,
+          "height": null,
+          "keep_aspect": false,
+          "original_format": "png",
+          "path": "img.png",
+          "rel_height": null,
+          "rel_width": null,
+          "scale": null,
+          "trim": null,
+          "width": 720000.0
+        },
+        "label": "fig:gpt2",
+        "source": "\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt2}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Wgbx "
+          },
+          {
+            "@type": "Emphasis",
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wgby"
+              }
+            ],
+            "kind_": "smallcaps"
+          },
+          {
+            "@type": "Text",
+            "value": " wgbz wgca wgcb-wgcc wgcd, wgce wgcf wgcg Wgch Wgci wgcj wgck Wgcl "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_gpt2",
+            "is_range": false,
+            "key": "fig:gpt2",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": " wgcm wgcn wgco wgcp wgcq wgcr wgcs, wgct wgcu wgcv wgcw wgcx Wgcy Wgcz wgda wgdb wgdc wgdd wgde wgdf wgdg wgdh wgdi wgdj-wgdk. Wgdl wgdm wgdn wgdo "
+          },
+          {
+            "@type": "Math",
+            "latex": "N_b\\in\\{2,4,8\\}"
+          },
+          {
+            "@type": "Text",
+            "value": ", wgdp wgdq wgdr "
+          },
+          {
+            "@type": "Math",
+            "latex": "N_h{=}N_c{=}N_p\\in\\{2,4,8\\}"
+          },
+          {
+            "@type": "Text",
+            "value": ", wgds wgdt wgdu "
+          },
+          {
+            "@type": "Math",
+            "latex": "d\\in\\{64,128,256\\}"
+          },
+          {
+            "@type": "Text",
+            "value": ", wgdv wgdw wgdx "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\{10^{-2}, 10^{-1}\\}"
+          },
+          {
+            "@type": "Text",
+            "value": ", wgdy wgdz wgea wgeb "
+          },
+          {
+            "@type": "Math",
+            "latex": "\\{1,2,\\dots200\\}"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:gpt2": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_gpt2",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:gpt2": {
+      "bookmark": "fig_gpt2",
+      "counter": "Figure",
+      "kind": "figure"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 5 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\section{Stub A}\\label{sec:related}\n\\section{Stub B}\\label{sec:memories}\n\\section{Stub C}\\label{sec-disentangle}\n\\section{Stub D}\\label{sec:3moons}\n\\section{Stub E}\\label{sec:layered_memories}\n\\section{Stub F}\\label{sec:language}\nWin~\\ref{sec:related} wio wip wiq. Wir~\\ref{sec:memories} wis wit wiu wiv wiw wix wiy wiz wja wjb wjc wjd wje. Wjf~\\ref{sec-disentangle} wjg wjh wji wjj wjk wjl wjm wjn wjo wjp wjq wjr wjs-wjt. \nWju~\\ref{sec:3moons} wjv wjw ``wjx wjy'' wjz wka wkb wkc wkd 54 wke, wkf wkg wkh wki wkj wkk wkl wkm wkn wko wkp wkq wkr wks wkt wku. Wkv~\\ref{sec:layered_memories} wkw wkx wky wkz wla wlb wlc wld. Wle~\\ref{sec:language} wlf wlg wlh-wli wlj wlk wll.\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "98e14704a29613df6f0383d50872085d8e12f7654f79612007f906839ae83ca1",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-98e14704a2]"
+]
+}

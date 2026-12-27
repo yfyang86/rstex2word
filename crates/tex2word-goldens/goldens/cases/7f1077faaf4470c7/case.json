@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "0f1c2ee56177f8e71796b9ac81ba8299833a7ba2d93bf568aafa732979c62fbe"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_marginpar.py::test_valid"
+]
+}

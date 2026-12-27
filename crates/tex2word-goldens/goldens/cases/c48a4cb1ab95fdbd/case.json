@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "1ec48a0ec16f93e0fe0fc102c8ce338c43710d534089db608da77b0d98d0bc52"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_uat_bundle.py::test_uat_bundle_converts_cleanly[bundle:ams-article.tex]"
+]
+}

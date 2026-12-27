@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "a490dae51ffb71684a2482c186d1864b6bc2013311400bde663bedfb6b09658c"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_csquotes_inline.py::test_valid"
+]
+}

@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 82 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\begin{table}[h]\n    \\centering\n    \\caption{Whto whtp whtq Whtr2 whts whtt $N_b=12$. ``whtu'', whtv whtw, whtx whty whtz whua whub, whuc whud whue (whuf whug whuh), whui Whuj whuk. }\n    \\par\n    \\begin{tabular}{ccccc|c|c}\n    \\toprule\n         whul whum & whun & Whuo2 whup whuq & whur-whus whut & whuu whuv & whuw whux & whuy whuz   \\\\\n         \\midrule\n         5whva-3          & 0.05         & 0.1          & 2000              & 80000                      & 1.336      &\\textbf{1.494}         \\\\\n         \\midrule\n          \\cellcolor{red!25}1whvb-3          & 0.05         & 0.1          & 2000              & 80000    &   1.350     &  1.524      \\\\\n         5whvc-3          & \\cellcolor{red!25}  0            & 0.1          & 2000              & 80000  & 1.281      &1.556         \\\\\n         5whvd-3          & 0.05         & \\cellcolor{red!25} 0.01          & 2000              & 80000    & 1.322      & 1.516        \\\\\n         5whve-3          & 0.05         & 0.1          &  \\cellcolor{red!25}200              & 80000    &  whvf     &   whvg      \\\\\n         5whvh-3          & 0.05         & 0.1          & 2000              & \\cellcolor{red!25}40000    & 1.325      &1.532         \\\\\n         5whvi-3          & 0.05         & 0.1          & 2000              & \\cellcolor{red!25}160000    & 1.314      &1.497         \\\\\n    \\toprule\n    \\end{tabular}\n    \\label{tab:gpt2_baseline_hyperparameters}\n\\end{table}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "c507058d5ab4eb893b1f83c98dcf1c8348a78b16310aad11a8ee3ac01a513b70",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-c507058d5a]"
+]
+}

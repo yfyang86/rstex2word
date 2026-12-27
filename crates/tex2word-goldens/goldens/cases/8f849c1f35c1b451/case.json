@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 69 inside pcol-cell\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\section{Stub A}\\label{sec:memories}\n\\section{Stub B}\\label{sec:language}\n\\section{Stub C}\\label{tab:gpt_mm_generation_18layers}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub D}\\label{fig:gpt_mm_ood}\\end{figure}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub E}\\label{fig:gpt2_mm_attn_long}\\end{figure}\n\\begin{tabular}{p{4cm}l} Wgla wglb wglc wgld wgle wglf wglg wglh wgli wglj wglk wgll, wglm wgln wglo wglp-wglq wglr wgls. Wglt wglu wglv wglw wglx wgly wglz wgma (Wgmb~\\ref{sec:memories}) wgmc wgmd wgme wgmf wgmg wgmh wgmi wgmj wgmk wgml wgmm wgmn wgmo wgmp wgmq wgmr wgms wgmt wgmu (Wgmv~\\ref{sec:language}). Wgmw wgmx wgmy wgmz wgna wgnb wgnc wgnd wgne wgnf wgng wgnh wgni, Wgnj Wgnk wgnl wgnm wgnn wgno wgnp wgnq wgnr (Wgns~\\ref{tab:gpt_mm_generation_18layers}), wgnt wgnu wgnv wgnw wgnx wgny wgnz (Wgoa~\\ref{fig:gpt_mm_ood} wgob \\ref{fig:gpt2_mm_attn_long}). KEEP10 & y\\\\\\end{tabular}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "d8cc46a1c94ac7c8f6c32fc15fb111a8c5c4cbd7fa1b6a7c647c7bb8dc0ee808",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-d8cc46a1c9]"
+]
+}

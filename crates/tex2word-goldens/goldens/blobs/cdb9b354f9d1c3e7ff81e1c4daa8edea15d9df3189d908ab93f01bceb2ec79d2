@@ -1,0 +1,37 @@
+% probe: arxiv-2405.06394 unit 13 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\w{{\mathbf{w}}}
+\begin{document}
+\begin{figure}\centering\includegraphics[width=2cm]{img.png}\caption{Stub A}\label{fig:module}\end{figure}
+Wafl wafm wafn wafo (Wafp~\ref{fig:module}) wafq wafr wafs waft wafu wafv wafw wafx wafy wafz waga wagb wagc wagd wage wagf wagg wagh wagi. Wagj wagk $k_T$ wagl wagm wagn wago wagp wagq wagr wags wagt $(x_t)_{t\leq T}$
+wagu wagv wagw $\w$,
+\begin{equation}
+\label{eq:varphi}
+    k_T = \varphi(x_T,x_{T-1},\dots; \w)\,.
+\end{equation}
+Wagx wagy, wagz waha $v_T$ wahb wahc wahd wahe wahf wahg wahh wahi wahj wahk wahl wahm wahn waho wahp wahq wahr. Wahs waht, wahu wahv wahw wahx wahy wahz waia waib waic waid waie waif waig waih waii $x_{T+1}$,
+\begin{equation}
+\label{eq:psi}
+    v_T = \psi(\textcolor{purple}{\mathbf{x_{T+1}}},x_T,x_{T-1},\dots; \w)\,.
+\end{equation}
+\CHANGE{
+Waij waik wail waim \emph{wain} waio \emph{waip waiq}. Wair wais wait waiu waiv waiw waix waiy waiz waja. Wajb wajc wajd $T$, waje wajf wajg wajh waji wajj $k_T$ wajk wajl wajm wajn wajo $(x_T, x_{T-1}, \dots)$ wajp wajq wajr wajs $y_t$ wajt waju wajv wajw wajx wajy wajz waka/wakb wakc. Wakd wake $v_T$ wakf wakg wakh waki wakj wakk wakl wakm wakn wako $x_{T+1}$ wakp wakq wakr waks wakt $(k_T,v_T)$ waku wakv wakw wakx waky.
+
+Wakz wala walb $v_T$ walc wald wale walf walg, walh wali $y_T$ walj walk wall walm $v_T$ waln walo walp walq walr wals walt/walu walv walw walx $v_T$. Waly walz wama wamb wamc wamd wame wamf: wamg wamh wami wamj wamk waml wamm wamn wamo wamp wamq wamr wams wamt (wamu wamv $v_T$) wamw wamx wamy wamz wana wanb (wanc wand $k_T$) wane wanf wang wanh/wani wanj.}
+\end{document}

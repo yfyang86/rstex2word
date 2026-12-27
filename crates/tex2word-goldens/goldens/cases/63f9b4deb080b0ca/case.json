@@ -1,0 +1,13 @@
+{
+"api": "to_latex",
+"args": {
+"docx_bytes": {
+"@blob": "55aceffa7f2ed2317a3376af417006e0d52b66d452ae8938fd143736869a7ef7"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_endnotes.py::test_endnote_round_trips"
+]
+}

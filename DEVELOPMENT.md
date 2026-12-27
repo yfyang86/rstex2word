@@ -22,7 +22,7 @@ cargo fmt --all --check                  # must be clean
 
 ## What this project is
 
-A port of the Python `tex2word` **1.0.9** core install. The Python code is the
+A port of the Python `tex2word` **1.3.0** core install. The Python code is the
 specification: behavior, messages, ordering and output bytes are meant to be
 identical. When the two differ, the Rust code is wrong (unless the difference
 is listed in the README's "Not ported").

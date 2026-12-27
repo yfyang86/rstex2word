@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\usepackage{amsmath}\\begin{document}\\begin{align} a &= b \\nonumber\\\\ c &= d \\end{align}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_issues_47_54.py::test_nonumber_does_not_advance_the_counter"
+]
+}

@@ -1,0 +1,23 @@
+% probe: arxiv-2405.06394 unit 3 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+Wcs wct wcu wcv wcw wcx wcy, \emph{Wcz Wda}, wdb wdc wdd wde wdf wdg wdh wdi wdj wdk wdl wdm wdn wdo wdp wdq. Wdr wds wdt wdu wdv wdw wdx wdy \citep{tk1991,laibson1997} wdz wea web \citep{knuth1984} wec wed wee. Wef weg, Weh Wei wej wek wel wem wen weo wep weq wer wes wet weu wev wew wex \citep{tk1991}. Wey wez wfa wfb wfc wfd wfe wff wfg \citep{laibson1997,knuth1984}, Wfh Wfi wfj wfk wfl wfm wfn wfo wfp.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

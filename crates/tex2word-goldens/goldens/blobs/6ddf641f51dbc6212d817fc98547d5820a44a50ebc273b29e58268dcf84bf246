@@ -1,0 +1,268 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "One"
+          }
+        ],
+        "label": "sec:one",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "First."
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": "fig:a",
+        "source": "\\begin{figure}\\rule{1cm}{1cm}\\caption{First.}\\label{fig:a}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Figure",
+        "blocks": [],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Second."
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": "fig:b",
+        "source": "\\begin{figure}\\rule{1cm}{1cm}\\caption{Second.}\\label{fig:b}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      },
+      {
+        "@type": "Table",
+        "booktabs": false,
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Tab."
+          }
+        ],
+        "caption_above": true,
+        "caption_numbered": true,
+        "colspec": [
+          "left"
+        ],
+        "colwidths": [
+          null
+        ],
+        "label": "tab:t",
+        "layout": false,
+        "rows": [
+          {
+            "@type": "TableRow",
+            "cells": [
+              {
+                "@type": "TableCell",
+                "align": "left",
+                "blocks": [
+                  {
+                    "@type": "Paragraph",
+                    "align": null,
+                    "inlines": [
+                      {
+                        "@type": "Text",
+                        "value": "x"
+                      }
+                    ]
+                  }
+                ],
+                "border_bottom": false,
+                "colspan": 1,
+                "rowspan": 1,
+                "shade": null
+              }
+            ],
+            "is_header": false,
+            "rule_above": false,
+            "rule_below": false
+          }
+        ],
+        "spanning": false,
+        "subcaption": null,
+        "subcaption_above": false
+      },
+      {
+        "@type": "Paragraph",
+        "align": null,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "See "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_a",
+            "is_range": false,
+            "key": "fig:a",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ", "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "fig_b",
+            "is_range": false,
+            "key": "fig:b",
+            "more": [],
+            "ref_kind": "figure",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ", "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "tab_t",
+            "is_range": false,
+            "key": "tab:t",
+            "more": [],
+            "ref_kind": "table",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": ", "
+          },
+          {
+            "@type": "Ref",
+            "bookmark": "sec_one",
+            "is_range": false,
+            "key": "sec:one",
+            "more": [],
+            "ref_kind": "section",
+            "style": "plain"
+          },
+          {
+            "@type": "Text",
+            "value": "."
+          }
+        ]
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:a": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_a",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "First.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:b": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_b",
+        "counter_name": "Figure",
+        "kind": "figure",
+        "name": "Second.",
+        "number": null,
+        "ref_type": "figure",
+        "sub": null,
+        "type_name": null
+      },
+      "sec:one": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_one",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "One",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "tab:t": {
+        "@type": "LabelInfo",
+        "bookmark": "tab_t",
+        "counter_name": "Table",
+        "kind": "table",
+        "name": "Tab.",
+        "number": null,
+        "ref_type": "table",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": null,
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:a": {
+      "bookmark": "fig_a",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "fig:b": {
+      "bookmark": "fig_b",
+      "counter": "Figure",
+      "kind": "figure"
+    },
+    "sec:one": {
+      "bookmark": "sec_one",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "tab:t": {
+      "bookmark": "tab_t",
+      "counter": "Table",
+      "kind": "table"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

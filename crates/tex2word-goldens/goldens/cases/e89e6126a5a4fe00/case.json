@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "d4c10b98ae1597358270d7268318ae0ef6bb5d364f6dacdcd76a1e74aee39d77"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_part.py::test_part_numbering_part_is_valid"
+]
+}

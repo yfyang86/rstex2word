@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 61 inside quotation\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:gpt_mm_ood}\\end{figure}\n\\begin{quotation}Wfvt~\\ref{fig:gpt_mm_ood} wfvu wfvv wfvw-wfvx wfvy wfvz wfwa wfwb wfwc wfwd wfwe wfwf wfwg wfwh wfwi wfwj wfwk wfwl wfwm wfwn. Wfwo wfwp wfwq wfwr wfws Wfwt Wfwu wfwv $N_b=12$ wfww wfwx. Wfwy wfwz wfxa, wfxb wfxc wfxd wfxe wfxf wfxg wfxh wfxi wfxj wfxk wfxl wfxm wfxn wfxo wfxp wfxq wfxr wfxs. Wfxt wfxu wfxv wfxw wfxx 100 wfxy 150~wfxz, wfya wfyb wfyc wfyd wfye wfyf wfyg wfyh wfyi wfyj. Wfyk Wfyl wfym wfyn wfyo wfyp wfyq 50~wfyr, wfys wfyt wfyu-wfyv wfyw wfyx. KEEP131\\end{quotation}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "c7585fe69905b4042f12656eee8b1472148c3e51f0feb05c9dca67963b996ff0",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-c7585fe699]"
+]
+}

@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 13 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\w{{\\mathbf{w}}}\n\\begin{document}\n\\begin{figure}\\centering\\includegraphics[width=2cm]{img.png}\\caption{Stub A}\\label{fig:module}\\end{figure}\nWafl wafm wafn wafo (Wafp~\\ref{fig:module}) wafq wafr wafs waft wafu wafv wafw wafx wafy wafz waga wagb wagc wagd wage wagf wagg wagh wagi. Wagj wagk $k_T$ wagl wagm wagn wago wagp wagq wagr wags wagt $(x_t)_{t\\leq T}$\nwagu wagv wagw $\\w$,\n\\begin{equation}\n\\label{eq:varphi}\n    k_T = \\varphi(x_T,x_{T-1},\\dots; \\w)\\,.\n\\end{equation}\nWagx wagy, wagz waha $v_T$ wahb wahc wahd wahe wahf wahg wahh wahi wahj wahk wahl wahm wahn waho wahp wahq wahr. Wahs waht, wahu wahv wahw wahx wahy wahz waia waib waic waid waie waif waig waih waii $x_{T+1}$,\n\\begin{equation}\n\\label{eq:psi}\n    v_T = \\psi(\\textcolor{purple}{\\mathbf{x_{T+1}}},x_T,x_{T-1},\\dots; \\w)\\,.\n\\end{equation}\n\\CHANGE{\nWaij waik wail waim \\emph{wain} waio \\emph{waip waiq}. Wair wais wait waiu waiv waiw waix waiy waiz waja. Wajb wajc wajd $T$, waje wajf wajg wajh waji wajj $k_T$ wajk wajl wajm wajn wajo $(x_T, x_{T-1}, \\dots)$ wajp wajq wajr wajs $y_t$ wajt waju wajv wajw wajx wajy wajz waka/wakb wakc. Wakd wake $v_T$ wakf wakg wakh waki wakj wakk wakl wakm wakn wako $x_{T+1}$ wakp wakq wakr waks wakt $(k_T,v_T)$ waku wakv wakw wakx waky.\n\nWakz wala walb $v_T$ walc wald wale walf walg, walh wali $y_T$ walj walk wall walm $v_T$ waln walo walp walq walr wals walt/walu walv walw walx $v_T$. Waly walz wama wamb wamc wamd wame wamf: wamg wamh wami wamj wamk waml wamm wamn wamo wamp wamq wamr wams wamt (wamu wamv $v_T$) wamw wamx wamy wamz wana wanb (wanc wand $k_T$) wane wanf wang wanh/wani wanj.}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "cdb9b354f9d1c3e7ff81e1c4daa8edea15d9df3189d908ab93f01bceb2ec79d2",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-cdb9b354f9]"
+]
+}

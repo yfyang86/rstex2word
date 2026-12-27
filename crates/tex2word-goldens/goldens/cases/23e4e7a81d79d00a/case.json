@@ -1,0 +1,13 @@
+{
+"api": "recover_ir",
+"args": {
+"docx_bytes": {
+"@blob": "b1a445e06dd42f9216609dcbf9cb02d18662f3ffcfa0fa7e07acdc74ca95db18"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_labels.py::test_manifest_map_restores_arbitrary_label"
+]
+}

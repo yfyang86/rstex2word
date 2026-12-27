@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 79 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\def\\babistories{\\textsc{BabiStories}}\n\\begin{document}\n\\begin{figure}[h]\n    \\centering\\bigskip\n    \\includegraphics[width=.7\\linewidth]{img.png}\n    \\caption{Whpz whqa \\babistories. Whqb whqc whqd whqe whqf whqg whqh whqi whqj, whqk whql whqm whqn whqo whqp whqq whqr whqs whqt whqu whqv whqw whqx whqy whqz whra (whrb whrc \\citealp{tk1991}) whrd whre whrf whrg whrh whri whrj whrk.}\n    \\label{fig:storygen}\n\\end{figure}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "be47aa72954a9827fecfaec0eca567c4c3949a61e37a0e33edec0c3f37f203aa",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-be47aa7295]"
+]
+}

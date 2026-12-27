@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "87f99ffb5fc7fe67e1565f01bb5cf490860b1bc25a7f8a5f59efd09e610ab991"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-cdb9b354f9]"
+]
+}

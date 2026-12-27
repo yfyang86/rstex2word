@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "e8af964a8f9a069fb40477daf33c1b1ddf13d129c91d987911c03e58bfc44890"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_acceptance_papers.py::test_amsart_paper"
+]
+}

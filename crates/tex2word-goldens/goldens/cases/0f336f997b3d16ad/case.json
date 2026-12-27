@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 9 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\begin{document}\nWrl wrm, wrn wro wrp wrq wrr wrs wrt wru wrv wrw-wrx wry wrz wsa wsb wsc wsd wse wsf. Wsg wsh wsi wsj wsk wsl wsm wsn wso wsp wsq wsr wss. Wst wsu wsv, wsw wsx wsy wsz wta wtb wtc wtd~$\\R^d$. Wte wtf wtg wth wti wtj wtk wtl wtm wtn wto wtp wtq wtr $k$ wts wtt wtu wtv wtw $(k_1,v_1)\\dots(k_n,v_n)$.  \n\\[\n     \\left\\{\\begin{array}{lcl} \n        \\R^d & \\rightarrow & \\R^d\\\\\n        k & \\mapsto & f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big)\n    \\end{array}\\right.\n\\]\nWtx wty wtz wua wub wuc wud, wue wuf wug wuh wui-wuj wuk wul wum wun wuo wup wuq. Wur wus wut wuu wuv wuw wux wuy wuz wva wvb wvc wvd wve wvf wvg wvh. Wvi wvj wvk wvl wvm wvn wvo wvp wvq wvr wvs wvt wvu wvv wvw wvx wvy wvz wwa wwb wwc $P(V|K)$ wwd wwe wwf wwg wwh wwi $(k_1,v_1)\\dots(k_n,v_n)$ wwj wwk-wwl wwm. Wwn wwo wwp wwq wwr wws wwt wwu wwv www wwx wwy:\n\\begin{equation}\n\\label{eq:regression}\n     f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big) ~=~ \\E\\/(V\\:|\\:K=k)\\,.\n\\end{equation}\nWwz wxa wxb wxc wxd wxe wxf wxg Wxh wxi wxj,\\footnote{\\CHANGE{Wxk~\\eqref{eq:gaussian-smoothing-with-distance} wxl wxm wxn wxo Wxp-Wxq wxr \\citep{laibson1997,knuth1984}. Wxs wxt wxu wxv wxw wxx wxy wxz wya wyb $\\E(K|V)$ wyc $n\\rightarrow\\infty$ wyd $\\beta=\\sqrt{n}$.}}\n\\begin{equation}\n\\label{eq:gaussian-smoothing-with-distance}\n   f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big) ~=~ {\\sum_{i=1}^{n} \\frac{1}{Z}}~e^{-\\beta \\| k-k_i\\| ^2} v_i ~\n    \\quad\\text{wye}\\quad Z={\\sum_{i=1}^{n}} e^{-\\beta\\| k-k_i \\| ^2}\\,.\n\\end{equation} \nWyf wyg wyh wyi wyj Wyk wyl wym wyn wyo \\citep{tk1991} wyp wyq wyr wys wyt wyu $k_i$ wyv wyw wyx wyy wyz wza wzb~\\eqref{eq:gaussian-smoothing-with-distance} wzc\n\\begin{equation}\n\\label{eq:gaussian-smoothing-with-dp}\n    f\\big(k;\\: \\{(k_1,v_1)\\dots(k_n,v_n)\\}\\big) ~=~ \n      \\sum_{i=1}^{n}\n      ~ \\frac{e^{\\,\\beta\\,k^\\ttop k_i}}{\\sum_{j=1}^{n} e^{\\,\\beta\\,k^\\ttop k_j} } \n      ~ v_i~.\n\\end{equation}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "b9faa9e804a8b8717efe686d7e33b7184ec9d1ee3bab56b4000bc7fa17bcbc5d",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-b9faa9e804]"
+]
+}

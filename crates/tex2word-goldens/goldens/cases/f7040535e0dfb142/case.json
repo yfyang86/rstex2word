@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: seed unit 59 inside flushright\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\newcommand{\\E}{\\mathbb{E}}\n\\newcommand{\\R}{\\mathbb{R}}\n\\long\\def\\CHANGE#1{\\begingroup #1\\endgroup}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\def\\R{\\mathbb{R}}\n\\def\\E{\\mathbb{E}}\n\\def\\ttop{{\\!\\top}}\n\\def\\w{{\\mathbf{w}}}\n\\def\\babistories{\\textsc{BabiStories}}\n\\def\\iid.{\\mbox{i.}\\mbox{i.}\\mbox{d.}}\n\\def\\ood.{\\mbox{o.}\\mbox{o.}\\mbox{d.}}\n\\usepackage{amsthm}\n\\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}\n\\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}\n\\usepackage{tcolorbox,mdframed,framed,multicol}\n\\usepackage{algorithm,algpseudocode}\n\\usepackage{ulem}\n\\usepackage{siunitx,pifont,csquotes,listings,textcomp}\n\\usepackage{cleveref}\n\\newtheorem{theorem}{Theorem}\n\\theoremstyle{definition}\n\\newtheorem{definition}{Definition}\n\\begin{document}\n\\section{Stub A}\\label{sec:related}\n\\section{Stub B}\\label{sec:memories}\n\\section{Stub C}\\label{sec-disentangle}\n\\section{Stub D}\\label{sec:3moons}\n\\section{Stub E}\\label{sec:layered_memories}\n\\section{Stub F}\\label{sec:language}\n\\begin{flushright}Win~\\ref{sec:related} wio wip wiq. Wir~\\ref{sec:memories} wis wit wiu wiv wiw wix wiy wiz wja wjb wjc wjd wje. Wjf~\\ref{sec-disentangle} wjg wjh wji wjj wjk wjl wjm wjn wjo wjp wjq wjr wjs-wjt. \nWju~\\ref{sec:3moons} wjv wjw ``wjx wjy'' wjz wka wkb wkc wkd 54 wke, wkf wkg wkh wki wkj wkk wkl wkm wkn wko wkp wkq wkr wks wkt wku. Wkv~\\ref{sec:layered_memories} wkw wkx wky wkz wla wlb wlc wld. Wle~\\ref{sec:language} wlf wlg wlh-wli wlj wlk wll. KEEP197\\end{flushright}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "ca67d4a27df88659e15225d2cf8618015db0f0421b752b5bb090dcda0dba417a",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-ca67d4a27d]"
+]
+}

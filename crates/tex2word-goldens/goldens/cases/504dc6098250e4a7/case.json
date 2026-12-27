@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "4849d78a018940f06fead28c38b2cb435fa32c6cf69dfc811deeeeb2cf100d44"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_endnotes.py::test_output_with_endnotes_is_valid"
+]
+}

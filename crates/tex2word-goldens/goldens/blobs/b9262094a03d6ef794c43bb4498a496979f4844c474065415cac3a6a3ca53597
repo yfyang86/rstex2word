@@ -1,0 +1,102 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Quote",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "KEEP143"
+              }
+            ]
+          },
+          {
+            "@type": "Heading",
+            "appendix": false,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wjeu Wjev"
+              }
+            ],
+            "label": "sec:compute_resources",
+            "level": 1,
+            "number_start": null,
+            "numbered": true,
+            "part": false
+          },
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wjew wjex wjey wjez 64 Wjfa Wjfb100 Wjfc wjfd 80wjfe wjff. Wjfg wjfh wjfi wjfj wjfk wjfl wjfm wjfn wjfo wjfp 200 wjfq. Wjfr wjfs wjft Wjfu wjfv wjfw Wjfx, wjfy wjfz wjga 128 Wjgb Wjgc100 Wjgd wjge 3 wjgf. Wjgg wjgh wjgi wjgj Wjgk(Wjgl) Wjgm(Wjgn) Wjgo 6230 Wjgp. Wjgq 3 wjgr wjgs wjgt wjgu wjgv wjgw wjgx wjgy wjgz Wjha Wjhb1 wjhc."
+              }
+            ]
+          }
+        ],
+        "border": null,
+        "shade": null,
+        "title": null,
+        "title_shade": null
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "sec:compute_resources": {
+        "@type": "LabelInfo",
+        "bookmark": "sec_compute_resources",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Wjeu Wjev",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "sec:compute_resources": {
+      "bookmark": "sec_compute_resources",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

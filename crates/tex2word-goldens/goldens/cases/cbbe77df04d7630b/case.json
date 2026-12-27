@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 50 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\n\\paragraph{Wevf}\n\\begin{figure}[ht]\n\\centering\n\\includegraphics[height=.38\\linewidth]{img.png}\n\\quad\n\\includegraphics[height=.38\\linewidth]{img.png}\n\\caption{\\emph{Wevg}: Wevh Wevi2-wevj wevk. \\emph{Wevl}: Wevm2-wevn Wevo Wevp}\n\\label{fig:gpt2}\n\\end{figure}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "ab1ba62b0ad39fbd9c6e734279d848b7e3b3419561f1574b5076d0c7e58a7ec0",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-ab1ba62b0a]"
+]
+}

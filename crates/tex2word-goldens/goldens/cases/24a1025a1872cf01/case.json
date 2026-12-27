@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "57bf36e6a87e24867876a9855d1ce7b532c92910c6d81a7a9ab3c3078989ddf0"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_box_environments.py::test_titled_callout_renders_title_bar"
+]
+}

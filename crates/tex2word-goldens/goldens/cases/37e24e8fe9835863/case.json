@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "e8e6929f43fa3acfb990094f4f23753266e9c6bc7c3f0f4c4d5f247e4bf1fc46"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_alignment.py::test_alignment_valid"
+]
+}

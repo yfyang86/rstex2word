@@ -1,0 +1,26 @@
+% probe: arxiv-2405.06394 unit 48 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\begin{document}
+\CHANGE{
+Weqj \textsc{Weqk} weql weqm \citet{tk1991} weqn weqo weqp weqq weqr weqs weqt wequ weqv weqw weqx weqy. Weqz wera werb werc werd were werf werg werh weri werj werk werl werm wern wero werp werq werr wers wert weru werv werw werx wery werz wesa wesb. Wesc wesd wese wesf wesg wesh wesi wesj wesk wesl wesm wesn weso wesp wesq wesr wess west wesu wesv wesw wesx wesy wesz (1.5Weta wetb) wetc wetd wete wetf wetg.
+}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

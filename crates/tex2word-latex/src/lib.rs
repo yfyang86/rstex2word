@@ -95,6 +95,9 @@ fn cite_cmd(mode: &str) -> &'static str {
         "author" => "citeauthor",
         "year" => "citeyear",
         "num" => "citenum",
+        "alp" => "citealp",
+        "alt" => "citealt",
+        "yearpar" => "citeyearpar",
         _ => "cite",
     }
 }
@@ -674,10 +677,25 @@ fn bibliography(block: &Bibliography) -> String {
 }
 
 fn ref_latex(node: &Ref) -> String {
+    let mut keys = node.key.clone();
+    for k in &node.more {
+        keys.push(',');
+        keys.push_str(k);
+    }
+    if let (true, Some(end)) = (node.is_range, node.more.first()) {
+        let cmd = if node.style == "full" {
+            "Crefrange"
+        } else {
+            "crefrange"
+        };
+        return format!("\\{cmd}{{{}}}{{{end}}}", node.key);
+    }
     match (node.style.as_str(), node.ref_kind.as_str()) {
-        ("abbrev", _) => format!("\\cref{{{}}}", node.key),
-        ("full", _) => format!("\\Cref{{{}}}", node.key),
-        (_, "equation") => format!("\\eqref{{{}}}", node.key),
+        ("abbrev", _) => format!("\\cref{{{keys}}}"),
+        ("full", _) => format!("\\Cref{{{keys}}}"),
+        ("auto", _) => format!("\\autoref{{{}}}", node.key),
+        ("eqref", _) if !node.more.is_empty() => format!("\\labelcref{{{keys}}}"),
+        ("eqref", _) => format!("\\eqref{{{}}}", node.key),
         (_, "page") => format!("\\pageref{{{}}}", node.key),
         _ => format!("\\ref{{{}}}", node.key),
     }

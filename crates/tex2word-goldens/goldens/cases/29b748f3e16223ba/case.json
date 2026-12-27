@@ -1,0 +1,11 @@
+{
+"api": "convert_source",
+"args": {
+"source": "\\documentclass{article}\\begin{document}See \\cite{b}.\\begin{thebibliography}{9}\\bibitem{a} First A.\\bibitem{b} Second B.\\bibitem{c} Third C.\\end{thebibliography}\\end{document}"
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_arxiv_2405_06394.py::test_thebibliography_keeps_uncited_entries_and_their_numbers"
+]
+}

@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 18 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\def\\eg.{\\mbox{e.}\\mbox{g.}}\n\\begin{document}\n\\begin{equation}a_{n} = b\\label{eq:regression}\\end{equation}\n\\begin{equation}a_{n} = b\\label{eq:unrolling}\\end{equation}\nWavh wavi wavj wavk wavl wavm wavn wavo wavp wavq wavr wavs wavt wavu wavv wavw wavx-wavy wavz wawa wawb (\\eg., \\citep{knuth1984}). Wawc, Wawd Wawe wawf wawg wawh wawi wawj wawk wawl wawm wawn wawo wawp wawq wawr waws wawt wawu wawv waww wawx $(x_t)$. Wawy wawz waxa waxb waxc waxd\n\\begin{itemize}[leftmargin=.2in]\n    \\item \n    Waxe waxf waxg waxh waxi waxj waxk waxl waxm waxn $y_T$ waxo waxp waxq waxr waxs waxt waxu \\eqref{eq:regression} waxv waxw waxx waxy waxz waya wayb ($v_T$) wayc wayd waye wayf wayg wayh wayi wayj wayk wayl waym wayn ($k_T$). Wayo wayp wayq wayr ways wayt wayu ($\\psi$) wayv wayw wayx wayy wayz waza wazb wazc wazd waze wazf wazg wazh ($\\varphi$) wazi wazj wazk wazl wazm.\n    \\item \n    Wazn~\\eqref{eq:unrolling} wazo wazp wazq wazr wazs wazt wazu wazv wazw wazx wazy wazz wbaa~$v_T$. Wbab wbac wbad, wbae wbaf, $v_T$ wbag wbah wbai wbaj wbak wbal wbam wban. Wbao wbap wbaq wbar wbas wbat wbau wbav wbaw. Wbax wbay wbaz wbba wbbb wbbc wbbd wbbe wbbf wbbg wbbh, wbbi wbbj ${T{-}1}$ wbbk wbbl wbbm wbbn wbbo.\\footnote{Wbbp wbbq wbbr wbbs wbbt wbbu wbbv wbbw wbbx wbby wbbz $v_T$ wbca wbcb wbcc wbcd wbce wbcf wbcg.}\n    \\item\n    Wbch wbci wbcj wbck wbcl wbcm wbcn wbco, wbcp wbcq wbcr wbcs wbct wbcu wbcv wbcw wbcx wbcy wbcz wbda wbdb wbdc wbdd \\citet{tk1991}. Wbde wbdf, wbdg wbdh wbdi wbdj wbdk wbdl wbdm wbdn-wbdo wbdp wbdq wbdr wbds wbdt.\n    \\item \n    Wbdu~\\eqref{eq:unrolling} wbdv wbdw wbdx wbdy wbdz wbea wbeb wbec wbed wbee wbef wbeg wbeh wbei. Wbej wbek wbel, wbem wben wbeo wbep wbeq wber wbes wbet wbeu wbev wbew wbex wbey wbez wbfa wbfb wbfc wbfd wbfe wbff wbfg wbfh wbfi wbfj.\n\\end{itemize}\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "c90b50eb9585291ad620385154737506f3f36524d7c15ccebb2eaa8e6b644767",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-c90b50eb95]"
+]
+}

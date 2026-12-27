@@ -1,0 +1,15 @@
+{
+"api": "convert_source",
+"args": {
+"source": "% probe: arxiv-2405.06394 unit 3 (constructs only; text replaced)\n\\documentclass{article}\n\\usepackage{amsmath}\n\\usepackage{amsfonts}\n\\usepackage{bm}\n\\usepackage{hyperref}\n\\usepackage{url}\n\\usepackage[english]{babel}\n\\usepackage{amssymb}\n\\usepackage{graphicx}\n\\usepackage{xcolor}\n\\usepackage{colortbl}\n\\usepackage{needspace}\n\\usepackage{booktabs}\n\\usepackage{soul}\n\\usepackage{enumitem}\n\\usepackage{natbib}\n\\begin{document}\nWcs wct wcu wcv wcw wcx wcy, \\emph{Wcz Wda}, wdb wdc wdd wde wdf wdg wdh wdi wdj wdk wdl wdm wdn wdo wdp wdq. Wdr wds wdt wdu wdv wdw wdx wdy \\citep{tk1991,laibson1997} wdz wea web \\citep{knuth1984} wec wed wee. Wef weg, Weh Wei wej wek wel wem wen weo wep weq wer wes wet weu wev wew wex \\citep{tk1991}. Wey wez wfa wfb wfc wfd wfe wff wfg \\citep{laibson1997,knuth1984}, Wfh Wfi wfj wfk wfl wfm wfn wfo wfp.\n\n\\bibliographystyle{plainnat}\n\\bibliography{refs}\n\\end{document}\n"
+},
+"base_dir": "base",
+"files": {
+"base/img.png": "716fbf27d39c4744dd0a0480d6da8f938d5bf663d753b153aaa0d4787db4f472",
+"base/main.tex": "7078d812939e4e9664d0ef0ec4156bf84fe252cc481197f7d0d32f20d50eed86",
+"base/refs.bib": "8cdea06245b897a739dac6c192c96d1509fe7e53d6f56e5ad2e5acf3c176a707"
+},
+"tests": [
+"tests/test_arxiv_corpus.py::test_probe_converts_like_latex[arxiv-2405.06394-7078d81293]"
+]
+}

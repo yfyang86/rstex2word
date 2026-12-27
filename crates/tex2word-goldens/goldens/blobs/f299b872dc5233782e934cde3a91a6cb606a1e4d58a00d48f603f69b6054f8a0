@@ -1,0 +1,44 @@
+% probe: seed unit 82 inside captionof
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\long\def\CHANGE#1{\begingroup #1\endgroup}
+\def\eg.{\mbox{e.}\mbox{g.}}
+\def\R{\mathbb{R}}
+\def\E{\mathbb{E}}
+\def\ttop{{\!\top}}
+\def\w{{\mathbf{w}}}
+\def\babistories{\textsc{BabiStories}}
+\def\iid.{\mbox{i.}\mbox{i.}\mbox{d.}}
+\def\ood.{\mbox{o.}\mbox{o.}\mbox{d.}}
+\usepackage{amsthm}
+\usepackage{tabularx,longtable,multirow,makecell,array,adjustbox}
+\usepackage{caption,subcaption,threeparttable,rotating,pdflscape,wrapfig}
+\usepackage{tcolorbox,mdframed,framed,multicol}
+\usepackage{algorithm,algpseudocode}
+\usepackage{ulem}
+\usepackage{siunitx,pifont,csquotes,listings,textcomp}
+\usepackage{cleveref}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\begin{document}
+\section{Stub A}\label{fig:singlelayer}
+\section{Stub B}\label{eq:gaussian-smoothing-with-dp}
+\begin{center}\includegraphics[width=2cm]{img.png}\captionof{figure}{Wcyu wcyv wcyw, wcyx wcyy $x_t$ wcyz wcza wczb wczc wczd $e^{i\theta_k}$ wcze wczf wczg wczh wczi $\theta_k$ wczj wczk wczl wczm wczn wczo wczp wczq wczr. Wczs wczt wczu wczv wczw wczx (Wczy~\ref{fig:singlelayer}) wczz wdaa $N_h=1$ wdab $N_h=3$ wdac wdad wdae wdaf wdag wdah wdai wdaj wdak. Wdal wdam wdan wdao wdap wdaq wdar wdas wdat wdau wdav  wdaw wdax wday ${3\times3}$ wdaz wdba $W_\varphi$ wdbb $W_\psi$. Wdbc wdbd wdbe wdbf wdbg~\eqref{eq:gaussian-smoothing-with-dp} wdbh wdbi wdbj wdbk $\beta=50$. Wdbl wdbm ${3\times3}$ wdbn wdbo $W_z$ wdbp wdbq wdbr wdbs wdbt wdbu wdbv wdbw $z_T$ wdbx wdby wdbz $x_{T+1}$. Wdca wdcb wdcc wdcd wdce wdcf wdcg: wdch wdci wdcj wdck $W_\varphi$, $W_\psi$, wdcl $W_z$ wdcm wdcn wdco wdcp wdcq wdcr wdcs wdct wdcu wdcv wdcw wdcx wdcy wdcz. KEEP176}\end{center}
+\end{document}

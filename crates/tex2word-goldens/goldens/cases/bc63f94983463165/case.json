@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "9eade9755b0187e2e3d21bb53687c1ee0bfe88965f643f19d854aede9658ca90"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_siunitx.py::test_siunitx_is_valid_and_warning_free"
+]
+}

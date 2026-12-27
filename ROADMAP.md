@@ -18,6 +18,11 @@ parity tests in `crates/tex2word-goldens`:
 The 1.0.x Rust line was an independent reimplementation; 2.0.0 replaces it.
 The public API changed accordingly (see `CHANGELOG.md`).
 
+## Since then
+
+2.4.0 caught up with the Python 1.1.0 reference and 2.5.0 with 1.3.0 (see
+`CHANGELOG.md`).
+
 ## Next
 
 - **Track Python releases.** Port each new reference release and re-record

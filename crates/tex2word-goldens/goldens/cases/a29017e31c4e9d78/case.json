@@ -1,0 +1,13 @@
+{
+"api": "validate_docx",
+"args": {
+"docx_bytes": {
+"@blob": "09ae68a11a89eae3d7cedd7afaad8047d153c45d9014467a2871d5c15c8e215d"
+}
+},
+"base_dir": ".",
+"files": {},
+"tests": [
+"tests/test_custom_item_label.py::test_math_custom_label_valid"
+]
+}

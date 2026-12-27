@@ -1,0 +1,181 @@
+{
+  "generated": "2026-01-02T00:00:00+00:00",
+  "ir": {
+    "@type": "Document",
+    "blocks": [
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub A"
+          }
+        ],
+        "label": "fig:one-head-loss-all",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Heading",
+        "appendix": false,
+        "inlines": [
+          {
+            "@type": "Text",
+            "value": "Stub B"
+          }
+        ],
+        "label": "fig:3-head-loss-all",
+        "level": 1,
+        "number_start": null,
+        "numbered": true,
+        "part": false
+      },
+      {
+        "@type": "Figure",
+        "blocks": [
+          {
+            "@type": "Paragraph",
+            "align": null,
+            "inlines": [
+              {
+                "@type": "Text",
+                "value": "Wdfl "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "fig_one_head_loss_all",
+                "is_range": false,
+                "key": "fig:one-head-loss-all",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wdfm "
+              },
+              {
+                "@type": "Ref",
+                "bookmark": "fig_3_head_loss_all",
+                "is_range": false,
+                "key": "fig:3-head-loss-all",
+                "more": [],
+                "ref_kind": "section",
+                "style": "plain"
+              },
+              {
+                "@type": "Text",
+                "value": " wdfn wdfo wdfp wdfq wdfr wdfs wdft wdfu wdfv wdfw wdfx wdfy wdfz wdga, wdgb wdgc, wdgd wdge wdgf wdgg wdgh wdgi wdgj wdgk. Wdgl wdgm, wdgn wdgo wdgp "
+              },
+              {
+                "@type": "Math",
+                "latex": "(x_t)"
+              },
+              {
+                "@type": "Text",
+                "value": " wdgq wdgr wdgs wdgt "
+              },
+              {
+                "@type": "Math",
+                "latex": "T"
+              },
+              {
+                "@type": "Text",
+                "value": ", wdgu wdgv wdgw wdgx wdgy wdgz wdha wdhb wdhc 25 wdhd wdhe wdhf "
+              },
+              {
+                "@type": "Math",
+                "latex": "x_{T+1}\\dots x_{T+25}"
+              },
+              {
+                "@type": "Text",
+                "value": " wdhg wdhh wdhi 25 wdhj-wdhk wdhl (wdhm wdhn wdho wdhp wdhq wdhr wdhs wdht wdhu wdhv wdhw wdhx.) Wdhy wdhz wdia wdib wdic wdid 512 wdie wdif wdig wdih wdii wdij wdik wdil wdim wdin wdio wdip wdiq wdir wdis wdit. KEEP28"
+              }
+            ]
+          }
+        ],
+        "caption": [
+          {
+            "@type": "Text",
+            "value": "Box"
+          }
+        ],
+        "caption_numbered": true,
+        "image": null,
+        "label": null,
+        "source": "\\begin{figure}[h]\\centering\\begin{minipage}{0.8\\textwidth}Wdfl~\\ref{fig:one-head-loss-all} wdfm~\\ref{fig:3-head-loss-all} wdfn wdfo wdfp wdfq wdfr wdfs wdft wdfu wdfv wdfw wdfx wdfy wdfz wdga, wdgb wdgc, wdgd wdge wdgf wdgg wdgh wdgi wdgj wdgk.  Wdgl wdgm, wdgn wdgo wdgp $(x_t)$ wdgq wdgr wdgs wdgt $T$, wdgu wdgv wdgw wdgx wdgy wdgz wdha wdhb wdhc 25 wdhd wdhe wdhf $x_{T+1}\\dots x_{T+25}$ wdhg wdhh wdhi 25 wdhj-wdhk wdhl (wdhm wdhn wdho wdhp wdhq wdhr wdhs wdht wdhu wdhv wdhw wdhx.) Wdhy wdhz wdia wdib wdic wdid 512 wdie wdif wdig wdih wdii wdij wdik wdil wdim wdin wdio wdip wdiq wdir wdis wdit. KEEP28\\end{minipage}\\caption{Box}\\end{figure}",
+        "spanning": false,
+        "subfigures": []
+      }
+    ],
+    "book": false,
+    "cref": {
+      "Crefname": {},
+      "crefname": {},
+      "options": []
+    },
+    "label_aliases": {},
+    "labels": {
+      "fig:3-head-loss-all": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_3_head_loss_all",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub B",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      },
+      "fig:one-head-loss-all": {
+        "@type": "LabelInfo",
+        "bookmark": "fig_one_head_loss_all",
+        "counter_name": "Section",
+        "kind": "section",
+        "name": "Stub A",
+        "number": null,
+        "ref_type": "section",
+        "sub": null,
+        "type_name": null
+      }
+    },
+    "meta": {
+      "@type": "DocumentMeta",
+      "abstract": null,
+      "abstract_form": "block",
+      "abstract_name": "Abstract",
+      "affiliations": [],
+      "authors": [],
+      "cjk_main_font": null,
+      "cjk_mono_font": null,
+      "cjk_sans_font": null,
+      "columns": 1,
+      "date": null,
+      "front_notes": [],
+      "keywords": null,
+      "language": "en-US",
+      "main_font": null,
+      "running_head": null,
+      "subtitle": null,
+      "title": null
+    },
+    "sub_labels": {}
+  },
+  "labels": {
+    "fig:3-head-loss-all": {
+      "bookmark": "fig_3_head_loss_all",
+      "counter": "Section",
+      "kind": "section"
+    },
+    "fig:one-head-loss-all": {
+      "bookmark": "fig_one_head_loss_all",
+      "counter": "Section",
+      "kind": "section"
+    }
+  },
+  "manifest_version": 1,
+  "tool": "tex2word"
+}

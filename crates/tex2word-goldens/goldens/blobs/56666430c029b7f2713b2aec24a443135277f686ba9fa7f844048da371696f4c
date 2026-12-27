@@ -1,0 +1,27 @@
+% probe: arxiv-2405.06394 unit 22 (constructs only; text replaced)
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{bm}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage[english]{babel}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{soul}
+\usepackage{enumitem}
+\usepackage{natbib}
+\begin{document}
+\begin{figure}[t]
+\centering
+\hspace{.06\linewidth}
+\vspace{-1ex}
+\includegraphics[width=.6\linewidth]{img.png}
+\caption{Wbpa wbpb wbpc wbpd wbpe wbpf wbpg wbph wbpi wbpj wbpk~$t\in\{1\dots D\}$ wbpl wbpm wbpn wbpo. Wbpp wbpq wbpr ---wbps wbpt wbpu wbpv wbpw--- wbpx wbpy wbpz wbqa wbqb wbqc wbqd wbqe wbqf wbqg wbqh.}
+\label{fig:steamroller}
+\end{figure}
+\end{document}
